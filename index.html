@@ -74,6 +74,70 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        /* كبسولة مشغل الصوت الفاتحة المتناسقة مع هوية الموقع */
+        .clean-audio-capsule {
+            height: 54px;
+            border-radius: 9999px;
+            background: #F4EFE6;
+            border: 1.5px solid #E5D5BC;
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 4px 12px -3px rgba(109, 29, 47, 0.08);
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 10px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .clean-audio-capsule:hover {
+            border-color: #D8B4BE;
+            box-shadow: 0 6px 16px -3px rgba(109, 29, 47, 0.14);
+        }
+
+        .capsule-seek-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 9999px;
+            background: #E5D5BC;
+            outline: none;
+            cursor: pointer;
+        }
+        .capsule-seek-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            background: #6D1D2F;
+            cursor: pointer;
+            border: 2px solid #FDFBF7;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        }
+        .capsule-seek-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            background: #6D1D2F;
+            cursor: pointer;
+            border: 2px solid #FDFBF7;
+        }
+
+        @keyframes eqBar {
+            0%, 100% { height: 6px; }
+            50% { height: 18px; }
+        }
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background-color: #6D1D2F;
+            transition: height 0.2s ease;
+        }
+        .is-playing .eq-bar:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite; }
+        .is-playing .eq-bar:nth-child(2) { animation: eqBar 0.5s ease-in-out infinite 0.15s; }
+        .is-playing .eq-bar:nth-child(3) { animation: eqBar 0.8s ease-in-out infinite 0.3s; }
+        .is-playing .eq-bar:nth-child(4) { animation: eqBar 0.6s ease-in-out infinite 0.1s; }
+        .is-playing .eq-bar:nth-child(5) { animation: eqBar 0.75s ease-in-out infinite 0.25s; }
+
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-6px); }
@@ -82,7 +146,7 @@
             animation: float 4s ease-in-out infinite;
         }
         @media (prefers-reduced-motion: reduce) {
-            .animate-float { animation: none; }
+            .animate-float, .eq-bar { animation: none !important; }
             body { scroll-behavior: auto; }
         }
     </style>
@@ -103,8 +167,9 @@
                     </div>
                 </a>
 
-                <div class="hidden md:flex items-center gap-6 text-sm font-medium text-burgundy-800">
+                <div class="hidden md:flex items-center gap-5 text-sm font-medium text-burgundy-800">
                     <a href="#quiz-section" class="hover:text-burgundy-500 transition">تحدي الإعراب</a>
+                    <a href="#podcast-section" class="hover:text-burgundy-500 transition">بودكاست لغتي</a>
                     <a href="#initiatives-section" class="hover:text-burgundy-500 transition">المبادرات والقيم</a>
                     <a href="#gratitude-wall" class="hover:text-burgundy-500 transition">بصمة امتنان</a>
                     <a href="#certificate-section" class="hover:text-burgundy-500 transition">بطاقة شكر فورية</a>
@@ -121,6 +186,7 @@
         <!-- شريط تنقل سفلي سريع للجوال -->
         <div class="md:hidden flex overflow-x-auto no-scrollbar gap-2 px-4 py-2 bg-cream-100/80 border-t border-cream-200 text-xs font-bold text-burgundy-700">
             <a href="#quiz-section" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white shadow-2xs">🎯 تحدي الإعراب</a>
+            <a href="#podcast-section" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white shadow-2xs">🎙️ بودكاست لغتي</a>
             <a href="#initiatives-section" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white shadow-2xs">🌱 المبادرات</a>
             <a href="#gratitude-wall" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white shadow-2xs">💌 بصمة امتنان</a>
             <a href="#certificate-section" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white shadow-2xs">🏆 بطاقتك الفورية</a>
@@ -172,8 +238,8 @@
                     <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">مبادرات تربوية</div>
                 </div>
                 <div class="bg-white/80 backdrop-blur-2xs p-4 rounded-2xl border border-cream-200 card-shadow">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">100%</div>
-                    <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">تفاعل وإبداع</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">4</div>
+                    <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">حلقات بودكاست</div>
                 </div>
                 <div class="bg-white/80 backdrop-blur-2xs p-4 rounded-2xl border border-cream-200 card-shadow">
                     <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">لغتي</div>
@@ -197,7 +263,6 @@
             </div>
 
             <div class="bg-white rounded-3xl p-6 sm:p-10 border border-cream-200 card-shadow">
-                <!-- شريط التقدم والنقاط -->
                 <div class="flex flex-wrap justify-between items-center gap-4 pb-4 mb-4 border-b border-cream-200">
                     <div class="flex items-center gap-3">
                         <span class="bg-burgundy-700 text-cream-50 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl" id="question-number">السؤال 1 من 6</span>
@@ -209,7 +274,6 @@
                     </div>
                 </div>
 
-                <!-- شريط نسبة التقدم -->
                 <div class="w-full bg-cream-200 h-2 rounded-full overflow-hidden mb-6">
                     <div id="quiz-progress-bar" class="bg-burgundy-600 h-full rounded-full transition-all duration-300" style="width: 16.6%"></div>
                 </div>
@@ -253,8 +317,21 @@
         </div>
     </section>
 
+    <!-- بودكاست لغتي -->
+    <section id="podcast-section" class="py-16 px-4 bg-cream-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">إذاعة لغتي الصوتية</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-3">بودكاست لغتي</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2">استمعي إلى الحلقات الصوتية مباشرة داخل الصفحة بإشراف الأستاذة زهراء الحسني</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="podcast-episodes-grid"></div>
+        </div>
+    </section>
+
     <!-- القسم الثالث: ركن المبادرات والقيم -->
-    <section id="initiatives-section" class="py-16 px-4">
+    <section id="initiatives-section" class="py-16 px-4 bg-cream-100/50 border-t border-cream-200">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12">
                 <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">أثرٌ يبقى</span>
@@ -482,12 +559,121 @@
     <script>
         const STORAGE_KEYS = {
             gratitude: 'ishraqa_gratitude_cards_v1',
-            counter: 'ishraqa_visitor_counter_v1'
+            counter: 'ishraqa_visitor_counter_v1',
+            podcastUrls: 'ishraqa_podcast_audio_urls_v6_local'
         };
 
+        function formatTimeSeconds(sec) {
+            if (!Number.isFinite(sec) || sec < 0) return '0:00';
+            const totalSec = Math.floor(sec);
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            return `${mins}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function buildEmbeddedPlayerHtml(epId, sourceUrl, durationLabel) {
+            const playableSrc = (sourceUrl || '').trim();
+            return `
+                <div id="audio-capsule-${epId}" class="clean-audio-capsule mb-2">
+                    <button
+                        type="button"
+                        id="play-btn-${epId}"
+                        onclick="toggleEpisodeAudio(${epId})"
+                        aria-label="تشغيل أو إيقاف الحلقة ${epId}"
+                        class="w-9 h-9 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 flex items-center justify-center shrink-0 shadow-xs transition active:scale-95">
+                        <span id="play-glyph-${epId}" class="text-xs leading-none pr-0.5">▶</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 flex-1 min-w-0" dir="ltr">
+                        <span id="time-label-${epId}" class="text-[11px] font-bold text-burgundy-800 whitespace-nowrap">${durationLabel || '0:00'}</span>
+                        <input
+                            type="range"
+                            id="seek-slider-${epId}"
+                            min="0"
+                            max="100"
+                            value="0"
+                            step="0.1"
+                            oninput="seekEpisodeAudio(${epId}, this.value)"
+                            aria-label="شريط التقدم الصوتي للحلقة ${epId}"
+                            class="capsule-seek-slider flex-1">
+                    </div>
+
+                    <div class="flex items-center gap-1 h-5 shrink-0 px-0.5" aria-hidden="true">
+                        <span class="eq-bar h-2"></span>
+                        <span class="eq-bar h-3.5"></span>
+                        <span class="eq-bar h-2.5"></span>
+                        <span class="eq-bar h-4"></span>
+                        <span class="eq-bar h-2"></span>
+                    </div>
+                </div>
+                <audio
+                    id="podcast-audio-${epId}"
+                    preload="metadata"
+                    src="${playableSrc}"
+                    onloadedmetadata="onEpisodeMetadataLoaded(${epId})"
+                    ontimeupdate="onEpisodeTimeUpdate(${epId})"
+                    onplay="onEpisodePlayState(${epId}, true)"
+                    onpause="onEpisodePlayState(${epId}, false)"
+                    onended="onEpisodeEnded(${epId})"
+                    onerror="onEpisodeAudioError(${epId})">
+                </audio>
+            `;
+        }
+
+        const PODCAST_EPISODES = [
+            {
+                id: 1,
+                tag: 'الحلقة الأولى',
+                duration: '01:03',
+                title: 'جماليات لغتنا وروح المبادرة',
+                defaultAudioUrl: 'audio/audio-ep1.mp3',
+                transcript: `يا هلا والله وسهلاً فيكم في بودكاست لغتي، من منصة إشراقة اللغة والمبادرات التربوية بإشراف الأستاذة زهراء الحسني.
+اليوم بنسولف عن جمال لغتنا العربية، وعن أثر الكلمة الطيبة والمبادرة الصادقة في حياتنا اليومية وفي صفوفنا الدراسية.
+لغتنا مو مجرد قواعد وحروف ندرسها، لغتنا هوية وذائقة وأسلوب حياة. لما نتكلم بلغة واضحة ونكتب بدقة ونبادر بفعل نافع؛ هنا يبان أثرنا الجميل في كل مكان.
+ومن القواعد الإملائية المهمة اللي لازم ننتبه لها: الهمزة المتوسطة تُكتب على واو إذا كانت ساكنة وما قبلها مضموم، مثل كلمة مؤمن، لأن الضمة أقوى من السكون.
+خلونا دايم نتذكر إن جمال اللغة مو بس في الكلام، بل في حسن التعبير وروعة المبادرة وطيب الأثر.
+خلكم قريبين، ودايم خلوا أثركم واضح وراقي بلغتكم وأخلاقكم.
+كانت معكم حلقة جديدة من بودكاست لغتي، إلى لقاء قريب.`
+            },
+            {
+                id: 2,
+                tag: 'الحلقة الثانية',
+                duration: '00:40',
+                title: 'كيف نستعد لاختبارات نافس بثقة؟',
+                defaultAudioUrl: 'audio/audio-ep2.mp3',
+                transcript: `حياكم الله في حلقة جديدة من بودكاست لغتي.
+الاستعداد لاختبارات نافس ما هو حفظ مستعجل ولا توتر؛ هو فهم هادئ وقراءة واعية تفرق بين الفكرة الرئيسة والتفاصيل الداعمة وبين الحقيقة والرأي.
+إذا قرأتِ النص بتركيز، وحددتِ العلاقة بين الجمل، سواء كانت تعليلاً أو نتيجةً أو تضاداً؛ راح تكون الإجابة واضحة وسهلة بإذن الله.
+ولا تنسين المراجعة المستمرة للأساليب النحوية والمهارات الإملائية؛ لأن الممارسة الهادئة تبني الثقة وتثبت المعلومة.
+ثقتكِ بنفسكِ وتدريبكِ المستمر هما سر التميز في كل اختبار.`
+            },
+            {
+                id: 3,
+                tag: 'الحلقة الثالثة',
+                duration: '00:37',
+                title: 'فن الحوار وآداب الاختلاف',
+                defaultAudioUrl: 'audio/audio-ep3.mp3',
+                transcript: `أهلاً وسهلاً فيكم في مبادرة صناع الحوار ضمن بودكاست لغتي.
+الحوار الراقي يبدأ من حسن الاستماع؛ لأن اللي يحسن الإنصات يفهم الفكرة زين قبل ما يرد عليها.
+الاختلاف في الرأي أمر طبيعي وصحي، مادام مبنياً على الاحترام والكلمة الحسنة والمنطق الواضح، دون مقاطعة أو تعصب.
+وفي مبادراتنا التربوية نتعلم كيف نعرض أفكارنا بأدب، ونحترم وجهة نظر غيرنا حتى لو اختلفنا معها.
+تذكري دائماً: قوة الرأي في وضوح حجته، مو في علو الصوت.`
+            },
+            {
+                id: 4,
+                tag: 'الحلقة الرابعة',
+                duration: '00:37',
+                title: 'بصمة امتنان لمن يصنعون الفرق',
+                defaultAudioUrl: 'audio/audio-ep4.mp3',
+                transcript: `يا مرحباً بكم في حلقة الامتنان من بودكاست لغتي.
+في كل مدرسة وبيت أسماء تبذل وتتابع بصمت؛ من معلمات مخلصات وأمهات حريصات وطالبات مجتهدات يتركن بصمة جميلة كل يوم.
+كلمة شكر صادقة أو دعوة طيبة أو تقدير بسيط قد يفتح باب أمل ويجدد العطاء.
+شاركينا بصمتكِ على حائط الامتنان في منصة إشراقة اللغة، وكوني سبباً في رسم ابتسامة لا تُنسى.
+شكراً لكم على الاستماع، وإلى اللقاء في حلقة جديدة من بودكاست لغتي.`
+            }
+        ];
+
         const DEFAULT_GRATITUDE_CARDS = [
-        
-                
             {
                 id: 'default-3',
                 name: 'أ. نورة الشهري',
@@ -698,6 +884,231 @@
             }
         }
 
+        // ==========================================
+        // بودكاست لغتي (تشغيل محلي مباشر من مجلد audio/)
+        // ==========================================
+        function getSavedAudioUrls() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEYS.podcastUrls) || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function saveAudioUrlForEpisode(epId, url) {
+            const urls = getSavedAudioUrls();
+            urls[epId] = url;
+            try {
+                localStorage.setItem(STORAGE_KEYS.podcastUrls, JSON.stringify(urls));
+            } catch {}
+        }
+
+        function pauseOtherEpisodes(exceptId) {
+            PODCAST_EPISODES.forEach((ep) => {
+                if (ep.id !== exceptId) {
+                    const otherAudio = document.getElementById(`podcast-audio-${ep.id}`);
+                    if (otherAudio && !otherAudio.paused) {
+                        otherAudio.pause();
+                    }
+                }
+            });
+        }
+
+        function toggleEpisodeAudio(epId) {
+            const audio = document.getElementById(`podcast-audio-${epId}`);
+            if (!audio || !audio.src) {
+                showToast('ارفعي ملفاً صوتياً أو أدخلي مسار الملف أولاً');
+                return;
+            }
+
+            if (audio.paused) {
+                pauseOtherEpisodes(epId);
+                const playPromise = audio.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        showToast('تعذر تشغيل الملف الصوتي، تأكدي من وجود الملف في مجلد audio');
+                    });
+                }
+            } else {
+                audio.pause();
+            }
+        }
+
+        function seekEpisodeAudio(epId, percentVal) {
+            const audio = document.getElementById(`podcast-audio-${epId}`);
+            if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+            const pct = parseFloat(percentVal) / 100;
+            audio.currentTime = pct * audio.duration;
+        }
+
+        function onEpisodeMetadataLoaded(epId) {
+            const audio = document.getElementById(`podcast-audio-${epId}`);
+            const label = document.getElementById(`time-label-${epId}`);
+            if (!audio || !label) return;
+            const totalText = Number.isFinite(audio.duration) && audio.duration > 0
+                ? formatTimeSeconds(audio.duration)
+                : (PODCAST_EPISODES.find((e) => e.id === epId)?.duration || '0:00');
+            label.textContent = `${formatTimeSeconds(audio.currentTime)} / ${totalText}`;
+        }
+
+        function onEpisodeTimeUpdate(epId) {
+            const audio = document.getElementById(`podcast-audio-${epId}`);
+            const label = document.getElementById(`time-label-${epId}`);
+            const slider = document.getElementById(`seek-slider-${epId}`);
+            if (!audio || !label) return;
+
+            const totalText = Number.isFinite(audio.duration) && audio.duration > 0
+                ? formatTimeSeconds(audio.duration)
+                : (PODCAST_EPISODES.find((e) => e.id === epId)?.duration || '0:00');
+            label.textContent = `${formatTimeSeconds(audio.currentTime)} / ${totalText}`;
+
+            if (slider && Number.isFinite(audio.duration) && audio.duration > 0) {
+                slider.value = String((audio.currentTime / audio.duration) * 100);
+            }
+        }
+
+        function onEpisodePlayState(epId, isPlaying) {
+            const capsule = document.getElementById(`audio-capsule-${epId}`);
+            const glyph = document.getElementById(`play-glyph-${epId}`);
+            if (capsule) {
+                capsule.classList.toggle('is-playing', isPlaying);
+            }
+            if (glyph) {
+                glyph.textContent = isPlaying ? '❚❚' : '▶';
+            }
+        }
+
+        function onEpisodeEnded(epId) {
+            onEpisodePlayState(epId, false);
+            const slider = document.getElementById(`seek-slider-${epId}`);
+            if (slider) slider.value = '0';
+            onEpisodeTimeUpdate(epId);
+        }
+
+        function onEpisodeAudioError(epId) {
+            onEpisodePlayState(epId, false);
+            showToast(`الحلقة ${epId}: تعذر تحميل الملف الصوتي من المسار المحدد`);
+        }
+
+        function renderPodcastEpisodes() {
+            const grid = document.getElementById('podcast-episodes-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const savedUrls = getSavedAudioUrls();
+
+            PODCAST_EPISODES.forEach((ep) => {
+                const rawUrl = savedUrls[ep.id] || ep.defaultAudioUrl || '';
+
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-3xl p-6 border border-cream-200 card-shadow flex flex-col justify-between gap-4';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">${ep.tag}</span>
+                            <button type="button" onclick="copyEpisodeTranscript(${ep.id})" class="text-xs font-bold text-burgundy-600 hover:text-burgundy-800 flex items-center gap-1 bg-cream-100 px-2.5 py-1 rounded-lg transition">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>نسخ النص</span>
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-lg sm:text-xl text-burgundy-800 mb-3">${ep.title}</h3>
+
+                        <div id="podcast-player-slot-${ep.id}">
+                            ${buildEmbeddedPlayerHtml(ep.id, rawUrl, `0:00 / ${ep.duration}`)}
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 mb-3">
+                            <div class="flex gap-1.5">
+                                <input type="text" id="podcast-url-input-${ep.id}" value="${rawUrl}" placeholder="مسار الملف مثل: audio/audio-ep1.mp3" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs focus:outline-hidden focus:border-burgundy-500">
+                                <button type="button" onclick="applyEpisodeAudioUrl(${ep.id})" class="bg-burgundy-700 hover:bg-burgundy-800 text-white px-3 py-2 rounded-xl text-xs font-bold shrink-0 transition">حفظ</button>
+                            </div>
+                            <label class="cursor-pointer bg-cream-100 hover:bg-cream-200 text-burgundy-800 px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border border-cream-300 transition">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                <span>رفع ملف صوتي بديل</span>
+                                <input type="file" accept="audio/*" onchange="applyEpisodeAudioFile(${ep.id}, event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-cream-100 pt-3">
+                        <button type="button" onclick="toggleTranscript(${ep.id})" class="w-full text-right text-xs font-bold text-burgundy-700 hover:text-burgundy-900 flex items-center justify-between py-1">
+                            <span>عرض / إخفاء نص الحلقة</span>
+                            <span id="transcript-arrow-${ep.id}">▼</span>
+                        </button>
+                        <div id="transcript-box-${ep.id}" class="hidden mt-2 p-4 rounded-2xl bg-cream-50 border border-cream-200 text-xs sm:text-sm text-stone-700 leading-loose whitespace-pre-line">${ep.transcript}</div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        function applyEpisodeAudioUrl(epId) {
+            const input = document.getElementById(`podcast-url-input-${epId}`);
+            const slot = document.getElementById(`podcast-player-slot-${epId}`);
+            const ep = PODCAST_EPISODES.find((item) => item.id === epId);
+            if (!input || !slot) return;
+
+            const rawUrl = input.value.trim();
+            saveAudioUrlForEpisode(epId, rawUrl);
+            slot.innerHTML = buildEmbeddedPlayerHtml(epId, rawUrl, `0:00 / ${ep ? ep.duration : '0:00'}`);
+            showToast(rawUrl ? 'تم تحديث مسار الحلقة داخل الصفحة' : 'تم تفريغ مسار الحلقة');
+        }
+
+        function applyEpisodeAudioFile(epId, event) {
+            const file = event.target.files && event.target.files[0];
+            const slot = document.getElementById(`podcast-player-slot-${epId}`);
+            if (!file || !slot) return;
+
+            const objectUrl = URL.createObjectURL(file);
+            slot.innerHTML = buildEmbeddedPlayerHtml(epId, objectUrl, '0:00');
+            pauseOtherEpisodes(epId);
+
+            const audio = document.getElementById(`podcast-audio-${epId}`);
+            if (audio) {
+                audio.play().catch(() => {});
+            }
+            showToast(`تم تشغيل الملف الصوتي: ${file.name}`);
+        }
+
+        function toggleTranscript(epId) {
+            const box = document.getElementById(`transcript-box-${epId}`);
+            const arrow = document.getElementById(`transcript-arrow-${epId}`);
+            if (!box || !arrow) return;
+
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden');
+            arrow.textContent = isHidden ? '▲' : '▼';
+        }
+
+        async function copyEpisodeTranscript(epId) {
+            const ep = PODCAST_EPISODES.find((item) => item.id === epId);
+            if (!ep) return;
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(ep.transcript);
+                } else {
+                    const temp = document.createElement('textarea');
+                    temp.value = ep.transcript;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                }
+                showToast(`تم نسخ نص ${ep.tag}`);
+            } catch {
+                showToast('تعذر النسخ تلقائياً');
+            }
+        }
+
+        // ==========================================
+        // اختبار الإعراب واللغويات
+        // ==========================================
         function loadQuestion() {
             answered = false;
             const q = QUIZ_QUESTIONS[currentQuestionIndex];
@@ -868,9 +1279,7 @@
         function saveGratitudeCards(cards) {
             try {
                 localStorage.setItem(STORAGE_KEYS.gratitude, JSON.stringify(cards));
-            } catch {
-                // تجاهل أخطاء التخزين في وضع التصفح الخاص
-            }
+            } catch {}
         }
 
         function updateCounterDisplay(count) {
@@ -1037,6 +1446,7 @@
 
         // تهيئة الصفحة
         setDynamicDates();
+        renderPodcastEpisodes();
         renderInitiatives();
         renderGratitudeCards();
         try {
