@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة إشراقة اللغة والمبادرات التربوية بإشراف المعلمة زهراء الحسني لتعلم اللغة العربية وتنمية المهارات والمبادرات التربوية.">
+    <title>إشراقة اللغة والمبادرات التربوية | أ. زهراء الحسني</title>
+
+    <!-- تحميل Tailwind CSS للتصميم المتجاوب والعصري -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Tajawal و Amiri من Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة Lucide للأيقونات العصرية -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- مكتبة Canvas Confetti للاحتفال -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- مكتبة html2canvas لتصدير البطاقة كصورة عالية الجودة -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F9F5EE',
+                            200: '#F1E8D9',
+                            300: '#E5D5BC',
+                        },
+                        burgundy: {
+                            50: '#FDF2F4',
+                            100: '#FCE7EB',
+                            200: '#F8D0D8',
+                            500: '#A63A50',
+                            600: '#88293D',
+                            700: '#6D1D2F',
+                            800: '#541423',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C59B27',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #3D2B2E;
+            scroll-behavior: smooth;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px -5px rgba(109, 29, 47, 0.07);
+        }
+        .card-hover {
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px -6px rgba(109, 29, 47, 0.13);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float { animation: none; }
+            body { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800">
+
+    <!-- شريط التنقل العلوي -->
+    <nav aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-burgundy-700 text-cream-50 flex items-center justify-center font-serif text-xl font-bold shadow-sm group-hover:bg-burgundy-800 transition">
+                        ض
+                    </div>
+                    <div>
+                        <span class="block font-bold text-burgundy-800 text-base sm:text-lg leading-tight">إشراقة اللغة</span>
+                        <span class="block text-xs text-burgundy-500 font-medium">أ. زهراء الحسني</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center gap-6 text-sm font-medium text-burgundy-800">
+                    <a href="#quiz-section" class="hover:text-burgundy-500 transition">تحدي الإعراب</a>
+                    <a href="#initiatives-section" class="hover:text-burgundy-500 transition">المبادرات والقيم</a>
+                    <a href="#gratitude-wall" class="hover:text-burgundy-500 transition">بصمة امتنان</a>
+                    <a href="#certificate-section" class="hover:text-burgundy-500 transition">بطاقة شكر فورية</a>
+                    <a href="#evaluation-section" class="hover:text-burgundy-500 transition">خطط التحسين</a>
+                </div>
+
+                <button type="button" onclick="copyPageLink()" class="flex items-center gap-2 bg-burgundy-100 hover:bg-burgundy-200 text-burgundy-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>نسخ الرابط</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط تنقل سفلي سريع للجوال -->
+        <div class="md:hidden flex overflow-x-auto no-scrollbar gap-2 px-4 py-2 bg-cream-100/80 border-t border-cream-200 text-xs font-bold text-burgundy-700">
+            <a href="#quiz-section" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white shadow-2xs">🎯 تحدي الإعراب</a>
+            <a href="#initiatives-section" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white shadow-2xs">🌱 المبادرات</a>
+            <a href="#gratitude-wall" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white shadow-2xs">💌 بصمة امتنان</a>
+            <a href="#certificate-section" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white shadow-2xs">🏆 بطاقتك الفورية</a>
+            <a href="#evaluation-section" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white shadow-2xs">📊 خطط التحسين</a>
+        </div>
+    </nav>
+
+    <!-- إشعار منبثق مخصص -->
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-burgundy-800 text-cream-50 px-6 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold border border-burgundy-600">
+            <i data-lucide="sparkles" class="w-5 h-5 text-gold-400 shrink-0"></i>
+            <span id="toast-message">تم التنفيذ بنجاح!</span>
+        </div>
+    </div>
+
+    <!-- القسم الأول: الواجهة الترحيبية -->
+    <header class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 px-4">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-burgundy-100/60 blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cream-200/70 blur-3xl -z-10"></div>
+
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-50 border border-burgundy-200 text-burgundy-700 text-xs sm:text-sm font-bold mb-6 animate-float">
+                <i data-lucide="feather" class="w-4 h-4"></i>
+                <span>منصة تفاعلية للغة العربية والمبادرات التربوية</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-burgundy-800 mb-6 leading-tight">
+                أهلاً بكم في واحة <span class="text-burgundy-500 underline decoration-cream-300 decoration-4 underline-offset-8">إشراقة اللغة</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto leading-relaxed mb-8">
+                مساحة إبداعية تفاعلية بإشراف المعلمة <strong class="text-burgundy-700">زهراء الحسني</strong> (معلمة اللغة العربية للمرحلة المتوسطة)؛ نجمع فيها بين متعة تعلم لغتنا الخالدة، وأثر المبادرات القيمية، والتميز التعليمي.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#quiz-section" class="bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base shadow-lg shadow-burgundy-700/20 transition flex items-center gap-2 active:scale-95">
+                    <i data-lucide="play-circle" class="w-5 h-5"></i>
+                    <span>ابدأ تحدي الإعراب الآن</span>
+                </a>
+                <a href="#certificate-section" class="bg-white hover:bg-cream-100 text-burgundy-700 border-2 border-burgundy-200 px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base transition flex items-center gap-2 active:scale-95">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                    <span>اصنع بطاقة شكر باسمك</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto mt-14">
+                <div class="bg-white/80 backdrop-blur-2xs p-4 rounded-2xl border border-cream-200 card-shadow">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">6</div>
+                    <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">مبادرات تربوية</div>
+                </div>
+                <div class="bg-white/80 backdrop-blur-2xs p-4 rounded-2xl border border-cream-200 card-shadow">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">100%</div>
+                    <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">تفاعل وإبداع</div>
+                </div>
+                <div class="bg-white/80 backdrop-blur-2xs p-4 rounded-2xl border border-cream-200 card-shadow">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">لغتي</div>
+                    <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">ثاني وثالث متوسط</div>
+                </div>
+                <div class="bg-white/80 backdrop-blur-2xs p-4 rounded-2xl border border-cream-200 card-shadow">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700" id="visitor-counter">142</div>
+                    <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">بصمة ومشاركة</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الثاني: تحدي الإعراب واللغويات التفاعلي -->
+    <section id="quiz-section" class="py-16 px-4 bg-cream-100/70 border-y border-cream-200">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">العب وتعلّم</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-3">تحدي الإعراب واللغويات التفاعلي</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2">اختبر مهاراتك في النحو والإملاء للمرحلة المتوسطة واجمع النقاط الذهبية!</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-cream-200 card-shadow">
+                <!-- شريط التقدم والنقاط -->
+                <div class="flex flex-wrap justify-between items-center gap-4 pb-4 mb-4 border-b border-cream-200">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-burgundy-700 text-cream-50 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl" id="question-number">السؤال 1 من 6</span>
+                        <span class="text-xs sm:text-sm text-stone-500 font-medium" id="question-category">المهارة: الوظيفة النحوية</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-cream-100 px-4 py-1.5 rounded-xl border border-cream-300">
+                        <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                        <span class="text-sm font-extrabold text-burgundy-800">النقاط: <span id="quiz-score">0</span></span>
+                    </div>
+                </div>
+
+                <!-- شريط نسبة التقدم -->
+                <div class="w-full bg-cream-200 h-2 rounded-full overflow-hidden mb-6">
+                    <div id="quiz-progress-bar" class="bg-burgundy-600 h-full rounded-full transition-all duration-300" style="width: 16.6%"></div>
+                </div>
+
+                <div id="quiz-content">
+                    <div class="bg-cream-50 rounded-2xl p-5 sm:p-6 mb-6 border border-cream-200 text-center">
+                        <p class="text-lg sm:text-2xl font-bold text-burgundy-800 leading-relaxed" id="question-text">
+                            جاري تحميل السؤال...
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="options-container"></div>
+
+                    <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl text-sm sm:text-base font-bold flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <span id="feedback-icon" class="text-2xl"></span>
+                            <span id="feedback-text"></span>
+                        </div>
+                        <button type="button" onclick="nextQuestion()" class="bg-burgundy-700 hover:bg-burgundy-800 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0">
+                            السؤال التالي ←
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-result" class="hidden text-center py-6">
+                    <div class="w-20 h-20 bg-burgundy-100 text-burgundy-700 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+                        🏆
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mb-2">أحسنتِ! أتممتِ التحدي بنجاح</h3>
+                    <p class="text-stone-600 mb-6" id="final-score-text">حصلتِ على 60 من 60 نقطة!</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button type="button" onclick="restartQuiz()" class="bg-burgundy-700 hover:bg-burgundy-800 text-white px-6 py-3 rounded-xl font-bold text-sm transition">
+                            إعادة التحدي مرة أخرى
+                        </button>
+                        <a href="#certificate-section" class="bg-cream-200 hover:bg-cream-300 text-burgundy-800 px-6 py-3 rounded-xl font-bold text-sm transition">
+                            استخراج شهادة التفوق ✨
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الثالث: ركن المبادرات والقيم -->
+    <section id="initiatives-section" class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">أثرٌ يبقى</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-3">ركن المبادرات التربوية والقيم</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2">انقري على أي مبادرة لاستعراض تفاصيلها وأهدافها في تنمية مهارات الطالبات</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="initiatives-grid"></div>
+        </div>
+    </section>
+
+    <!-- نافذة منبثقة لتفاصيل المبادرة -->
+    <div id="initiative-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleModalBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-burgundy-800/40 backdrop-blur-2xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-cream-200 shadow-2xl relative">
+            <button type="button" onclick="closeInitiativeModal()" aria-label="إغلاق النافذة" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-burgundy-800 flex items-center justify-center font-bold transition">
+                ✕
+            </button>
+            <div class="inline-block px-3 py-1 rounded-full bg-burgundy-100 text-burgundy-700 text-xs font-bold mb-3" id="modal-tag">مبادرة تربوية</div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mb-3" id="modal-title">عنوان المبادرة</h3>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-5" id="modal-desc">وصف المبادرة</p>
+            <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200 mb-6">
+                <h4 class="font-bold text-sm text-burgundy-800 mb-2">أبرز الأهداف والمخرجات:</h4>
+                <ul class="text-xs sm:text-sm text-stone-600 space-y-1.5 list-disc list-inside" id="modal-goals"></ul>
+            </div>
+            <button type="button" onclick="closeInitiativeModal()" class="w-full bg-burgundy-700 hover:bg-burgundy-800 text-white py-3 rounded-xl font-bold text-sm transition">
+                إغلاق النافذة
+            </button>
+        </div>
+    </div>
+
+    <!-- القسم الرابع: حائط بصمة امتنان التفاعلي -->
+    <section id="gratitude-wall" class="py-16 px-4 bg-burgundy-50/60 border-y border-burgundy-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-white px-3 py-1 rounded-full border border-burgundy-200">شاركينا كلمتك</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-3">حائط "بصمة امتنان" التفاعلي</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2">اتركي رسالة شكر، دعوة صادقة، أو كلمة ملهمة لتظهر فوراً على لوحة الحائط</p>
+            </div>
+
+            <form onsubmit="addGratitudeCard(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-burgundy-200 card-shadow mb-10 max-w-2xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="sender-name" class="block text-xs font-bold text-burgundy-800 mb-1.5">الاسم الكريم (أو اللقب)</label>
+                        <input type="text" id="sender-name" maxlength="60" placeholder="مثال: الطالبة سارة / ولية أمر" class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-sm">
+                    </div>
+                    <div>
+                        <label for="sender-role" class="block text-xs font-bold text-burgundy-800 mb-1.5">الصفة</label>
+                        <select id="sender-role" class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-sm">
+                            <option value="طالبة مبدعة 🌸">طالبة مبدعة 🌸</option>
+                            <option value="ولية أمر 🤍">ولية أمر 🤍</option>
+                            <option value="معلمة / مشرفة ✨">معلمة / مشرفة ✨</option>
+                            <option value="زائرة كريمة 🌿">زائرة كريمة 🌿</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="sender-message" class="block text-xs font-bold text-burgundy-800 mb-1.5">رسالة الامتنان أو التشجيع</label>
+                    <textarea id="sender-message" rows="3" maxlength="320" placeholder="اكتبي هنا بصمتك الجميلة..." class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 active:scale-95">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>تثبيت البصمة على الحائط</span>
+                </button>
+            </form>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="gratitude-cards-container"></div>
+        </div>
+    </section>
+
+    <!-- القسم الخامس: مولد بطاقات الشكر والتقدير الفورية -->
+    <section id="certificate-section" class="py-16 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">تقدير فوري</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-3">اصنع بطاقة شكر وتقدير باسمك</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2">اكتبي اسمكِ أو اسم من تحبين، واختاري نوع البطاقة لتحميلها أو حفظها فوراً</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-cream-200 card-shadow">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="cert-name-input" class="block text-xs font-bold text-burgundy-800 mb-1.5">الاسم المراد كتابته في البطاقة</label>
+                            <input type="text" id="cert-name-input" maxlength="55" oninput="updateCertificate()" placeholder="اكتبي الاسم هنا..." class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-sm font-bold">
+                        </div>
+
+                        <div>
+                            <label for="cert-type-input" class="block text-xs font-bold text-burgundy-800 mb-1.5">اختر مناسبة البطاقة</label>
+                            <select id="cert-type-input" onchange="updateCertificate()" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-sm">
+                                <option value="excellence">شهادة تفوق في تحدي الإعراب واللغويات</option>
+                                <option value="initiative">شهادة مشاركة فاعلة في المبادرات التربوية</option>
+                                <option value="gratitude">بطاقة شكر وتقدير لولية أمر متميزة</option>
+                                <option value="visitor">بطاقة ترحيب وتقدير لزيارة المنصة</option>
+                            </select>
+                        </div>
+
+                        <button type="button" onclick="celebrateCertificate()" class="w-full bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shadow-md active:scale-95">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+                            <span>اعتماد البطاقة والاحتفال بها</span>
+                        </button>
+
+                        <button type="button" id="download-cert-btn" onclick="downloadCertificateImage()" class="w-full bg-cream-100 hover:bg-cream-200 text-burgundy-800 border border-burgundy-200 py-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 active:scale-95">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>تحميل البطاقة كصورة (PNG)</span>
+                        </button>
+
+                        <p class="text-xs text-stone-400 text-center">💡 يمكنكِ تحميل البطاقة مباشرة أو التقاط صورة للشاشة</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div id="certificate-preview" class="bg-cream-50 p-4 sm:p-6 rounded-3xl border-2 border-burgundy-200 shadow-xl relative overflow-hidden">
+                        <div class="bg-white rounded-2xl p-6 sm:p-10 border-4 border-double border-burgundy-600 text-center relative">
+                            <div class="w-8 h-8 border-t-2 border-r-2 border-gold-500 absolute top-3 right-3"></div>
+                            <div class="w-8 h-8 border-t-2 border-l-2 border-gold-500 absolute top-3 left-3"></div>
+                            <div class="w-8 h-8 border-b-2 border-r-2 border-gold-500 absolute bottom-3 right-3"></div>
+                            <div class="w-8 h-8 border-b-2 border-l-2 border-gold-500 absolute bottom-3 left-3"></div>
+
+                            <div class="inline-block px-4 py-1 rounded-full bg-burgundy-50 text-burgundy-700 text-xs font-bold mb-3">
+                                مبادرة إشراقة اللغة والمبادرات التربوية
+                            </div>
+
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mb-3" id="cert-title-display">
+                                شهادة تفوق وتميز لغوي
+                            </h3>
+
+                            <p class="text-xs sm:text-sm text-stone-500 mb-2">تتقدم معلمة اللغة العربية بكل فخر واعتزاز بتكريم</p>
+
+                            <div class="my-4 py-2 px-6 bg-cream-100/80 rounded-xl inline-block border border-cream-300">
+                                <span class="font-serif text-xl sm:text-3xl font-bold text-burgundy-700" id="cert-name-display">
+                                    المبدعة المتألقة
+                                </span>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-stone-600 max-w-md mx-auto leading-relaxed mb-6" id="cert-body-display">
+                                وذلك نظير تميزها وتفاعلها الرائع في تحدي الإعراب والمهارات اللغوية، متمنين لها دوام التوفيق والنجاح.
+                            </p>
+
+                            <div class="pt-4 border-t border-cream-200 flex justify-between items-center text-xs sm:text-sm">
+                                <div class="text-right">
+                                    <span class="text-stone-400 block text-xs">التاريخ</span>
+                                    <span class="font-bold text-burgundy-800" id="cert-date-display">1448 هـ</span>
+                                </div>
+                                <div class="text-left">
+                                    <span class="text-stone-400 block text-xs">إعداد المعلمة</span>
+                                    <span class="font-bold text-burgundy-800">زهراء الحسني</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم السادس: التقويم وخطط التحسين -->
+    <section id="evaluation-section" class="py-16 px-4 bg-cream-100/70 border-t border-cream-200">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">الجودة والتميز</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-3">مؤشرات التميز وخطط التحسين</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2">لمحة تنظيمية عن مجالات التعليم والتعلم وتطوير نواتج الطالبات</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-cream-200 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-lg">المؤشر الأول</span>
+                        <span class="text-sm font-extrabold text-burgundy-700">95%</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-burgundy-800 mb-2">تفعيل التعلم النشط</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                        توظيف استراتيجيات الحوار، الخرائط الذهنية، والألعاب اللغوية الرقمية لرفع دافعية الطالبات نحو التعلم.
+                    </p>
+                    <div class="w-full bg-cream-200 h-2 rounded-full overflow-hidden">
+                        <div class="bg-burgundy-600 h-full rounded-full" style="width: 95%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-cream-200 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-lg">المؤشر الثاني</span>
+                        <span class="text-sm font-extrabold text-burgundy-700">92%</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-burgundy-800 mb-2">تحسين نواتج التعلم (نافس)</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                        بناء خطط علاجية وإثرائية لتنمية مهارات الفهم القرائي والاستيعاب والتحليل النحوي والإملائي.
+                    </p>
+                    <div class="w-full bg-cream-200 h-2 rounded-full overflow-hidden">
+                        <div class="bg-burgundy-600 h-full rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-cream-200 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-lg">المؤشر الثالث</span>
+                        <span class="text-sm font-extrabold text-burgundy-700">98%</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-burgundy-800 mb-2">الشراكة المجتمعية والرقمية</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                        إشراك الأسرة في متابعة تقدم الطالبات وتوثيق المبادرات القيمية عبر منصات تفاعلية سهلة الوصول.
+                    </p>
+                    <div class="w-full bg-cream-200 h-2 rounded-full overflow-hidden">
+                        <div class="bg-burgundy-600 h-full rounded-full" style="width: 98%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="bg-burgundy-800 text-cream-100 py-10 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="w-12 h-12 rounded-2xl bg-cream-50 text-burgundy-800 flex items-center justify-center font-serif text-2xl font-bold mx-auto mb-4">
+                ض
+            </div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-cream-50 mb-2">إشراقة اللغة والمبادرات التربوية</h2>
+            <p class="text-cream-200 text-sm mb-6">إعداد وتصميم: المعلمة زهراء الحسني — معلمة اللغة العربية للمرحلة المتوسطة</p>
+            <div class="border-t border-burgundy-700 pt-6 text-xs text-cream-300">
+                جميع الحقوق محفوظة © <span id="footer-year">2026</span> | صُمم بكل حب لخدمة لغتنا الخالدة وطالباتنا المبدعات
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const STORAGE_KEYS = {
+            gratitude: 'ishraqa_gratitude_cards_v1',
+            counter: 'ishraqa_visitor_counter_v1'
+        };
+
+        const DEFAULT_GRATITUDE_CARDS = [
+            {
+                id: 'default-1',
+                name: 'لجين العتيبي',
+                role: 'طالبة مبدعة 🌸',
+                message: 'شكراً معلمتي الغالية زهراء على جعل حصة لغتي أجمل حصة في يومنا الدراسي، تعلمت منكِ حب القراءة والثقة بالنفس.',
+                isCustom: false
+            },
+            {
+                id: 'default-2',
+                name: 'أم ريماس',
+                role: 'ولية أمر 🤍',
+                message: 'كل الشكر والتقدير للأستاذة زهراء الحسني على مبادراتها الرائعة وتواصلها المستمر الذي أحدث فرقاً واضحاً في مستوى ابنتي.',
+                isCustom: false
+            },
+            {
+                id: 'default-3',
+                name: 'أ. نورة الشهري',
+                role: 'معلمة / مشرفة ✨',
+                message: 'إبداع متجدد وتوظيف تقني وتربوي مميز يخدم نواتج التعلم ويعزز القيم الأصيلة لدى الطالبات. بارك الله في جهودك.',
+                isCustom: false
+            }
+        ];
+
+        const QUIZ_QUESTIONS = [
+            {
+                category: 'المهارة: الفاعل وعلامة رفعه',
+                question: 'في جملة: (أبدعَ الطالبانِ في الإلقاء)، ما علامة رفع الفاعل؟',
+                options: ['الضمة الظاهرة', 'الألف لأنه مثنى', 'الواو لأنه جمع مذكر', 'ثبوت النون'],
+                correct: 1,
+                explanation: 'أحسنتِ! (الطالبان) فاعل مرفوع وعلامة رفعه الألف لأنه مثنى.'
+            },
+            {
+                category: 'المهارة: الأسماء الخمسة',
+                question: 'اختر الجملة الصحيحة نحوياً مما يلي:',
+                options: ['كافأ المديرُ أخوك', 'كافأ المديرُ أخيك', 'كافأ المديرُ أخاك', 'كافأ المديرُ أخي'],
+                correct: 2,
+                explanation: 'رائع! (أخاك) مفعول به منصوب وعلامة نصبه الألف لأنه من الأسماء الخمسة.'
+            },
+            {
+                category: 'المهارة: المفعول المطلق',
+                question: 'نوع المفعول المطلق في قوله تعالى: ﴿وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا﴾:',
+                options: ['مؤكد للفعل', 'مبين للنوع', 'مبين للعدد', 'نائب عن المفعول'],
+                correct: 0,
+                explanation: 'إجابة موفقة! (تكليماً) جاء ليؤكد وقوع الفعل.'
+            },
+            {
+                category: 'المهارة: رسم الهمزة المتوسطة',
+                question: 'لماذا كُتبت الهمزة على واو في كلمة (مُؤْمِن)؟',
+                options: ['لأنها مفتوحة وما قبلها مضموم', 'لأنها ساكنة وما قبلها مضموم', 'لأنها مضمومة', 'لأنها متطرفة'],
+                correct: 1,
+                explanation: 'ممتاز! الهمزة ساكنة وما قبلها مضموم، والضمة أقوى من السكون فتُكتب على واو.'
+            },
+            {
+                category: 'المهارة: الأفعال الخمسة',
+                question: 'علامة جزم الفعل المضارع في جملة: (الطالباتُ المجتهداتُ لم يُقصِّروا في الواجب):',
+                options: ['السكون', 'حذف حرف العلة', 'حذف النون', 'الفتحة'],
+                correct: 2,
+                explanation: 'بارك الله فيكِ! الأفعال الخمسة تُجزم وعلامة جزمها حذف النون.'
+            },
+            {
+                category: 'المهارة: التمييز',
+                question: 'في جملة: (اشتريتُ عشرينَ كتاباً)، ما إعراب كلمة (كتاباً)؟',
+                options: ['مفعول به منصوب', 'تمييز منصوب', 'حال منصوبة', 'نعت منصوب'],
+                correct: 1,
+                explanation: 'إجابة ذكية! الاسم النكرة المنصوب بعد الأعداد (11-99) يُعرب تمييزاً منصوباً.'
+            }
+        ];
+
+        const INITIATIVES_DATA = [
+            {
+                tag: 'قيم ومواطنة',
+                title: 'مبادرة بصمة امتنان',
+                icon: 'heart-handshake',
+                tone: 'bg-burgundy-100 text-burgundy-700',
+                summary: 'تعزيز ثقافة الشكر والتقدير بين الطالبات والمعلمات وأولياء الأمور، وبناء بيئة مدرسية إيجابية يسودها الود والاحترام.',
+                desc: 'مبادرة تربوية تهدف إلى ترسيخ قيمة الشكر والامتنان في نفوس الطالبات تجاه الوطن، الوالدين، المعلمات، والزميلات.',
+                goals: [
+                    'بناء بيئة صفية إيجابية خالية من التنمر.',
+                    'تخصيص لوحة حائطية ورقمية لتدوين رسائل الشكر.',
+                    'تعزيز الذكاء العاطفي والتواصل الإيجابي لدى الطالبات.'
+                ]
+            },
+            {
+                tag: 'إعلام ومهارات لغوية',
+                title: 'بودكاست لغتي',
+                icon: 'mic',
+                tone: 'bg-cream-200 text-burgundy-700',
+                summary: 'منصة صوتية إبداعية تتيح للطالبات التحدث بالفصحى، وإلقاء النصوص الأدبية، ومناقشة موضوعات ثقافية بأسلوب إذاعي شيق.',
+                desc: 'إذاعة رقمية بصوت طالبات المرحلة المتوسطة لإبراز جماليات اللغة العربية، وسرد القصص، ومناقشة الكتب الملهمة.',
+                goals: [
+                    'تنمية مهارات التحدث باللغة العربية الفصحى بطلاقة.',
+                    'كسر حاجز الخجل وبناء الثقة أثناء الإلقاء الصوتي.',
+                    'ربط المنهج الدراسي بمهارات الإعلام الرقمي الحديث.'
+                ]
+            },
+            {
+                tag: 'مهارات التواصل',
+                title: 'صنّاع الحوار',
+                icon: 'messages-square',
+                tone: 'bg-burgundy-100 text-burgundy-700',
+                summary: 'تنمية مهارات الإقناع، وإدارة الندوات، وآداب الاختلاف والحوار البناء لدى طالبات المرحلة المتوسطة.',
+                desc: 'برنامج تدريبي تطبيقي يدرب الطالبات على أصول الحوار الهادف، وإدارة الندوات المصغرة، واحترام الرأي الآخر.',
+                goals: [
+                    'تطبيق وحدات التواصل الشفهي في منهج لغتي عملياً.',
+                    'تنمية مهارات التفكير الناقد والإقناع المنطقي.',
+                    'إعداد جيل واعٍ قادر على التعبير عن أفكاره بأدب واتزان.'
+                ]
+            },
+            {
+                tag: 'إبداع أدبي',
+                title: 'أقلام واعدة',
+                icon: 'pen-tool',
+                tone: 'bg-cream-200 text-burgundy-700',
+                summary: 'اكتشاف ورعاية المواهب الطلابية في الكتابة الإبداعية، القصة القصيرة، والتلخيص، وتحسين جودة الخط العربي.',
+                desc: 'حاضنة للمواهب الكتابية في الصفين الثاني والثالث المتوسط لتشجيع الكتابة الإبداعية وتحسين الخط العربي.',
+                goals: [
+                    'إصدار كتيبات إلكترونية تضم إبداعات الطالبات القصصية.',
+                    'تخصيص ورش مصغرة لتحسين خطي النسخ والرقعة.',
+                    'تحفيز الطالبات على المشاركة في المسابقات الأدبية.'
+                ]
+            },
+            {
+                tag: 'عمل تطوعي',
+                title: 'صنّاع الأثر التطوعي',
+                icon: 'sparkles',
+                tone: 'bg-burgundy-100 text-burgundy-700',
+                summary: 'غرس روح المبادرة والعطاء المجتمعي من خلال مشاريع طلابية تخدم المجتمع المدرسي وتعزز القيم الوطنية.',
+                desc: 'مبادرة تشجع الطالبات على ابتكار أعمال تطوعية بسيطة ذات أثر مستدام داخل المدرسة وخارجها.',
+                goals: [
+                    'غرس حب البذل والعطاء وخدمة المجتمع.',
+                    'تنظيم حملات توعوية لقيمة الرفق والانضباط المدرسي.',
+                    'توثيق ساعات العمل التطوعي وتحفيز المبادرات.'
+                ]
+            },
+            {
+                tag: 'تحصيل دراسي',
+                title: 'أبطال نافس والقراءة',
+                icon: 'book-open-check',
+                tone: 'bg-cream-200 text-burgundy-700',
+                summary: 'رفع نواتج التعلم في الفهم القرائي والتحليل اللغوي استعداداً للاختبارات الوطنية بأسلوب تفاعلي محفز.',
+                desc: 'خطة إثرائية تفاعلية لرفع مستوى الطالبات في مهارات الفهم القرائي استعداداً للاختبارات الوطنية (نافس).',
+                goals: [
+                    'التدريب المستمر على استراتيجيات الفهم القرائي العميق.',
+                    'تحويل نماذج الأسئلة إلى مسابقات تفاعلية ممتعة.',
+                    'تحقيق مراكز متقدمة في نواتج التعلم على مستوى المدرسة.'
+                ]
+            }
+        ];
+
+        const CERTIFICATE_TYPES = {
+            excellence: {
+                title: 'شهادة تفوق وتميز لغوي',
+                body: 'وذلك نظير تميزها وتفاعلها الرائع في تحدي الإعراب والمهارات اللغوية، متمنين لها دوام التوفيق والنجاح.'
+            },
+            initiative: {
+                title: 'شهادة شكر وتقدير',
+                body: 'تقديراً لمشاركتها الفاعلة وعطائها المميز في المبادرات التربوية والقيمية، وإسهامها في نشر الأثر الإيجابي.'
+            },
+            gratitude: {
+                title: 'بطاقة شكر وامتنان',
+                body: 'تقديراً لاهتمامكِ وتعاونكِ المثمر في دعم المسيرة التعليمية، فبكم يكتمل النجاح وتزدهر الأجيال.'
+            },
+            visitor: {
+                title: 'بطاقة ترحيب وتقدير',
+                body: 'نسعد بزيارتكم الكريمة لمنصة إشراقة اللغة والمبادرات التربوية، شاكرين لكم دعمكم وتشجيعكم الدائم.'
+            }
+        };
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+        let toastTimeout = null;
+        let lastFocusedElement = null;
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        async function copyPageLink() {
+            const url = window.location.href;
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(url);
+                } else {
+                    const tempInput = document.createElement('input');
+                    tempInput.value = url;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                }
+                showToast('تم نسخ رابط المنصة! يمكنكِ لصقه ومشاركته الآن');
+            } catch {
+                showToast('تعذر النسخ تلقائياً، يمكنكِ نسخ الرابط من شريط العنوان');
+            }
+        }
+
+        function setDynamicDates() {
+            const now = new Date();
+            const yearEl = document.getElementById('footer-year');
+            if (yearEl) yearEl.textContent = now.getFullYear();
+
+            const certDateEl = document.getElementById('cert-date-display');
+            if (certDateEl) {
+                try {
+                    const hijriDate = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    }).format(now);
+                    certDateEl.textContent = hijriDate;
+                } catch {
+                    certDateEl.textContent = '1448 هـ';
+                }
+            }
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const q = QUIZ_QUESTIONS[currentQuestionIndex];
+            const total = QUIZ_QUESTIONS.length;
+
+            document.getElementById('question-number').textContent = `السؤال ${currentQuestionIndex + 1} من ${total}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'text-right p-4 rounded-2xl border-2 border-cream-200 hover:border-burgundy-400 bg-cream-50/50 hover:bg-burgundy-50/50 font-bold text-sm sm:text-base text-burgundy-800 transition flex items-center justify-between gap-3';
+
+                const labelSpan = document.createElement('span');
+                labelSpan.textContent = option;
+
+                const numSpan = document.createElement('span');
+                numSpan.className = 'w-6 h-6 rounded-full border border-burgundy-300 flex items-center justify-center text-xs shrink-0';
+                numSpan.textContent = String(index + 1);
+
+                btn.append(labelSpan, numSpan);
+                btn.addEventListener('click', () => checkAnswer(index, btn));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            if (answered) return;
+            answered = true;
+
+            const q = QUIZ_QUESTIONS[currentQuestionIndex];
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackText = document.getElementById('feedback-text');
+            const allButtons = Array.from(document.getElementById('options-container').children);
+
+            allButtons.forEach((b) => { b.disabled = true; });
+
+            if (selectedIndex === q.correct) {
+                score += 10;
+                document.getElementById('quiz-score').textContent = score;
+                btnElement.classList.remove('border-cream-200', 'bg-cream-50/50');
+                btnElement.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                feedbackBox.className = 'mt-6 p-4 rounded-2xl text-sm sm:text-base font-bold flex flex-wrap items-center justify-between gap-4 bg-emerald-50 text-emerald-800 border border-emerald-200';
+                feedbackIcon.textContent = '🎉';
+                feedbackText.textContent = q.explanation;
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+                }
+            } else {
+                btnElement.classList.remove('border-cream-200', 'bg-cream-50/50');
+                btnElement.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+                allButtons[q.correct].classList.remove('border-cream-200', 'bg-cream-50/50');
+                allButtons[q.correct].classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                feedbackBox.className = 'mt-6 p-4 rounded-2xl text-sm sm:text-base font-bold flex flex-wrap items-center justify-between gap-4 bg-rose-50 text-rose-800 border border-rose-200';
+                feedbackIcon.textContent = '💡';
+                feedbackText.textContent = `حاولي مجدداً! ${q.explanation}`;
+            }
+            feedbackBox.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < QUIZ_QUESTIONS.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quiz-progress-bar').style.width = '100%';
+                document.getElementById('quiz-content').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+                document.getElementById('final-score-text').textContent = `حصلتِ على ${score} من ${QUIZ_QUESTIONS.length * 10} نقطة!`;
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 } });
+                }
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('quiz-score').textContent = '0';
+            document.getElementById('quiz-content').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            loadQuestion();
+        }
+
+        function renderInitiatives() {
+            const grid = document.getElementById('initiatives-grid');
+            grid.innerHTML = '';
+
+            INITIATIVES_DATA.forEach((item, index) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'text-right bg-white rounded-3xl p-6 border border-cream-200 card-shadow card-hover flex flex-col justify-between focus:outline-hidden focus:ring-2 focus:ring-burgundy-500';
+                card.innerHTML = `
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl ${item.tone} flex items-center justify-center mb-4">
+                            <i data-lucide="${item.icon}" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-burgundy-800 mb-2"></h3>
+                        <p class="text-stone-600 text-sm leading-relaxed"></p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-bold text-burgundy-600">
+                        <span>اضغطي للتفاصيل</span>
+                        <span>←</span>
+                    </div>
+                `;
+                card.querySelector('h3').textContent = item.title;
+                card.querySelector('p').textContent = item.summary;
+                card.addEventListener('click', () => openInitiativeModal(index));
+                grid.appendChild(card);
+            });
+        }
+
+        function openInitiativeModal(index) {
+            const item = INITIATIVES_DATA[index];
+            if (!item) return;
+
+            lastFocusedElement = document.activeElement;
+            document.getElementById('modal-tag').textContent = item.tag;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-desc').textContent = item.desc;
+
+            const goalsList = document.getElementById('modal-goals');
+            goalsList.innerHTML = '';
+            item.goals.forEach((goal) => {
+                const li = document.createElement('li');
+                li.textContent = goal;
+                goalsList.appendChild(li);
+            });
+
+            const modal = document.getElementById('initiative-modal');
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeInitiativeModal() {
+            const modal = document.getElementById('initiative-modal');
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                lastFocusedElement.focus();
+            }
+        }
+
+        function handleModalBackdropClick(event) {
+            if (event.target.id === 'initiative-modal') {
+                closeInitiativeModal();
+            }
+        }
+
+        function getGratitudeCards() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.gratitude);
+                if (!saved) return [...DEFAULT_GRATITUDE_CARDS];
+                const parsed = JSON.parse(saved);
+                return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_GRATITUDE_CARDS];
+            } catch {
+                return [...DEFAULT_GRATITUDE_CARDS];
+            }
+        }
+
+        function saveGratitudeCards(cards) {
+            try {
+                localStorage.setItem(STORAGE_KEYS.gratitude, JSON.stringify(cards));
+            } catch {
+                // تجاهل أخطاء التخزين في وضع التصفح الخاص
+            }
+        }
+
+        function updateCounterDisplay(count) {
+            const counter = document.getElementById('visitor-counter');
+            if (counter) counter.textContent = String(count);
+        }
+
+        function renderGratitudeCards() {
+            const cards = getGratitudeCards();
+            const container = document.getElementById('gratitude-cards-container');
+            container.innerHTML = '';
+
+            cards.forEach((item) => {
+                const card = document.createElement('article');
+                card.className = `bg-white p-5 rounded-2xl border ${item.isCustom ? 'border-burgundy-300' : 'border-cream-200'} card-shadow flex flex-col justify-between`;
+
+                const header = document.createElement('div');
+                header.className = 'flex items-center justify-between gap-2 mb-3';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'font-bold text-sm text-burgundy-800';
+                nameSpan.textContent = item.name;
+
+                const metaGroup = document.createElement('div');
+                metaGroup.className = 'flex items-center gap-1.5 shrink-0';
+
+                const roleSpan = document.createElement('span');
+                roleSpan.className = `text-xs ${item.isCustom ? 'bg-burgundy-100 text-burgundy-700 font-bold' : 'bg-burgundy-50 text-burgundy-600 font-medium'} px-2.5 py-0.5 rounded-full`;
+                roleSpan.textContent = item.role;
+                metaGroup.appendChild(roleSpan);
+
+                if (item.isCustom) {
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.title = 'حذف البصمة';
+                    delBtn.setAttribute('aria-label', `حذف بصمة ${item.name}`);
+                    delBtn.className = 'text-stone-400 hover:text-rose-600 text-xs px-1.5 py-0.5 rounded transition';
+                    delBtn.textContent = '✕';
+                    delBtn.addEventListener('click', () => removeGratitudeCard(item.id));
+                    metaGroup.appendChild(delBtn);
+                }
+
+                header.append(nameSpan, metaGroup);
+
+                const msgP = document.createElement('p');
+                msgP.className = 'text-stone-600 text-sm leading-relaxed';
+                msgP.textContent = item.message;
+
+                card.append(header, msgP);
+                container.appendChild(card);
+            });
+        }
+
+        function addGratitudeCard(event) {
+            if (event) event.preventDefault();
+
+            const nameInput = document.getElementById('sender-name');
+            const roleInput = document.getElementById('sender-role');
+            const msgInput = document.getElementById('sender-message');
+
+            const name = nameInput.value.trim();
+            const role = roleInput.value;
+            const message = msgInput.value.trim();
+
+            if (!name || !message) {
+                showToast('لطفاً اكتبي الاسم والرسالة أولاً 🌸');
+                return;
+            }
+
+            const cards = getGratitudeCards();
+            cards.unshift({
+                id: `custom-${Date.now()}`,
+                name,
+                role,
+                message,
+                isCustom: true
+            });
+            saveGratitudeCards(cards);
+            renderGratitudeCards();
+
+            nameInput.value = '';
+            msgInput.value = '';
+
+            const currentCount = parseInt(document.getElementById('visitor-counter').textContent, 10) || 142;
+            const nextCount = currentCount + 1;
+            updateCounterDisplay(nextCount);
+            try {
+                localStorage.setItem(STORAGE_KEYS.counter, String(nextCount));
+            } catch {}
+
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+            }
+            showToast('تم تثبيت بصمتكِ الجميلة على الحائط! 💌');
+        }
+
+        function removeGratitudeCard(id) {
+            const updated = getGratitudeCards().filter((c) => c.id !== id);
+            saveGratitudeCards(updated);
+            renderGratitudeCards();
+            showToast('تم حذف البصمة بنجاح');
+        }
+
+        function updateCertificate() {
+            const nameVal = document.getElementById('cert-name-input').value.trim();
+            const typeVal = document.getElementById('cert-type-input').value;
+            const preset = CERTIFICATE_TYPES[typeVal] || CERTIFICATE_TYPES.excellence;
+
+            document.getElementById('cert-name-display').textContent = nameVal || 'المبدعة المتألقة';
+            document.getElementById('cert-title-display').textContent = preset.title;
+            document.getElementById('cert-body-display').textContent = preset.body;
+        }
+
+        function celebrateCertificate() {
+            const nameVal = document.getElementById('cert-name-input').value.trim();
+            if (!nameVal) {
+                showToast('اكتبي الاسم أولاً لتظهر البطاقة باسمكِ ✨');
+                return;
+            }
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+            }
+            showToast('تم اعتماد البطاقة! يمكنكِ تحميلها أو حفظها الآن 🏆');
+        }
+
+        async function downloadCertificateImage() {
+            const certElement = document.getElementById('certificate-preview');
+            const btn = document.getElementById('download-cert-btn');
+            if (!certElement || typeof html2canvas !== 'function') {
+                showToast('يمكنكِ حفظ البطاقة عبر التقاط صورة للشاشة');
+                return;
+            }
+
+            try {
+                btn.disabled = true;
+                showToast('جاري تجهيز البطاقة للتحميل...');
+                const canvas = await html2canvas(certElement, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#FDFBF7'
+                });
+                const link = document.createElement('a');
+                const safeName = (document.getElementById('cert-name-input').value.trim() || 'بطاقة-شكر')
+                    .replace(/[^\p{L}\p{N}_-]+/gu, '-');
+                link.download = `إشراقة-اللغة-${safeName}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('تم تحميل البطاقة بنجاح! 🎉');
+            } catch {
+                showToast('تعذر التحميل المباشر، يمكنكِ حفظها بلقطة شاشة');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('initiative-modal');
+                if (modal && !modal.classList.contains('hidden')) {
+                    closeInitiativeModal();
+                }
+            }
+        });
+
+        // تهيئة الصفحة
+        setDynamicDates();
+        renderInitiatives();
+        renderGratitudeCards();
+        try {
+            const savedCount = localStorage.getItem(STORAGE_KEYS.counter);
+            if (savedCount && !Number.isNaN(parseInt(savedCount, 10))) {
+                updateCounterDisplay(parseInt(savedCount, 10));
+            }
+        } catch {}
+        updateCertificate();
+        loadQuestion();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
