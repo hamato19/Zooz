@@ -917,7 +917,7 @@
         function toggleEpisodeAudio(epId) {
             const audio = document.getElementById(`podcast-audio-${epId}`);
             if (!audio || !audio.src) {
-                showToast('ارفعي ملفاً صوتياً أو أدخلي مسار الملف أولاً');
+                showToast('أدخلي مسار الملف الصوتي أولاً');
                 return;
             }
 
@@ -1018,16 +1018,9 @@
                             ${buildEmbeddedPlayerHtml(ep.id, rawUrl, `0:00 / ${ep.duration}`)}
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 mb-3">
-                            <div class="flex gap-1.5">
-                                <input type="text" id="podcast-url-input-${ep.id}" value="${rawUrl}" placeholder="مسار الملف مثل: audio/audio-ep1.mp3" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs focus:outline-hidden focus:border-burgundy-500">
-                                <button type="button" onclick="applyEpisodeAudioUrl(${ep.id})" class="bg-burgundy-700 hover:bg-burgundy-800 text-white px-3 py-2 rounded-xl text-xs font-bold shrink-0 transition">حفظ</button>
-                            </div>
-                            <label class="cursor-pointer bg-cream-100 hover:bg-cream-200 text-burgundy-800 px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border border-cream-300 transition">
-                                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                                <span>رفع ملف صوتي بديل</span>
-                                <input type="file" accept="audio/*" onchange="applyEpisodeAudioFile(${ep.id}, event)" class="hidden">
-                            </label>
+                        <div class="flex gap-1.5 mt-3 mb-3">
+                            <input type="text" id="podcast-url-input-${ep.id}" value="${rawUrl}" placeholder="مسار الملف مثل: audio/audio-ep1.mp3" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs focus:outline-hidden focus:border-burgundy-500">
+                            <button type="button" onclick="applyEpisodeAudioUrl(${ep.id})" class="bg-burgundy-700 hover:bg-burgundy-800 text-white px-3 py-2 rounded-xl text-xs font-bold shrink-0 transition">حفظ</button>
                         </div>
                     </div>
 
@@ -1058,22 +1051,6 @@
             saveAudioUrlForEpisode(epId, rawUrl);
             slot.innerHTML = buildEmbeddedPlayerHtml(epId, rawUrl, `0:00 / ${ep ? ep.duration : '0:00'}`);
             showToast(rawUrl ? 'تم تحديث مسار الحلقة داخل الصفحة' : 'تم تفريغ مسار الحلقة');
-        }
-
-        function applyEpisodeAudioFile(epId, event) {
-            const file = event.target.files && event.target.files[0];
-            const slot = document.getElementById(`podcast-player-slot-${epId}`);
-            if (!file || !slot) return;
-
-            const objectUrl = URL.createObjectURL(file);
-            slot.innerHTML = buildEmbeddedPlayerHtml(epId, objectUrl, '0:00');
-            pauseOtherEpisodes(epId);
-
-            const audio = document.getElementById(`podcast-audio-${epId}`);
-            if (audio) {
-                audio.play().catch(() => {});
-            }
-            showToast(`تم تشغيل الملف الصوتي: ${file.name}`);
         }
 
         function toggleTranscript(epId) {
