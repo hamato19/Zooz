@@ -301,21 +301,35 @@ function showToast(message) {
 }
 
 async function copyPageLink() {
-    const url = window.location.href;
+    const shareUrl = 'https://scoolarbic.vercel.app';
+    const shareText = 'المعلمة زهراء الحسني: ندعوكم لمشاركتنا عبر إشراقة اللغة';
+
+    if (typeof openSocialShareModal === 'function') {
+        openSocialShareModal();
+        return;
+    }
+
+    if (navigator.share) {
+        try {
+            await navigator.share({ title: shareText, text: shareText, url: shareUrl });
+            return;
+        } catch {}
+    }
+
     try {
         if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(url);
+            await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
         } else {
             const tempInput = document.createElement('input');
-            tempInput.value = url;
+            tempInput.value = `${shareText}\n${shareUrl}`;
             document.body.appendChild(tempInput);
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
         }
-        showToast('تم نسخ رابط الصفحة! يمكنكِ لصقه ومشاركته الآن');
+        showToast('تم نسخ رسالة المشاركة والرابط!');
     } catch {
-        showToast('تعذر النسخ تلقائياً، يمكنكِ نسخ الرابط من شريط العنوان');
+        showToast('تعذر المشاركة تلقائياً، يمكنكِ نسخ الرابط من شريط العنوان');
     }
 }
 
@@ -353,6 +367,7 @@ function renderSharedShell(activePage) {
     const navItems = [
         { href: 'index.html', key: 'home', label: 'الرئيسية', mobileLabel: '🏠 الرئيسية' },
         { href: 'quiz.html', key: 'quiz', label: 'تحدي الإعراب', mobileLabel: '🎯 تحدي الإعراب' },
+        { href: 'nafis.html', key: 'nafis', label: 'بنك أسئلة نافس', mobileLabel: '📘 بنك أسئلة نافس' },
         { href: 'podcast.html', key: 'podcast', label: 'بودكاست لغتي', mobileLabel: '🎙️ بودكاست لغتي' },
         { href: 'initiatives.html', key: 'initiatives', label: 'المبادرات والقيم', mobileLabel: '🌱 المبادرات' },
         { href: 'gratitude.html', key: 'gratitude', label: 'بصمة امتنان', mobileLabel: '💌 بصمة امتنان' },
@@ -396,7 +411,7 @@ function renderSharedShell(activePage) {
                     <div class="flex items-center gap-2 shrink-0">
                         <button type="button" onclick="copyPageLink()" class="flex items-center gap-2 bg-burgundy-100 hover:bg-burgundy-200 text-burgundy-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95">
                             <i data-lucide="share-2" class="w-4 h-4"></i>
-                            <span>نسخ الرابط</span>
+                            <span>مشاركة الرابط</span>
                         </button>
 
                         <button
