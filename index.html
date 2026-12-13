@@ -45,7 +45,24 @@
             transform: translateX(-4px);
         }
 
-        /* ضمان ظهور زر الـ 3 شرطات على أقصى اليسار في الجوال */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* إصلاح صف الهيدر وثبات زر الـ 3 شرطات في الجوال */
+        #site-nav .nav-row {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            height: 64px !important;
+        }
+
         @media (max-width: 1023.98px) {
             #mobile-menu-btn {
                 display: inline-flex !important;
@@ -57,9 +74,10 @@
                 height: 42px !important;
                 margin-right: auto !important;
                 margin-left: 0 !important;
+                flex-shrink: 0 !important;
                 visibility: visible !important;
                 opacity: 1 !important;
-                z-index: 50 !important;
+                z-index: 60 !important;
             }
             #mobile-menu-btn span {
                 display: block !important;
@@ -75,28 +93,28 @@
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800">
-    <!-- هيدر متجاوب مع 3 شرطات على اليسار في الجوال (بدون أيقونة الرئيسية) -->
-    <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <!-- هيدر متجاوب مع 3 شرطات على اليسار في الجوال -->
+    <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
+        <div class="nav-row max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
             <!-- الشعار والعنوان (يمين في RTL) -->
             <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
                 <div class="w-10 h-10 rounded-xl bg-burgundy-700 text-cream-50 flex items-center justify-center shadow-xs group-hover:bg-burgundy-800 transition">
                     <i data-lucide="feather" class="w-5 h-5"></i>
                 </div>
                 <div class="leading-tight">
-                    <span class="font-serif font-bold text-lg sm:text-xl text-burgundy-800 block">إشراقة اللغة</span>
-                    <span class="text-[11px] text-stone-500 hidden sm:block">أ. زهراء الحسني</span>
+                    <span class="font-serif font-bold text-lg sm:text-xl text-burgundy-800 block whitespace-nowrap">إشراقة اللغة</span>
+                    <span class="text-[11px] text-stone-500 hidden sm:block whitespace-nowrap">أ. زهراء الحسني</span>
                 </div>
             </a>
 
             <!-- روابط التنقل للشاشات الكبيرة -->
             <div class="desktop-links hidden lg:flex items-center gap-1">
-                <a href="initiatives.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">المبادرات</a>
-                <a href="podcast.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">البودكاست</a>
-                <a href="quiz.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">تحدي الإعراب</a>
-                <a href="gratitude.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">بصمة امتنان</a>
-                <a href="certificate.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">الشهادات</a>
-                <a href="evaluation.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">المؤشرات</a>
+                <a href="initiatives.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition whitespace-nowrap">المبادرات</a>
+                <a href="podcast.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition whitespace-nowrap">البودكاست</a>
+                <a href="quiz.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition whitespace-nowrap">تحدي الإعراب</a>
+                <a href="gratitude.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition whitespace-nowrap">بصمة امتنان</a>
+                <a href="certificate.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition whitespace-nowrap">الشهادات</a>
+                <a href="evaluation.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition whitespace-nowrap">المؤشرات</a>
             </div>
 
             <!-- زر القائمة (3 شرطات) في الجوال والأجهزة اللوحية - أقصى اليسار في RTL -->
@@ -135,47 +153,48 @@
         </div>
     </div>
 
-    <header class="relative overflow-hidden pt-10 pb-10 sm:pt-14 sm:pb-12 px-4">
+    <!-- الهيرو مع تقليل المسافة السفلية -->
+    <header class="relative overflow-hidden pt-7 pb-4 sm:pt-9 sm:pb-6 px-4">
         <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-burgundy-100/60 blur-3xl -z-10"></div>
         <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cream-200/70 blur-3xl -z-10"></div>
 
         <div class="max-w-5xl mx-auto text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-50 border border-burgundy-200 text-burgundy-700 text-xs sm:text-sm font-bold mb-6 animate-float">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-burgundy-50 border border-burgundy-200 text-burgundy-700 text-xs sm:text-sm font-bold mb-3 animate-float">
                 <i data-lucide="feather" class="w-4 h-4"></i>
                 <span>منصة تفاعلية للغة العربية والمبادرات التربوية</span>
             </div>
 
-            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-burgundy-800 mb-5 leading-tight">
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-burgundy-800 mb-3 leading-tight">
                 أهلاً بكم في واحة <span class="text-burgundy-500 underline decoration-cream-300 decoration-4 underline-offset-8">إشراقة اللغة</span>
             </h1>
 
-            <p class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto leading-relaxed">
+            <p class="text-sm sm:text-lg text-stone-600 max-w-2xl mx-auto leading-relaxed">
                 مساحة إبداعية تفاعلية بإشراف المعلمة <strong class="text-burgundy-700">زهراء الحسني</strong> (معلمة اللغة العربية للمرحلة المتوسطة)؛ نجمع فيها بين متعة تعلم لغتنا الخالدة، وأثر المبادرات القيمية، والتميز التعليمي.
             </p>
         </div>
     </header>
 
     <!-- واجهة بطاقات الأقسام بأسلوب المتاجر التفاعلية -->
-    <main class="py-12 pb-20 px-4 bg-cream-100/70 border-t border-cream-200">
+    <main class="pt-5 pb-16 px-4 bg-cream-100/70 border-t border-cream-200">
         <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
                 <div>
                     <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">واجهة الأقسام التفاعلية</span>
-                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-2.5">تصفّحي أقسام المنصة</h2>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-1.5">تصفّحي أقسام المنصة</h2>
                 </div>
 
-                <!-- أزرار تصفية الأقسام (Store Filter Tabs) -->
-                <div class="flex flex-wrap gap-2" role="tablist" aria-label="تصنيف الأقسام">
-                    <button type="button" onclick="filterSectionCards('all', this)" class="filter-tab bg-burgundy-700 text-cream-50 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition">
+                <!-- أزرار تصفية الأقسام على خط واحد -->
+                <div class="flex flex-nowrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="تصنيف الأقسام">
+                    <button type="button" onclick="filterSectionCards('all', this)" class="filter-tab bg-burgundy-700 text-cream-50 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition whitespace-nowrap shrink-0">
                         الكل (6)
                     </button>
-                    <button type="button" onclick="filterSectionCards('learning', this)" class="filter-tab bg-white hover:bg-cream-50 text-burgundy-800 border border-cream-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                    <button type="button" onclick="filterSectionCards('learning', this)" class="filter-tab bg-white hover:bg-cream-50 text-burgundy-800 border border-cream-300 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
                         التحديات والجودة
                     </button>
-                    <button type="button" onclick="filterSectionCards('media', this)" class="filter-tab bg-white hover:bg-cream-50 text-burgundy-800 border border-cream-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                    <button type="button" onclick="filterSectionCards('media', this)" class="filter-tab bg-white hover:bg-cream-50 text-burgundy-800 border border-cream-300 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
                         البودكاست والمبادرات
                     </button>
-                    <button type="button" onclick="filterSectionCards('community', this)" class="filter-tab bg-white hover:bg-cream-50 text-burgundy-800 border border-cream-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                    <button type="button" onclick="filterSectionCards('community', this)" class="filter-tab bg-white hover:bg-cream-50 text-burgundy-800 border border-cream-300 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
                         الامتنان والشهادات
                     </button>
                 </div>
