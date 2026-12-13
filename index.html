@@ -44,6 +44,34 @@
         .store-card:hover .cta-arrow {
             transform: translateX(-4px);
         }
+
+        /* ضمان ظهور زر الـ 3 شرطات على أقصى اليسار في الجوال */
+        @media (max-width: 1023.98px) {
+            #mobile-menu-btn {
+                display: inline-flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 5px !important;
+                width: 42px !important;
+                height: 42px !important;
+                margin-right: auto !important;
+                margin-left: 0 !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                z-index: 50 !important;
+            }
+            #mobile-menu-btn span {
+                display: block !important;
+                width: 20px !important;
+                height: 2px !important;
+                background-color: #541423 !important;
+                border-radius: 9999px !important;
+            }
+            #site-nav .desktop-links {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800">
@@ -62,7 +90,7 @@
             </a>
 
             <!-- روابط التنقل للشاشات الكبيرة -->
-            <div class="hidden lg:flex items-center gap-1">
+            <div class="desktop-links hidden lg:flex items-center gap-1">
                 <a href="index.html" aria-current="page" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-burgundy-700 text-cream-50 transition">الرئيسية</a>
                 <a href="initiatives.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">المبادرات</a>
                 <a href="podcast.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">البودكاست</a>
@@ -441,16 +469,21 @@
             const nav = document.getElementById('site-nav');
             if (!nav) return;
 
-            // إخفاء أي قوائم أفقية إضافية قد يولدها assets/app.js في الجوال لضمان بقاء القائمة 3 شرطات منسدلة
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const drawer = document.getElementById('mobile-nav-drawer');
+
             nav.querySelectorAll('a, button').forEach((el) => {
-                if (el.id === 'mobile-menu-btn' || el.closest('#mobile-nav-drawer') || el.closest('a[href="index.html"]')) return;
+                if (el === menuBtn || (drawer && drawer.contains(el)) || el.getAttribute('href') === 'index.html') return;
                 if (window.innerWidth < 1024) {
                     el.classList.add('hidden');
+                } else {
+                    el.classList.remove('hidden');
                 }
             });
         }
 
-        enforceMobileMenuLayout();
+        window.addEventListener('DOMContentLoaded', () => setTimeout(enforceMobileMenuLayout, 0));
+        window.addEventListener('load', () => setTimeout(enforceMobileMenuLayout, 50));
 
         function toggleMobileMenu(forceClose = false) {
             const drawer = document.getElementById('mobile-nav-drawer');
