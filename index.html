@@ -432,12 +432,97 @@
         </div>
     </div>
 
+    <!-- نافذة مشاركة الرابط عبر وسائل التواصل الاجتماعي -->
+    <div id="social-share-modal" role="dialog" aria-modal="true" aria-labelledby="ss-title" onclick="if(event.target.id==='social-share-modal') closeSocialShareModal()" class="fixed inset-0 z-50 hidden bg-burgundy-800/45 backdrop-blur-2xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border border-cream-200 shadow-2xl relative">
+            <button type="button" onclick="closeSocialShareModal()" aria-label="إغلاق نافذة المشاركة" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-burgundy-800 flex items-center justify-center font-bold transition">
+                ✕
+            </button>
+            <span class="inline-block px-3 py-1 rounded-full bg-burgundy-100 text-burgundy-700 text-xs font-bold mb-3">مشاركة المنصة</span>
+            <h3 id="ss-title" class="font-serif text-2xl font-bold text-burgundy-800 mb-1.5">مشاركة رابط إشراقة اللغة</h3>
+            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-4">
+                اختاري منصة التواصل الاجتماعي لمشاركة الرابط مباشرة أو انسخي الرابط بضغطة واحدة:
+            </p>
+
+            <div class="grid grid-cols-2 gap-2.5 mb-4">
+                <a id="share-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+                    <span>واتساب</span>
+                </a>
+                <a id="share-tg-link" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold transition">
+                    <span>تيليجرام</span>
+                </a>
+                <a id="share-x-link" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-3.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-bold transition">
+                    <span>منصة X</span>
+                </a>
+                <a id="share-fb-link" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-3.5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold transition">
+                    <span>فيسبوك</span>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-2 bg-cream-50 p-2 rounded-2xl border border-cream-200 mb-3">
+                <input id="share-url-input" type="text" readonly class="flex-1 bg-transparent px-2 text-xs text-stone-700 focus:outline-hidden" dir="ltr">
+                <button type="button" onclick="copyPlatformShareUrl()" class="px-3.5 py-2 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 text-xs font-bold shrink-0 transition">
+                    نسخ الرابط
+                </button>
+            </div>
+
+            <button type="button" onclick="triggerNativeShareIfSupported()" class="w-full py-2.5 rounded-2xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs font-bold transition">
+                مشاركة عبر خيارات الجهاز (Share)
+            </button>
+        </div>
+    </div>
+
     <footer id="site-footer" class="bg-burgundy-800 text-cream-100 py-10 px-4 text-center"></footer>
     <script src="assets/app.js"></script>
     <script>
+        const PLATFORM_SHARE_URL = 'https://scoolarbic.vercel.app';
+        const PLATFORM_SHARE_TEXT = 'واحة إشراقة اللغة والمبادرات التربوية — أ. زهراء الحسني';
+
         if (typeof bootPage === 'function') {
             bootPage('home');
         }
+
+        function enhanceHeaderMenuWithNafisAndShare() {
+            const dropdown = document.getElementById('app-menu-dropdown');
+            if (!dropdown) return;
+
+            if (!dropdown.querySelector('a[href="nafis.html"]')) {
+                const nafisLink = document.createElement('a');
+                nafisLink.href = 'nafis.html';
+                nafisLink.className = 'block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition';
+                nafisLink.textContent = 'بنك أسئلة نافس';
+                const firstLink = dropdown.querySelector('a');
+                if (firstLink && firstLink.nextSibling) {
+                    dropdown.insertBefore(nafisLink, firstLink.nextSibling);
+                } else {
+                    dropdown.prepend(nafisLink);
+                }
+            }
+
+            if (!dropdown.querySelector('#header-share-link-btn')) {
+                const divider = document.createElement('div');
+                divider.className = 'my-1 border-t border-cream-200';
+
+                const shareBtn = document.createElement('button');
+                shareBtn.type = 'button';
+                shareBtn.id = 'header-share-link-btn';
+                shareBtn.onclick = function () {
+                    const toggleBtn = document.getElementById('app-menu-toggle');
+                    if (toggleBtn && dropdown && !dropdown.classList.contains('hidden')) {
+                        dropdown.classList.add('hidden');
+                    }
+                    openSocialShareModal();
+                };
+                shareBtn.className = 'w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-700 hover:bg-burgundy-50 flex items-center justify-between gap-2 transition';
+                shareBtn.innerHTML = '<span>مشاركة الرابط</span><span>↗</span>';
+
+                dropdown.appendChild(divider);
+                dropdown.appendChild(shareBtn);
+            }
+        }
+
+        enhanceHeaderMenuWithNafisAndShare();
+        setTimeout(enhanceHeaderMenuWithNafisAndShare, 100);
 
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
             window.lucide.createIcons();
@@ -523,6 +608,47 @@
             }
         };
 
+        function openSocialShareModal() {
+            const url = PLATFORM_SHARE_URL;
+            const text = PLATFORM_SHARE_TEXT;
+            const encUrl = encodeURIComponent(url);
+            const encText = encodeURIComponent(text);
+
+            document.getElementById('share-url-input').value = url;
+            document.getElementById('share-wa-link').href = `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`;
+            document.getElementById('share-tg-link').href = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
+            document.getElementById('share-x-link').href = `https://twitter.com/intent/tweet?url=${encUrl}&text=${encText}`;
+            document.getElementById('share-fb-link').href = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`;
+
+            document.getElementById('social-share-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeSocialShareModal() {
+            document.getElementById('social-share-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function copyPlatformShareUrl() {
+            const url = PLATFORM_SHARE_URL;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).catch(() => {});
+            }
+            if (typeof showToast === 'function') {
+                showToast('تم نسخ رابط المنصة بنجاح');
+            }
+        }
+
+        function triggerNativeShareIfSupported() {
+            const url = PLATFORM_SHARE_URL;
+            const title = PLATFORM_SHARE_TEXT;
+            if (navigator.share) {
+                navigator.share({ title, text: title, url }).catch(() => {});
+            } else {
+                copyPlatformShareUrl();
+            }
+        }
+
         function filterSectionCards(category, btnEl) {
             document.querySelectorAll('.filter-tab').forEach((tab) => {
                 tab.classList.remove('bg-burgundy-700', 'text-cream-50', 'shadow-xs');
@@ -564,8 +690,11 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                const modal = document.getElementById('quick-preview-modal');
-                if (modal && !modal.classList.contains('hidden')) closeQuickPreview();
+                const qpModal = document.getElementById('quick-preview-modal');
+                if (qpModal && !qpModal.classList.contains('hidden')) closeQuickPreview();
+
+                const ssModal = document.getElementById('social-share-modal');
+                if (ssModal && !ssModal.classList.contains('hidden')) closeSocialShareModal();
             }
         });
     </script>
