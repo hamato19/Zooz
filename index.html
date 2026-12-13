@@ -440,37 +440,61 @@
     <footer id="site-footer" class="bg-burgundy-800 text-cream-100 py-10 px-4 text-center"></footer>
     <script src="assets/app.js"></script>
     <script>
-        function enforceMobileMenuLayout() {
-            const nav = document.getElementById('site-nav');
-            if (!nav) return;
+        let isMobileDrawerOpen = false;
+        let isCleaningNav = false;
 
-            const menuBtn = document.getElementById('mobile-menu-btn');
-            const drawer = document.getElementById('mobile-nav-drawer');
+        function cleanNavButtons() {
+            if (isCleaningNav) return;
+            isCleaningNav = true;
 
-            nav.querySelectorAll('a, button').forEach((el) => {
-                const isBrand = el.getAttribute('href') === 'index.html';
-                const isMenuBtn = el === menuBtn || (menuBtn && menuBtn.contains(el));
-                const isInDrawer = drawer && drawer.contains(el);
-                const isDesktopLink = el.closest('.desktop-links');
+            try {
+                const nav = document.getElementById('site-nav');
+                if (!nav) return;
 
-                if (isBrand || isMenuBtn || isInDrawer) return;
+                const menuBtn = document.getElementById('mobile-menu-btn');
+                const drawer = document.getElementById('mobile-nav-drawer');
 
-                if (window.innerWidth < 1024 || !isDesktopLink) {
-                    el.remove();
+                nav.querySelectorAll('a, button').forEach((el) => {
+                    const isBrand = el.getAttribute('href') === 'index.html';
+                    const isMenuBtn = el === menuBtn || (menuBtn && menuBtn.contains(el));
+                    const isInDrawer = drawer && drawer.contains(el);
+                    const isDesktopLink = el.closest('.desktop-links');
+
+                    if (isBrand || isMenuBtn || isInDrawer) return;
+
+                    if (window.innerWidth < 1024 || !isDesktopLink) {
+                        el.remove();
+                    }
+                });
+
+                if (drawer) {
+                    drawer.classList.toggle('hidden', !isMobileDrawerOpen);
+                    drawer.style.display = isMobileDrawerOpen ? 'block' : 'none';
                 }
-            });
-
-            if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                window.lucide.createIcons();
+                if (menuBtn) {
+                    menuBtn.setAttribute('aria-expanded', String(isMobileDrawerOpen));
+                }
+            } finally {
+                isCleaningNav = false;
             }
         }
 
         if (typeof bootPage === 'function') {
             bootPage('home');
         }
-        enforceMobileMenuLayout();
-        window.addEventListener('DOMContentLoaded', () => setTimeout(enforceMobileMenuLayout, 0));
-        window.addEventListener('load', () => setTimeout(enforceMobileMenuLayout, 50));
+        cleanNavButtons();
+
+        const navEl = document.getElementById('site-nav');
+        if (navEl && typeof MutationObserver !== 'undefined') {
+            const navObserver = new MutationObserver(() => {
+                cleanNavButtons();
+            });
+            navObserver.observe(navEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+        }
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+        }
 
         function toggleMobileMenu(forceClose = false) {
             const drawer = document.getElementById('mobile-nav-drawer');
@@ -480,29 +504,31 @@
             const bar3 = document.getElementById('bar-3');
             if (!drawer || !btn) return;
 
-            const isCurrentlyOpen = !drawer.classList.contains('hidden');
-            const nextOpen = forceClose ? false : !isCurrentlyOpen;
+            isMobileDrawerOpen = forceClose ? false : !isMobileDrawerOpen;
 
-            drawer.classList.toggle('hidden', !nextOpen);
-            drawer.style.display = nextOpen ? 'block' : 'none';
-            btn.setAttribute('aria-expanded', String(nextOpen));
+            drawer.classList.toggle('hidden', !isMobileDrawerOpen);
+            drawer.style.display = isMobileDrawerOpen ? 'block' : 'none';
+            btn.setAttribute('aria-expanded', String(isMobileDrawerOpen));
 
             if (bar1 && bar2 && bar3) {
-                bar1.classList.toggle('rotate-45', nextOpen);
-                bar1.classList.toggle('translate-y-2', nextOpen);
-                bar2.classList.toggle('opacity-0', nextOpen);
-                bar3.classList.toggle('-rotate-45', nextOpen);
-                bar3.classList.toggle('-translate-y-2', nextOpen);
+                bar1.classList.toggle('rotate-45', isMobileDrawerOpen);
+                bar1.classList.toggle('translate-y-2', isMobileDrawerOpen);
+                bar2.classList.toggle('opacity-0', isMobileDrawerOpen);
+                bar3.classList.toggle('-rotate-45', isMobileDrawerOpen);
+                bar3.classList.toggle('-translate-y-2', isMobileDrawerOpen);
             }
         }
 
         window.addEventListener('resize', () => {
-            enforceMobileMenuLayout();
             if (window.innerWidth >= 1024) {
+                isMobileDrawerOpen = false;
                 const drawer = document.getElementById('mobile-nav-drawer');
-                toggleMobileMenu(true);
-                if (drawer) drawer.style.display = '';
+                if (drawer) {
+                    drawer.classList.add('hidden');
+                    drawer.style.display = '';
+                }
             }
+            cleanNavButtons();
         });
 
         const SECTION_PREVIEWS = {
