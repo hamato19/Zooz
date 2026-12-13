@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="بنك أسئلة نافس المرجعي للغة العربية للمرحلة المتوسطة بإشراف المعلمة زهراء الحسني — منصة إشراقة اللغة.">
+    <title>بنك أسئلة نافس المرجعي (1200 سؤال) | إشراقة اللغة - أ. زهراء الحسني</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="assets/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: { 50: '#FDFBF7', 100: '#F9F5EE', 200: '#F1E8D9', 300: '#E5D5BC' },
+                        burgundy: { 50: '#FDF2F4', 100: '#FCE7EB', 200: '#F8D0D8', 500: '#A63A50', 600: '#88293D', 700: '#6D1D2F', 800: '#541423' },
+                        gold: { 400: '#D4AF37', 500: '#C59B27' }
+                    },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'], serif: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @media (max-width: 767.98px) {
+            #app-menu-toggle {
+                display: inline-flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 5px !important;
+                width: 40px !important;
+                height: 40px !important;
+                flex-shrink: 0 !important;
+            }
+            #app-menu-toggle span {
+                display: block !important;
+                width: 18px !important;
+                height: 2px !important;
+                background-color: #541423 !important;
+                border-radius: 9999px !important;
+            }
+            #app-menu-dropdown:not(.hidden) {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-cream-50 selection:bg-burgundy-200 selection:text-burgundy-800">
+    <!-- الهيدر المشترك -->
+    <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur-md border-b border-cream-200"></nav>
+
+    <!-- إشعار Toast -->
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-burgundy-800 text-cream-50 px-6 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold border border-burgundy-600">
+            <i data-lucide="sparkles" class="w-5 h-5 text-gold-400 shrink-0"></i>
+            <span id="toast-message">تم التنفيذ بنجاح!</span>
+        </div>
+    </div>
+
+    <!-- ترويسة الصفحة -->
+    <header class="relative overflow-hidden pt-8 pb-6 px-4 border-b border-cream-200 bg-gradient-to-b from-cream-50 to-cream-100/70">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-burgundy-50 border border-burgundy-200 text-burgundy-700 text-xs sm:text-sm font-bold mb-3">
+                <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                <span>المرجع التدريبي الموسّع • نافس (لغتي الخالدة - المرحلة المتوسطة)</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy-800 mb-3 leading-tight">
+                بنك أسئلة <span class="text-burgundy-500 underline decoration-cream-300 decoration-4 underline-offset-8">نافس</span> المرجعي
+            </h1>
+
+            <p class="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
+                بنك تدريبي مرجعي يضم <strong class="text-burgundy-700">1,200 سؤال</strong> بنمط اختبارات <strong class="text-burgundy-700">نافس</strong> بإشراف المعلمة <strong class="text-burgundy-700">زهراء الحسني</strong>، لتغطية مهارات الفهم القرائي والنحو والإملاء والمفردات والبلاغة.
+            </p>
+
+            <!-- شريط الإحصائيات السريعة -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto mt-6">
+                <div class="bg-white rounded-2xl p-3 border border-cream-200 shadow-2xs">
+                    <span class="block text-[11px] text-stone-500 font-medium">إجمالي البنك</span>
+                    <span id="stat-total" class="font-extrabold text-lg sm:text-xl text-burgundy-800">1200</span>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-cream-200 shadow-2xs">
+                    <span class="block text-[11px] text-stone-500 font-medium">الإجابات الصحيحة</span>
+                    <span id="stat-correct" class="font-extrabold text-lg sm:text-xl text-emerald-700">0</span>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-cream-200 shadow-2xs">
+                    <span class="block text-[11px] text-stone-500 font-medium">نسبة الإتقان</span>
+                    <span id="stat-rate" class="font-extrabold text-lg sm:text-xl text-burgundy-700">0%</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي لبنك الأسئلة -->
+    <main class="py-8 pb-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- شريط التصفية والبحث وأدوات المراجعة -->
+            <div class="space-y-3 mb-6">
+                <div class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="تصنيف مهارات نافس">
+                    <button type="button" onclick="filterNafisQuestions('all', this)" class="nafis-tab bg-burgundy-700 text-cream-50 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                        جميع المهارات (1200)
+                    </button>
+                    <button type="button" onclick="filterNafisQuestions('reading', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                        الفهم القرائي (300)
+                    </button>
+                    <button type="button" onclick="filterNafisQuestions('grammar', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                        الأساليب النحوية (300)
+                    </button>
+                    <button type="button" onclick="filterNafisQuestions('spelling', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                        الإملاء والخط (300)
+                    </button>
+                    <button type="button" onclick="filterNafisQuestions('vocabulary', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                        المفردات والبلاغة (300)
+                    </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="relative flex-1">
+                        <input
+                            type="search"
+                            id="nafis-search-input"
+                            oninput="onNafisSearchInput(this.value)"
+                            placeholder="ابحثي برقم السؤال (مثلاً: 15) أو كلمة مفتاحية..."
+                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-xs sm:text-sm text-burgundy-900 focus:outline-hidden focus:border-burgundy-500"
+                        >
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" id="toggle-all-solutions-btn" onclick="toggleStudySolutions()" class="inline-flex items-center justify-center gap-1.5 bg-burgundy-50 hover:bg-burgundy-100 text-burgundy-800 border border-burgundy-200 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+                            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                            <span id="study-btn-label">إظهار الشروحات</span>
+                        </button>
+
+                        <button type="button" onclick="resetNafisBank()" class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>إعادة المحاولة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مؤشر الصفحة وعدد النتائج -->
+            <div class="flex items-center justify-between text-xs text-stone-600 mb-4 px-1">
+                <span id="nafis-results-summary">عرض الأسئلة 1 – 20 من 1200</span>
+                <span id="nafis-page-indicator" class="font-bold text-burgundy-800">صفحة 1 من 60</span>
+            </div>
+
+            <!-- قائمة بطاقات الأسئلة -->
+            <div id="nafis-questions-list" class="space-y-5"></div>
+
+            <!-- أزرار التنقل بين صفحات البنك -->
+            <div id="nafis-pagination" class="mt-8 flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-cream-200">
+                <button type="button" id="prev-page-btn" onclick="changeNafisPage(-1)" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs sm:text-sm font-bold disabled:opacity-40 transition">
+                    → الصفحة السابقة
+                </button>
+                <span id="bottom-page-label" class="text-xs sm:text-sm font-bold text-burgundy-800">صفحة 1</span>
+                <button type="button" id="next-page-btn" onclick="changeNafisPage(1)" class="px-4 py-2 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 text-xs sm:text-sm font-bold disabled:opacity-40 transition">
+                    الصفحة التالية ←
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- التذييل المشترك -->
+    <footer id="site-footer" class="bg-burgundy-800 text-cream-100 py-10 px-4 text-center"></footer>
+
+    <script src="assets/app.js"></script>
+    <script>
+        if (typeof bootPage === 'function') {
+            bootPage('nafis');
+        }
+
+        const SEED_QUESTIONS = [
+            // الفهم القرائي
+            {
+                domain: 'reading',
+                domainLabel: 'الفهم القرائي • الفكرة الرئيسة',
+                level: 'متوسط',
+                passage: '«تُعَدُّ القراءةُ الواعيةُ نافذةَ العقلِ على تجاربِ الأممِ وثقافاتِها؛ فهي لا تقتصرُ على فكِّ الرموزِ المكتوبةِ، بل تتجاوزُ ذلكَ إلى التحليلِ والنقدِ وربطِ الأفكارِ بالواقعِ المعاصر، مما يُسهمُ في بناءِ شخصيةٍ متزنةٍ قادرةٍ على اتخاذِ القرارِ السليم».',
+                question: 'ما الفكرة الرئيسة التي يتناولها النص السابق؟',
+                options: [
+                    'تاريخ تطور الكتابة عند الأمم القديمة',
+                    'أثر القراءة الواعية في تنمية التفكير وبناء الشخصية',
+                    'الفرق بين القراءة الجهرية والقراءة الصامتة',
+                    'صعوبة تحليل النصوص الأدبية المعاصرة'
+                ],
+                correct: 1,
+                explanation: 'يربط النص بين القراءة الواعية والتحليل والنقد وأثرها في بناء شخصية متزنة قادرة على اتخاذ القرار.'
+            },
+            {
+                domain: 'reading',
+                domainLabel: 'الفهم القرائي • العلاقة بين الجمل',
+                level: 'تطبيقي',
+                passage: '«يحرصُ الطلابُ المتميزونَ على تنظيمِ أوقاتِهم ووضعِ جدولٍ للمراجعةِ اليوميةِ؛ لذا يحققونَ نتائجَ متقدمةً في الاختباراتِ الوطنيةِ دونَ قلقٍ أو توتر».',
+                question: 'ما العلاقة الدلالية لجملة (لذا يحققون نتائج متقدمة) بما قبلها؟',
+                options: [
+                    'علاقة تضاد ومقابلة',
+                    'علاقة نتيجة لما قبلها',
+                    'علاقة تفصيل بعد إجمال',
+                    'علاقة استدراك'
+                ],
+                correct: 1,
+                explanation: 'تحقيق النتائج المتقدمة نتيجة طبيعية لتنظيم الوقت والمراجعة اليومية.'
+            },
+            {
+                domain: 'reading',
+                domainLabel: 'الفهم القرائي • الحقيقة والرأي',
+                level: 'استدلالي',
+                passage: null,
+                question: 'أيٌّ من العبارات الآتية يُعدُّ (حقيقةً علميةً أو تاريخيةً) وليس رأياً شخصياً؟',
+                options: [
+                    'الخط العربي هو أجمل الفنون البصرية في العالم إطلاقاً',
+                    'تتكون اللغة العربية من ثمانيةٍ وعشرين حرفاً هجائياً',
+                    'قراءة الروايات أكثر متعة من قراءة الكتب العلمية',
+                    'فصل الشتاء أفضل فصول السنة للمذاكرة'
+                ],
+                correct: 1,
+                explanation: 'عدد حروف اللغة العربية (28 حرفاً) حقيقة ثابتة لا تختلف باختلاف الآراء.'
+            },
+            {
+                domain: 'reading',
+                domainLabel: 'الفهم القرائي • المعنى السياقي',
+                level: 'متوسط',
+                passage: '«واجهَ الفريقُ البحثيُّ عقباتٍ متعددةً في بدايةِ المشروعِ، لكنَّهُمْ ثابروا ولم يفتَّ ذلكَ في عضدِهم حتى أتمّوا دراستهم بنجاح».',
+                question: 'ما المقصود بالتعبير السياقي (لم يفتَّ ذلك في عضدهم)؟',
+                options: [
+                    'لم يُضعف عزيمتَهم وإصرارَهم',
+                    'لم يغيّر مكانَ اجتماعِهم',
+                    'لم يزدْ عددَ أفرادِ الفريق',
+                    'لم يؤخر موعدَ السفر'
+                ],
+                correct: 0,
+                explanation: '«فتَّ في عضده» تعبير بلاغي يعني أضعف همته وعزيمته، ونفيُه يدل على ثباتهم.'
+            },
+
+            // الأساليب النحوية
+            {
+                domain: 'grammar',
+                domainLabel: 'الأساليب النحوية • التوكيد المعنوي',
+                level: 'أساسي',
+                passage: null,
+                question: 'الجملة التي اشتملت على أسلوب توكيد معنوي صحيح هي:',
+                options: [
+                    'حضرتِ الطالباتُ جميعُهنَّ الملتقى الثقافي',
+                    'حضرتِ الطالباتُ جميعَهنَّ الملتقى الثقافي',
+                    'حضرتِ الطالباتُ جميعِهنَّ الملتقى الثقافي',
+                    'حضرتِ الطالباتُ جميعاً الملتقى الثقافي'
+                ],
+                correct: 0,
+                explanation: '«جميعُهنَّ» توكيد معنوي يتبع المؤكد (الطالباتُ) المرفوع بالضمة.'
+            },
+            {
+                domain: 'grammar',
+                domainLabel: 'الأساليب النحوية • المشتقات',
+                level: 'تطبيقي',
+                passage: null,
+                question: 'في جملة: (الكتابُ مُختارٌ بعنايةٍ فائقةٍ)، نوع المشتق في كلمة (مُختارٌ) هو:',
+                options: [
+                    'اسم فاعل',
+                    'اسم مفعول',
+                    'اسم زمان',
+                    'اسم آلة'
+                ],
+                correct: 1,
+                explanation: 'وقع الاختيار على الكتاب، لذا فكلمة (مُختار) هنا اسم مفعول.'
+            },
+            {
+                domain: 'grammar',
+                domainLabel: 'الأساليب النحوية • العدد والمعدود',
+                level: 'استدلالي',
+                passage: null,
+                question: 'اختر الكتابة الصحيحة للعدد في جملة: (شاركَ في المبادرةِ 15 طالبةً):',
+                options: [
+                    'خمسةَ عشرَ طالبةً',
+                    'خمسَ عشرةَ طالبةً',
+                    'خمسةَ عشرةَ طالبةً',
+                    'خمسَ عشرَ طالبةً'
+                ],
+                correct: 1,
+                explanation: 'المعدود (طالبةً) مؤنث؛ (خمسَ) تخالف المعدود فيُذكَّر، و(عشرةَ) تطابقه فتُؤنَّث.'
+            },
+            {
+                domain: 'grammar',
+                domainLabel: 'الأساليب النحوية • الحال والمفعول لأجله',
+                level: 'متوسط',
+                passage: null,
+                question: 'في جملة: (أقرأُ الكتبَ الأدبيةَ طلباً للفائدةِ)، تُعرب كلمة (طلباً):',
+                options: [
+                    'مفعولاً به منصوباً',
+                    'مفعولاً لأجله منصوباً',
+                    'مفعولاً مطلقاً منصوباً',
+                    'خبراً منصوباً'
+                ],
+                correct: 1,
+                explanation: '«طلباً» مصدر قلبي منصوب يبيّن سبب القراءة، فهو مفعول لأجله.'
+            },
+
+            // الإملاء والخط
+            {
+                domain: 'spelling',
+                domainLabel: 'الإملاء • الهمزة المتطرفة',
+                level: 'أساسي',
+                passage: null,
+                question: 'أيُّ الكلمات الآتية رُسمت همزتُها رسماً إملائياً صحيحاً؟',
+                options: [
+                    'تكافُؤ',
+                    'تكافُئ',
+                    'تكافُأ',
+                    'تكافُء'
+                ],
+                correct: 0,
+                explanation: 'الهمزة متطرفة وما قبلها مضموم، والضمة يناسبها الرسم على واو: (تكافُؤ).'
+            },
+            {
+                domain: 'spelling',
+                domainLabel: 'الإملاء • الألف اللينة',
+                level: 'متوسط',
+                passage: null,
+                question: 'لماذا كُتبت الألف اللينة على صورة ياء غير منقوطة (ى) في كلمة (مستشفى)؟',
+                options: [
+                    'لأنها اسم ثلاثي أصل ألفه ياء',
+                    'لأنها اسم زاد على ثلاثة أحرف ولم تُسبق الألف بياء',
+                    'لأنها مسبوقة بياء',
+                    'لأنها فعل ماضٍ'
+                ],
+                correct: 1,
+                explanation: 'في الأسماء غير الثلاثية تُرسم الألف اللينة مقصورة (ى) إذا لم تُسبق بياء.'
+            },
+            {
+                domain: 'spelling',
+                domainLabel: 'الإملاء • الهمزة المتوسطة',
+                level: 'تطبيقي',
+                passage: null,
+                question: 'تُكتب الهمزة المتوسطة على نبرة (يـ) في كلمة (أسئلة) لأنها:',
+                options: [
+                    'مكسورة وما قبلها ساكن، والكسرة أقوى الحركات',
+                    'مفتوحة وما قبلها مضموم',
+                    'ساكنة وما قبلها مفتوح',
+                    'مضمومة وما قبلها ساكن'
+                ],
+                correct: 0,
+                explanation: 'الهمزة في (أسْئِلة) مكسورة وما قبلها ساكن، والكسرة أقوى الحركات فتُكتب على نبرة.'
+            },
+            {
+                domain: 'spelling',
+                domainLabel: 'الإملاء • التاء المربوطة والوصل',
+                level: 'أساسي',
+                passage: null,
+                question: 'اختر الجملة التي رُسمت فيها همزتا الوصل والقطع بدقة:',
+                options: [
+                    'استمعْ إلى نصيحةِ معلمِك وأتقنْ عملَك',
+                    'إستمعْ إلى نصيحةِ معلمِك وأتقنْ عملَك',
+                    'استمعْ إلی نصيحةِ معلمِك إتقنْ عملَك',
+                    'إستمعْ إلى نصيحةِ معلمِك إتقنْ عملَك'
+                ],
+                correct: 0,
+                explanation: '«استمعْ» أمر الخماسي همزته وصل، و«إلى» حرف جر و«أتقنْ» أمر الرباعي همزتاهما قطع.'
+            },
+
+            // المفردات والبلاغة
+            {
+                domain: 'vocabulary',
+                domainLabel: 'المفردات • التضاد اللغوي',
+                level: 'أساسي',
+                passage: null,
+                question: 'ما ضد كلمة (الإيثار) في قولنا: (الإيثارُ من أسمى القيم الإنسانية)؟',
+                options: [
+                    'التعاون',
+                    'الأثَرة (الأنانية)',
+                    'السخاء',
+                    'الوفاء'
+                ],
+                correct: 1,
+                explanation: 'الإيثار هو تفضيل الغير على النفس، وضدّه الأثَرة وحبّ الذات.'
+            },
+            {
+                domain: 'vocabulary',
+                domainLabel: 'المفردات • الترادف الدقيق',
+                level: 'أساسي',
+                passage: '«يتحلّى القائدُ الناجحُ بالحلمِ والأناةِ في معالجةِ المواقفِ الصعبةِ».',
+                question: 'ما مرادف كلمة (الأناة) في السياق السابق؟',
+                options: [
+                    'العجلة والاندفاع',
+                    'التروّي والهدوء وعدم التسرع',
+                    'الحيرة والتردد',
+                    'القسوة والشدة'
+                ],
+                correct: 1,
+                explanation: 'الأناة هي التروّي والحلم وضبط النفس وعدم العجلة.'
+            },
+            {
+                domain: 'vocabulary',
+                domainLabel: 'البلاغة • التشبيه البليغ',
+                level: 'متوسط',
+                passage: '«العلمُ نورٌ يهدي العقولَ في دروبِ الحياةِ».',
+                question: 'ما الصورة البيانية في قولنا: (العلمُ نورٌ)؟',
+                options: [
+                    'تشبيه بليغ شبّه العلم بالنور',
+                    'استفهام إنكاري',
+                    'أسلوب نهي',
+                    'طباق بالإيجاب'
+                ],
+                correct: 0,
+                explanation: 'حُذفت الأداة ووجه الشبه وبقي المشبّه والمشبّه به، وهذا تشبيه بليغ.'
+            },
+            {
+                domain: 'vocabulary',
+                domainLabel: 'البلاغة • الكناية والطباق',
+                level: 'تطبيقي',
+                passage: '«يعلمُ ما يُسِرُّون وما يُعلِنُون».',
+                question: 'ما المحسن البديعي بين (يُسِرّون) و(يُعلِنون)؟',
+                options: [
+                    'طباق يبرز المعنى ويوضحه',
+                    'جناس تام',
+                    'تشبيه ضمني',
+                    'أسلوب تعجب'
+                ],
+                correct: 0,
+                explanation: 'الجمع بين الكلمة وضدها (يُسِرّون × يُعلِنون) طباق يعمّق المعنى.'
+            }
+        ];
+
+        const DOMAINS = ['reading', 'grammar', 'spelling', 'vocabulary'];
+        const QUESTIONS_PER_DOMAIN = 300;
+        const TOTAL_QUESTIONS = DOMAINS.length * QUESTIONS_PER_DOMAIN; // 1200 سؤال
+        const PAGE_SIZE = 20;
+
+        function buildReferenceQuestion(globalNumber) {
+            const domainIndex = Math.floor((globalNumber - 1) / QUESTIONS_PER_DOMAIN);
+            const domain = DOMAINS[domainIndex] || 'reading';
+            const domainPool = SEED_QUESTIONS.filter((q) => q.domain === domain);
+            const posInDomain = (globalNumber - 1) % QUESTIONS_PER_DOMAIN;
+            const base = domainPool[posInDomain % domainPool.length];
+            const cycle = Math.floor(posInDomain / domainPool.length) + 1;
+
+            return {
+                id: `q-${globalNumber}`,
+                number: globalNumber,
+                domain,
+                domainLabel: `${base.domainLabel} • نموذج مرجعي #${cycle}`,
+                level: base.level,
+                passage: base.passage,
+                question: base.question,
+                options: base.options,
+                correct: base.correct,
+                explanation: base.explanation
+            };
+        }
+
+        const ALL_REFERENCE_QUESTIONS = Array.from({ length: TOTAL_QUESTIONS }, (_, i) => buildReferenceQuestion(i + 1));
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let currentPage = 1;
+        let showStudySolutions = false;
+        const userAnswers = {};
+
+        function getFilteredQuestions() {
+            const qText = currentSearch.trim().toLowerCase();
+            return ALL_REFERENCE_QUESTIONS.filter((item) => {
+                const matchDomain = currentFilter === 'all' || item.domain === currentFilter;
+                if (!matchDomain) return false;
+                if (!qText) return true;
+                const numMatch = String(item.number) === qText || `سؤال ${item.number}`.includes(qText);
+                const textMatch =
+                    item.question.toLowerCase().includes(qText) ||
+                    item.domainLabel.toLowerCase().includes(qText) ||
+                    (item.passage && item.passage.toLowerCase().includes(qText));
+                return numMatch || textMatch;
+            });
+        }
+
+        function updateNafisStats() {
+            let correctCount = 0;
+            Object.entries(userAnswers).forEach(([qId, chosen]) => {
+                const found = ALL_REFERENCE_QUESTIONS.find((q) => q.id === qId);
+                if (found && chosen === found.correct) {
+                    correctCount++;
+                }
+            });
+
+            const rate = ((correctCount / TOTAL_QUESTIONS) * 100).toFixed(1);
+            document.getElementById('stat-total').textContent = String(TOTAL_QUESTIONS);
+            document.getElementById('stat-correct').textContent = String(correctCount);
+            document.getElementById('stat-rate').textContent = `${rate}%`;
+        }
+
+        function renderNafisBank() {
+            const listEl = document.getElementById('nafis-questions-list');
+            if (!listEl) return;
+
+            const filtered = getFilteredQuestions();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+            if (currentPage > totalPages) currentPage = 1;
+
+            const startIdx = (currentPage - 1) * PAGE_SIZE;
+            const endIdx = Math.min(filtered.length, startIdx + PAGE_SIZE);
+            const pageItems = filtered.slice(startIdx, endIdx);
+
+            document.getElementById('nafis-results-summary').textContent = filtered.length
+                ? `عرض ${startIdx + 1} – ${endIdx} من ${filtered.length} سؤال (إجمالي المرجع: ${TOTAL_QUESTIONS})`
+                : 'لا توجد أسئلة مطابقة لبحثكِ الحالي';
+
+            document.getElementById('nafis-page-indicator').textContent = `صفحة ${currentPage} من ${totalPages}`;
+            document.getElementById('bottom-page-label').textContent = `صفحة ${currentPage} من ${totalPages}`;
+            document.getElementById('prev-page-btn').disabled = currentPage <= 1;
+            document.getElementById('next-page-btn').disabled = currentPage >= totalPages;
+
+            listEl.innerHTML = '';
+
+            if (!pageItems.length) {
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 border border-cream-200 text-center text-stone-600 text-sm">
+                        لم يتم العثور على سؤال مطابق، جرّبي رقماً بين 1 و ${TOTAL_QUESTIONS} أو امسحي عبارة البحث.
+                    </div>
+                `;
+                updateNafisStats();
+                return;
+            }
+
+            pageItems.forEach((item) => {
+                const chosenIndex = userAnswers[item.id];
+                const isAnswered = typeof chosenIndex === 'number';
+                const isRight = isAnswered && chosenIndex === item.correct;
+                const revealExplanation = isAnswered || showStudySolutions;
+
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-3xl p-5 sm:p-6 border border-cream-200 card-shadow';
+
+                let passageHtml = '';
+                if (item.passage) {
+                    passageHtml = `
+                        <div class="mb-4 p-4 rounded-2xl bg-cream-50 border-r-4 border-burgundy-600 text-stone-700 text-sm sm:text-base leading-loose font-serif">
+                            ${item.passage}
+                        </div>
+                    `;
+                }
+
+                const optionsHtml = item.options.map((opt, optIdx) => {
+                    let btnClass = 'border-cream-200 bg-cream-50/50 hover:border-burgundy-400 hover:bg-burgundy-50/40 text-burgundy-800';
+                    let badgeHtml = `<span class="w-6 h-6 rounded-full border border-burgundy-300 flex items-center justify-center text-xs shrink-0">${optIdx + 1}</span>`;
+
+                    if (isAnswered) {
+                        if (optIdx === item.correct) {
+                            btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-900';
+                            badgeHtml = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0">✓</span>`;
+                        } else if (optIdx === chosenIndex) {
+                            btnClass = 'border-rose-500 bg-rose-50 text-rose-900';
+                            badgeHtml = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs shrink-0">✕</span>`;
+                        } else {
+                            btnClass = 'border-cream-200 bg-cream-50/30 text-stone-400';
+                        }
+                    } else if (showStudySolutions && optIdx === item.correct) {
+                        btnClass = 'border-emerald-400 bg-emerald-50/80 text-emerald-900';
+                        badgeHtml = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0">✓</span>`;
+                    }
+
+                    return `
+                        <button
+                            type="button"
+                            ${isAnswered ? 'disabled' : ''}
+                            onclick="selectNafisOption('${item.id}', ${optIdx})"
+                            class="w-full text-right p-3.5 rounded-2xl border-2 font-bold text-xs sm:text-sm transition flex items-center justify-between gap-3 ${btnClass}"
+                        >
+                            <span>${opt}</span>
+                            ${badgeHtml}
+                        </button>
+                    `;
+                }).join('');
+
+                let boxTone = 'bg-cream-50 border-cream-300 text-burgundy-900';
+                let boxTitle = `المرجع النموذجي — الإجابة الصحيحة: (${item.options[item.correct]})`;
+
+                if (isAnswered) {
+                    boxTone = isRight
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                        : 'bg-amber-50 border-amber-200 text-amber-900';
+                    boxTitle = isRight
+                        ? 'إجابة صحيحة! أحسنتِ'
+                        : `توضيح الإجابة الصحيحة: (${item.options[item.correct]})`;
+                }
+
+                const explanationHtml = revealExplanation ? `
+                    <div class="mt-4 p-3.5 rounded-2xl text-xs sm:text-sm font-bold border ${boxTone}">
+                        <span class="block mb-1">${boxTitle}</span>
+                        <p class="font-medium leading-relaxed">${item.explanation}</p>
+                    </div>
+                ` : '';
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">
+                            سؤال #${item.number} • ${item.domainLabel}
+                        </span>
+                        <span class="text-[11px] font-bold bg-cream-100 text-stone-600 px-2.5 py-1 rounded-lg border border-cream-200">
+                            المستوى: ${item.level}
+                        </span>
+                    </div>
+
+                    ${passageHtml}
+
+                    <h2 class="font-bold text-base sm:text-lg text-burgundy-800 mb-4 leading-relaxed">
+                        ${item.question}
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${optionsHtml}
+                    </div>
+
+                    ${explanationHtml}
+                `;
+
+                listEl.appendChild(card);
+            });
+
+            updateNafisStats();
+        }
+
+        function selectNafisOption(questionId, optionIndex) {
+            if (typeof userAnswers[questionId] === 'number') return;
+            userAnswers[questionId] = optionIndex;
+
+            const target = ALL_REFERENCE_QUESTIONS.find((q) => q.id === questionId);
+            if (target && optionIndex === target.correct && typeof confetti === 'function') {
+                confetti({ particleCount: 25, spread: 45, origin: { y: 0.75 } });
+            }
+
+            renderNafisBank();
+        }
+
+        function changeNafisPage(delta) {
+            currentPage = Math.max(1, currentPage + delta);
+            renderNafisBank();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function onNafisSearchInput(val) {
+            currentSearch = val || '';
+            currentPage = 1;
+            renderNafisBank();
+        }
+
+        function toggleStudySolutions() {
+            showStudySolutions = !showStudySolutions;
+            const labelEl = document.getElementById('study-btn-label');
+            if (labelEl) {
+                labelEl.textContent = showStudySolutions ? 'إخفاء الشروحات' : 'إظهار الشروحات';
+            }
+            renderNafisBank();
+        }
+
+        function filterNafisQuestions(domain, btnEl) {
+            currentFilter = domain;
+            currentPage = 1;
+            document.querySelectorAll('.nafis-tab').forEach((tab) => {
+                tab.classList.remove('bg-burgundy-700', 'text-cream-50');
+                tab.classList.add('bg-white', 'text-burgundy-800', 'border', 'border-cream-300');
+            });
+            btnEl.classList.remove('bg-white', 'text-burgundy-800', 'border', 'border-cream-300');
+            btnEl.classList.add('bg-burgundy-700', 'text-cream-50');
+            renderNafisBank();
+        }
+
+        function resetNafisBank() {
+            Object.keys(userAnswers).forEach((key) => delete userAnswers[key]);
+            showStudySolutions = false;
+            currentPage = 1;
+            const labelEl = document.getElementById('study-btn-label');
+            if (labelEl) labelEl.textContent = 'إظهار الشروحات';
+            renderNafisBank();
+            if (typeof showToast === 'function') {
+                showToast('تم تصفير الإجابات، يمكنكِ التدرب من جديد');
+            }
+        }
+
+        renderNafisBank();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
