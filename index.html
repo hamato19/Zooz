@@ -441,7 +441,7 @@
             <span class="inline-block px-3 py-1 rounded-full bg-burgundy-100 text-burgundy-700 text-xs font-bold mb-3">مشاركة المنصة</span>
             <h3 id="ss-title" class="font-serif text-2xl font-bold text-burgundy-800 mb-1.5">مشاركة رابط إشراقة اللغة</h3>
             <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-4">
-                اختاري منصة التواصل الاجتماعي لمشاركة الرابط مباشرة أو انسخي الرابط بضغطة واحدة:
+                اختاري منصة التواصل الاجتماعي لمشاركة الرابط مباشرة أو أرسلي الرسالة الترحيبية:
             </p>
 
             <div class="grid grid-cols-2 gap-2.5 mb-4">
@@ -459,11 +459,17 @@
                 </a>
             </div>
 
-            <div class="flex items-center gap-2 bg-cream-50 p-2 rounded-2xl border border-cream-200 mb-3">
-                <input id="share-url-input" type="text" readonly class="flex-1 bg-transparent px-2 text-xs text-stone-700 focus:outline-hidden" dir="ltr">
-                <button type="button" onclick="copyPlatformShareUrl()" class="px-3.5 py-2 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 text-xs font-bold shrink-0 transition">
-                    نسخ الرابط
+            <!-- مشاركة الرابط برسالة باسم المعلمة زهراء -->
+            <div class="bg-cream-50 p-3 rounded-2xl border border-cream-200 mb-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-burgundy-800">مشاركة الرابط برسالة</span>
+                    <span class="text-[11px] text-stone-500" dir="ltr">https://scoolarbic.vercel.app</span>
+                </div>
+                <textarea id="share-teacher-message" rows="2" class="w-full bg-white rounded-xl border border-cream-300 p-2.5 text-xs text-burgundy-900 leading-relaxed focus:outline-hidden focus:border-burgundy-500">المعلمة زهراء الحسني: ندعوكم لمشاركتنا عبر إشراقة اللغة</textarea>
+                <button type="button" onclick="sendTeacherShareMessage()" class="w-full py-2.5 px-4 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 text-xs sm:text-sm font-bold transition">
+                    إرسال الرسالة والرابط
                 </button>
+                <div id="share-sent-banner" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold leading-relaxed"></div>
             </div>
 
             <button type="button" onclick="triggerNativeShareIfSupported()" class="w-full py-2.5 rounded-2xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs font-bold transition">
@@ -476,7 +482,7 @@
     <script src="assets/app.js"></script>
     <script>
         const PLATFORM_SHARE_URL = 'https://scoolarbic.vercel.app';
-        const PLATFORM_SHARE_TEXT = 'واحة إشراقة اللغة والمبادرات التربوية — أ. زهراء الحسني';
+        const DEFAULT_TEACHER_MESSAGE = 'المعلمة زهراء الحسني: ندعوكم لمشاركتنا عبر إشراقة اللغة';
 
         if (typeof bootPage === 'function') {
             bootPage('home');
@@ -608,13 +614,29 @@
             }
         };
 
+        function buildTeacherSharePayload() {
+            const textarea = document.getElementById('share-teacher-message');
+            const customMsg = (textarea && textarea.value.trim()) ? textarea.value.trim() : DEFAULT_TEACHER_MESSAGE;
+            return `${customMsg}\n${PLATFORM_SHARE_URL}`;
+        }
+
         function openSocialShareModal() {
             const url = PLATFORM_SHARE_URL;
-            const text = PLATFORM_SHARE_TEXT;
+            const text = DEFAULT_TEACHER_MESSAGE;
             const encUrl = encodeURIComponent(url);
             const encText = encodeURIComponent(text);
 
-            document.getElementById('share-url-input').value = url;
+            const textarea = document.getElementById('share-teacher-message');
+            if (textarea && !textarea.value.trim()) {
+                textarea.value = DEFAULT_TEACHER_MESSAGE;
+            }
+
+            const banner = document.getElementById('share-sent-banner');
+            if (banner) {
+                banner.classList.add('hidden');
+                banner.textContent = '';
+            }
+
             document.getElementById('share-wa-link').href = `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`;
             document.getElementById('share-tg-link').href = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
             document.getElementById('share-x-link').href = `https://twitter.com/intent/tweet?url=${encUrl}&text=${encText}`;
@@ -629,23 +651,45 @@
             document.body.classList.remove('overflow-hidden');
         }
 
-        function copyPlatformShareUrl() {
-            const url = PLATFORM_SHARE_URL;
+        function sendTeacherShareMessage() {
+            const fullPayload = buildTeacherSharePayload();
+            const textarea = document.getElementById('share-teacher-message');
+            const msgText = (textarea && textarea.value.trim()) ? textarea.value.trim() : DEFAULT_TEACHER_MESSAGE;
+
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(url).catch(() => {});
+                navigator.clipboard.writeText(fullPayload).catch(() => {});
             }
+
+            const banner = document.getElementById('share-sent-banner');
+            if (banner) {
+                banner.textContent = `${msgText} — ${PLATFORM_SHARE_URL}`;
+                banner.classList.remove('hidden');
+            }
+
             if (typeof showToast === 'function') {
-                showToast('تم نسخ رابط المنصة بنجاح');
+                showToast(msgText);
             }
         }
 
         function triggerNativeShareIfSupported() {
-            const url = PLATFORM_SHARE_URL;
-            const title = PLATFORM_SHARE_TEXT;
+            const fullPayload = buildTeacherSharePayload();
+            const textarea = document.getElementById('share-teacher-message');
+            const title = (textarea && textarea.value.trim()) ? textarea.value.trim() : DEFAULT_TEACHER_MESSAGE;
+
             if (navigator.share) {
-                navigator.share({ title, text: title, url }).catch(() => {});
+                navigator.share({ title, text: title, url: PLATFORM_SHARE_URL }).catch(() => {});
             } else {
-                copyPlatformShareUrl();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(fullPayload).catch(() => {});
+                }
+                const banner = document.getElementById('share-sent-banner');
+                if (banner) {
+                    banner.textContent = `${title} — ${PLATFORM_SHARE_URL}`;
+                    banner.classList.remove('hidden');
+                }
+                if (typeof showToast === 'function') {
+                    showToast(title);
+                }
             }
         }
 
