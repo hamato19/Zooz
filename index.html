@@ -47,7 +47,60 @@
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800">
-    <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200"></nav>
+    <!-- هيدر متجاوب مع 3 شرطات على اليسار في الجوال -->
+    <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <!-- الشعار والعنوان (يمين في RTL) -->
+            <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+                <div class="w-10 h-10 rounded-xl bg-burgundy-700 text-cream-50 flex items-center justify-center shadow-xs group-hover:bg-burgundy-800 transition">
+                    <i data-lucide="feather" class="w-5 h-5"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-serif font-bold text-lg sm:text-xl text-burgundy-800 block">إشراقة اللغة</span>
+                    <span class="text-[11px] text-stone-500 hidden sm:block">أ. زهراء الحسني</span>
+                </div>
+            </a>
+
+            <!-- روابط التنقل للشاشات المتوسطة والكبيرة -->
+            <div class="hidden lg:flex items-center gap-1">
+                <a href="index.html" aria-current="page" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-burgundy-700 text-cream-50 transition">الرئيسية</a>
+                <a href="initiatives.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">المبادرات</a>
+                <a href="podcast.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">البودكاست</a>
+                <a href="quiz.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">تحدي الإعراب</a>
+                <a href="gratitude.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">بصمة امتنان</a>
+                <a href="certificate.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">الشهادات</a>
+                <a href="evaluation.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">المؤشرات</a>
+            </div>
+
+            <!-- زر القائمة (3 شرطات) في الجوال والأجهزة اللوحية - يظهر أقصى اليسار في RTL -->
+            <button
+                id="mobile-menu-btn"
+                type="button"
+                onclick="toggleMobileMenu()"
+                aria-expanded="false"
+                aria-controls="mobile-nav-drawer"
+                aria-label="فتح أو إغلاق القائمة"
+                class="lg:hidden ms-auto w-10 h-10 rounded-xl bg-white hover:bg-cream-100 border border-cream-300 text-burgundy-800 flex flex-col items-center justify-center gap-1.5 transition active:scale-95 shrink-0"
+            >
+                <span id="bar-1" class="w-5 h-0.5 bg-burgundy-800 rounded-full transition-all duration-300"></span>
+                <span id="bar-2" class="w-5 h-0.5 bg-burgundy-800 rounded-full transition-all duration-300"></span>
+                <span id="bar-3" class="w-5 h-0.5 bg-burgundy-800 rounded-full transition-all duration-300"></span>
+            </button>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobile-nav-drawer" class="lg:hidden hidden bg-cream-50 border-t border-cream-200 px-4 py-3 shadow-lg">
+            <div class="flex flex-col space-y-1 max-w-6xl mx-auto">
+                <a href="index.html" aria-current="page" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-burgundy-700 text-cream-50">الرئيسية</a>
+                <a href="initiatives.html" class="px-4 py-2.5 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">المبادرات التربوية</a>
+                <a href="podcast.html" class="px-4 py-2.5 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">بودكاست لغتي</a>
+                <a href="quiz.html" class="px-4 py-2.5 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">تحدي الإعراب واللغويات</a>
+                <a href="gratitude.html" class="px-4 py-2.5 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">بصمة امتنان</a>
+                <a href="certificate.html" class="px-4 py-2.5 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">بطاقة شكر وشهادة تفوق</a>
+                <a href="evaluation.html" class="px-4 py-2.5 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">مؤشرات التميز وخطط التحسين</a>
+            </div>
+        </div>
+    </nav>
 
     <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-burgundy-800 text-cream-50 px-6 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold border border-burgundy-600">
@@ -430,6 +483,35 @@
     <script>
         bootPage('home');
 
+        function toggleMobileMenu(forceClose = false) {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            const btn = document.getElementById('mobile-menu-btn');
+            const bar1 = document.getElementById('bar-1');
+            const bar2 = document.getElementById('bar-2');
+            const bar3 = document.getElementById('bar-3');
+            if (!drawer || !btn) return;
+
+            const isOpen = !drawer.classList.contains('hidden');
+            const nextOpen = forceClose ? false : !isOpen;
+
+            drawer.classList.toggle('hidden', !nextOpen);
+            btn.setAttribute('aria-expanded', String(nextOpen));
+
+            if (bar1 && bar2 && bar3) {
+                bar1.classList.toggle('rotate-45', nextOpen);
+                bar1.classList.toggle('translate-y-2', nextOpen);
+                bar2.classList.toggle('opacity-0', nextOpen);
+                bar3.classList.toggle('-rotate-45', nextOpen);
+                bar3.classList.toggle('-translate-y-2', nextOpen);
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                toggleMobileMenu(true);
+            }
+        });
+
         const SECTION_PREVIEWS = {
             quiz: {
                 badge: '12 سؤالاً • 60 درجة',
@@ -540,6 +622,7 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                toggleMobileMenu(true);
                 const modal = document.getElementById('quick-preview-modal');
                 if (modal && !modal.classList.contains('hidden')) closeQuickPreview();
             }
