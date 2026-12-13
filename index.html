@@ -23,6 +23,28 @@
             }
         }
     </script>
+    <style>
+        .store-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .store-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 40px -12px rgba(109, 29, 47, 0.16);
+            border-color: #D8B4BE;
+        }
+        .store-card .cover-icon {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .store-card:hover .cover-icon {
+            transform: scale(1.08) rotate(-3deg);
+        }
+        .store-card .cta-arrow {
+            transition: transform 0.25s ease;
+        }
+        .store-card:hover .cta-arrow {
+            transform: translateX(-4px);
+        }
+    </style>
 </head>
 <body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800">
     <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200"></nav>
@@ -34,7 +56,7 @@
         </div>
     </div>
 
-    <header class="relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-16 px-4">
+    <header class="relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-14 px-4">
         <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-burgundy-100/60 blur-3xl -z-10"></div>
         <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cream-200/70 blur-3xl -z-10"></div>
 
@@ -44,7 +66,7 @@
                 <span>منصة تفاعلية للغة العربية والمبادرات التربوية</span>
             </div>
 
-            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-burgundy-800 mb-6 leading-tight">
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-burgundy-800 mb-5 leading-tight">
                 أهلاً بكم في واحة <span class="text-burgundy-500 underline decoration-cream-300 decoration-4 underline-offset-8">إشراقة اللغة</span>
             </h1>
 
@@ -52,20 +74,20 @@
                 مساحة إبداعية تفاعلية بإشراف المعلمة <strong class="text-burgundy-700">زهراء الحسني</strong> (معلمة اللغة العربية للمرحلة المتوسطة)؛ نجمع فيها بين متعة تعلم لغتنا الخالدة، وأثر المبادرات القيمية، والتميز التعليمي.
             </p>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto mt-10">
-                <a href="initiatives.html" class="bg-white/80 backdrop-blur-2xs p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-3xl mx-auto">
+                <a href="initiatives.html" class="bg-white/90 p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
                     <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">6</div>
                     <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">مبادرات تربوية</div>
                 </a>
-                <a href="podcast.html" class="bg-white/80 backdrop-blur-2xs p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
+                <a href="podcast.html" class="bg-white/90 p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
                     <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">4</div>
                     <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">حلقات بودكاست</div>
                 </a>
-                <a href="quiz.html" class="bg-white/80 backdrop-blur-2xs p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
+                <a href="quiz.html" class="bg-white/90 p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
                     <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">12 سؤالاً</div>
                     <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">من 60 درجة</div>
                 </a>
-                <a href="gratitude.html" class="bg-white/80 backdrop-blur-2xs p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
+                <a href="gratitude.html" class="bg-white/90 p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
                     <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700" id="visitor-counter">142</div>
                     <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">بصمة ومشاركة</div>
                 </a>
@@ -73,135 +95,455 @@
         </div>
     </header>
 
-    <!-- بطاقات أقسام المنصة -->
-    <main class="py-10 pb-16 px-4 bg-cream-100/60 border-t border-cream-200">
+    <!-- واجهة بطاقات الأقسام بأسلوب المتاجر التفاعلية -->
+    <main class="py-12 pb-20 px-4 bg-cream-100/70 border-t border-cream-200">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-10">
-                <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">أقسام المنصة</span>
-                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-3">استكشفي أقسام إشراقة اللغة</h2>
-                <p class="text-stone-600 text-sm sm:text-base mt-2">اختاري القسم المطلوب للانتقال إلى صفحته التفاعلية مباشرة</p>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">واجهة الأقسام التفاعلية</span>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-2.5">تصفّحي أقسام المنصة</h2>
+                </div>
+
+                <!-- أزرار تصفية الأقسام (Store Filter Tabs) -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="تصنيف الأقسام">
+                    <button type="button" onclick="filterSectionCards('all', this)" class="filter-tab bg-burgundy-700 text-cream-50 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition">
+                        الكل (6)
+                    </button>
+                    <button type="button" onclick="filterSectionCards('learning', this)" class="filter-tab bg-white hover:bg-cream-50 text-burgundy-800 border border-cream-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                        التحديات والجودة
+                    </button>
+                    <button type="button" onclick="filterSectionCards('media', this)" class="filter-tab bg-white hover:bg-cream-50 text-burgundy-800 border border-cream-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                        البودكاست والمبادرات
+                    </button>
+                    <button type="button" onclick="filterSectionCards('community', this)" class="filter-tab bg-white hover:bg-cream-50 text-burgundy-800 border border-cream-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                        الامتنان والشهادات
+                    </button>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <a href="quiz.html" class="bg-white rounded-3xl p-6 border border-cream-200 card-shadow card-hover flex flex-col justify-between">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="store-sections-grid">
+                <!-- بطاقة 1: تحدي الإعراب -->
+                <article data-category="learning" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-2xl bg-burgundy-100 text-burgundy-700 flex items-center justify-center">
-                                <i data-lucide="target" class="w-6 h-6"></i>
+                        <div class="relative h-40 bg-gradient-to-bl from-burgundy-800 via-burgundy-700 to-burgundy-600 p-5 flex flex-col justify-between text-cream-50">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-white/15 backdrop-blur-xs border border-white/20 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                                    الأكثر تفاعلاً
+                                </span>
+                                <button type="button" onclick="openQuickPreview('quiz')" aria-label="معاينة سريعة لتحدي الإعراب" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-cream-50 flex items-center justify-center transition">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
                             </div>
-                            <span class="text-xs font-bold bg-cream-100 text-burgundy-700 px-3 py-1 rounded-full border border-cream-300">12 سؤالاً • 60 درجة</span>
+                            <div class="flex items-end justify-between">
+                                <div>
+                                    <span class="text-[11px] text-cream-200 block">12 سؤالاً • 60 درجة</span>
+                                    <span class="font-serif text-xl font-bold">تحدي الإعراب</span>
+                                </div>
+                                <div class="cover-icon w-14 h-14 rounded-2xl bg-cream-50 text-burgundy-700 flex items-center justify-center shadow-lg">
+                                    <i data-lucide="target" class="w-7 h-7"></i>
+                                </div>
+                            </div>
                         </div>
-                        <h3 class="font-bold text-xl text-burgundy-800 mb-2">تحدي الإعراب واللغويات</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            اختبار تفاعلي في النحو والإملاء بتقديرات متدرجة، وشهادة تفوق مخصصة لتقدير ممتاز (46–60 درجة).
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-extrabold text-burgundy-700">
-                        <span>ابدئي التحدي الآن</span>
-                        <span>←</span>
-                    </div>
-                </a>
 
-                <a href="podcast.html" class="bg-white rounded-3xl p-6 border border-cream-200 card-shadow card-hover flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-2xl bg-cream-200 text-burgundy-700 flex items-center justify-center">
-                                <i data-lucide="mic" class="w-6 h-6"></i>
+                        <div class="p-5">
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-lg border border-emerald-200">تقييم متدرج</span>
+                                <span class="text-[11px] font-bold bg-cream-100 text-burgundy-700 px-2.5 py-0.5 rounded-lg">شهادة للممتاز</span>
                             </div>
-                            <span class="text-xs font-bold bg-burgundy-50 text-burgundy-700 px-3 py-1 rounded-full">4 حلقات صوتية</span>
+                            <h3 class="font-bold text-lg text-burgundy-800 mb-1.5">تحدي الإعراب واللغويات</h3>
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                                اختبري مهاراتكِ في النحو والإملاء عبر 12 سؤالاً تفاعلياً مع تصحيح فوري وتقدير شامل من 60 درجة.
+                            </p>
                         </div>
-                        <h3 class="font-bold text-xl text-burgundy-800 mb-2">بودكاست لغتي</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            حلقات صوتية حول جماليات اللغة العربية، الاستعداد لنافس، فن الحوار، وبصمة الامتنان مع نصوص قابلة للنسخ.
-                        </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-extrabold text-burgundy-700">
-                        <span>الاستماع إلى الحلقات</span>
-                        <span>←</span>
-                    </div>
-                </a>
 
-                <a href="initiatives.html" class="bg-white rounded-3xl p-6 border border-cream-200 card-shadow card-hover flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-2xl bg-burgundy-100 text-burgundy-700 flex items-center justify-center">
-                                <i data-lucide="sprout" class="w-6 h-6"></i>
-                            </div>
-                            <span class="text-xs font-bold bg-cream-100 text-burgundy-700 px-3 py-1 rounded-full border border-cream-300">6 مبادرات</span>
-                        </div>
-                        <h3 class="font-bold text-xl text-burgundy-800 mb-2">المبادرات التربوية والقيم</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            استعراض المبادرات القيمية واللغوية والتطوعية وتفاصيل أهدافها ومخرجاتها في نافذة تفاعلية.
-                        </p>
+                    <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                        <a href="quiz.html" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition active:scale-95">
+                            <span>دخول القسم</span>
+                            <span class="cta-arrow">←</span>
+                        </a>
+                        <button type="button" onclick="openQuickPreview('quiz')" class="px-3.5 py-3 rounded-2xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs font-bold transition">
+                            تفاصيل
+                        </button>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-extrabold text-burgundy-700">
-                        <span>استعراض المبادرات</span>
-                        <span>←</span>
-                    </div>
-                </a>
+                </article>
 
-                <a href="gratitude.html" class="bg-white rounded-3xl p-6 border border-cream-200 card-shadow card-hover flex flex-col justify-between">
+                <!-- بطاقة 2: بودكاست لغتي -->
+                <article data-category="media" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-2xl bg-cream-200 text-burgundy-700 flex items-center justify-center">
-                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        <div class="relative h-40 bg-gradient-to-bl from-cream-300 via-cream-200 to-burgundy-100 p-5 flex flex-col justify-between text-burgundy-800">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-burgundy-700 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                                    صوتيات + نص
+                                </span>
+                                <button type="button" onclick="openQuickPreview('podcast')" aria-label="معاينة سريعة لبودكاست لغتي" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white text-burgundy-800 flex items-center justify-center transition shadow-2xs">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
                             </div>
-                            <span class="text-xs font-bold bg-burgundy-50 text-burgundy-700 px-3 py-1 rounded-full">حائط تفاعلي</span>
+                            <div class="flex items-end justify-between">
+                                <div>
+                                    <span class="text-[11px] text-burgundy-600 font-bold block">4 حلقات إذاعية</span>
+                                    <span class="font-serif text-xl font-bold text-burgundy-800">بودكاست لغتي</span>
+                                </div>
+                                <div class="cover-icon w-14 h-14 rounded-2xl bg-burgundy-700 text-cream-50 flex items-center justify-center shadow-lg">
+                                    <i data-lucide="mic" class="w-7 h-7"></i>
+                                </div>
+                            </div>
                         </div>
-                        <h3 class="font-bold text-xl text-burgundy-800 mb-2">بصمة امتنان</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            إضافة وتثبيت رسائل الشكر والدعوات والرسائل التشجيعية من الطالبات وأولياء الأمور والمعلمات.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-extrabold text-burgundy-700">
-                        <span>اتركي بصمتكِ</span>
-                        <span>←</span>
-                    </div>
-                </a>
 
-                <a href="certificate.html" class="bg-white rounded-3xl p-6 border border-cream-200 card-shadow card-hover flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-2xl bg-burgundy-100 text-burgundy-700 flex items-center justify-center">
-                                <i data-lucide="award" class="w-6 h-6"></i>
+                        <div class="p-5">
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                <span class="text-[11px] font-bold bg-burgundy-50 text-burgundy-700 px-2.5 py-0.5 rounded-lg">مشغل مدمج</span>
+                                <span class="text-[11px] font-bold bg-cream-100 text-stone-700 px-2.5 py-0.5 rounded-lg">نسخ النص</span>
                             </div>
-                            <span class="text-xs font-bold bg-cream-100 text-burgundy-700 px-3 py-1 rounded-full border border-cream-300">تصميم فوري PNG</span>
+                            <h3 class="font-bold text-lg text-burgundy-800 mb-1.5">إذاعة وبودكاست لغتي</h3>
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                                حلقات صوتية تربوية عن جماليات اللغة العربية، الاستعداد لنافس، فن الحوار، وبصمة الامتنان.
+                            </p>
                         </div>
-                        <h3 class="font-bold text-xl text-burgundy-800 mb-2">بطاقة شكر أو شهادة تفوق</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            إصدار بطاقات الشكر والترحيب والمبادرات، وشهادة التفوق لتقدير ممتاز (46–60 درجة) مع تحميل كصورة.
-                        </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-extrabold text-burgundy-700">
-                        <span>اصنعي بطاقتكِ الآن</span>
-                        <span>←</span>
-                    </div>
-                </a>
 
-                <a href="evaluation.html" class="bg-white rounded-3xl p-6 border border-cream-200 card-shadow card-hover flex flex-col justify-between">
+                    <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                        <a href="podcast.html" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition active:scale-95">
+                            <span>استمعي الآن</span>
+                            <span class="cta-arrow">←</span>
+                        </a>
+                        <button type="button" onclick="openQuickPreview('podcast')" class="px-3.5 py-3 rounded-2xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs font-bold transition">
+                            تفاصيل
+                        </button>
+                    </div>
+                </article>
+
+                <!-- بطاقة 3: المبادرات والقيم -->
+                <article data-category="media" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-2xl bg-cream-200 text-burgundy-700 flex items-center justify-center">
-                                <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                        <div class="relative h-40 bg-gradient-to-bl from-burgundy-700 via-burgundy-600 to-burgundy-500 p-5 flex flex-col justify-between text-cream-50">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-white/15 backdrop-blur-xs border border-white/20 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                                    أثرٌ يبقى
+                                </span>
+                                <button type="button" onclick="openQuickPreview('initiatives')" aria-label="معاينة سريعة للمبادرات" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-cream-50 flex items-center justify-center transition">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
                             </div>
-                            <span class="text-xs font-bold bg-burgundy-50 text-burgundy-700 px-3 py-1 rounded-full">الجودة والتميز</span>
+                            <div class="flex items-end justify-between">
+                                <div>
+                                    <span class="text-[11px] text-cream-200 block">6 مبادرات متكاملة</span>
+                                    <span class="font-serif text-xl font-bold">ركن المبادرات</span>
+                                </div>
+                                <div class="cover-icon w-14 h-14 rounded-2xl bg-cream-50 text-burgundy-700 flex items-center justify-center shadow-lg">
+                                    <i data-lucide="sprout" class="w-7 h-7"></i>
+                                </div>
+                            </div>
                         </div>
-                        <h3 class="font-bold text-xl text-burgundy-800 mb-2">مؤشرات التميز وخطط التحسين</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            متابعة مؤشرات التعلم النشط، تحسين نواتج التعلم (نافس)، والشراكة المجتمعية والرقمية.
-                        </p>
+
+                        <div class="p-5">
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                <span class="text-[11px] font-bold bg-burgundy-50 text-burgundy-700 px-2.5 py-0.5 rounded-lg">قيم ومواطنة</span>
+                                <span class="text-[11px] font-bold bg-cream-100 text-stone-700 px-2.5 py-0.5 rounded-lg">إبداع وتطوع</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-burgundy-800 mb-1.5">المبادرات التربوية والقيم</h3>
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                                تعرّفي على تفاصيل وأهداف ومخرجات المبادرات الطلابية واللغوية والقيمية داخل المدرسة.
+                            </p>
+                        </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-extrabold text-burgundy-700">
-                        <span>الاطلاع على المؤشرات</span>
-                        <span>←</span>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                        <a href="initiatives.html" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition active:scale-95">
+                            <span>استكشفي المبادرات</span>
+                            <span class="cta-arrow">←</span>
+                        </a>
+                        <button type="button" onclick="openQuickPreview('initiatives')" class="px-3.5 py-3 rounded-2xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs font-bold transition">
+                            تفاصيل
+                        </button>
                     </div>
-                </a>
+                </article>
+
+                <!-- بطاقة 4: بصمة امتنان -->
+                <article data-category="community" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 bg-gradient-to-bl from-burgundy-100 via-cream-200 to-cream-100 p-5 flex flex-col justify-between text-burgundy-800">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-burgundy-700 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                                    مشاركة فورية
+                                </span>
+                                <button type="button" onclick="openQuickPreview('gratitude')" aria-label="معاينة سريعة لبصمة امتنان" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white text-burgundy-800 flex items-center justify-center transition shadow-2xs">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-end justify-between">
+                                <div>
+                                    <span class="text-[11px] text-burgundy-600 font-bold block">حائط رسائل تفاعلي</span>
+                                    <span class="font-serif text-xl font-bold">بصمة امتنان</span>
+                                </div>
+                                <div class="cover-icon w-14 h-14 rounded-2xl bg-burgundy-700 text-cream-50 flex items-center justify-center shadow-lg">
+                                    <i data-lucide="heart-handshake" class="w-7 h-7"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                <span class="text-[11px] font-bold bg-burgundy-50 text-burgundy-700 px-2.5 py-0.5 rounded-lg">طالبات وأمهات</span>
+                                <span class="text-[11px] font-bold bg-cream-100 text-stone-700 px-2.5 py-0.5 rounded-lg">تثبيت مباشر</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-burgundy-800 mb-1.5">حائط بصمة امتنان</h3>
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                                اكتبي رسالة شكر أو كلمة تشجيع ملهمة لتُثبّت مباشرة على لوحة الامتنان التفاعلية للمنصة.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                        <a href="gratitude.html" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition active:scale-95">
+                            <span>اتركي بصمتكِ</span>
+                            <span class="cta-arrow">←</span>
+                        </a>
+                        <button type="button" onclick="openQuickPreview('gratitude')" class="px-3.5 py-3 rounded-2xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs font-bold transition">
+                            تفاصيل
+                        </button>
+                    </div>
+                </article>
+
+                <!-- بطاقة 5: بطاقة شكر وشهادة تفوق -->
+                <article data-category="community" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 bg-gradient-to-bl from-burgundy-800 via-burgundy-700 to-amber-900 p-5 flex flex-col justify-between text-cream-50">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-gold-500/25 border border-gold-400/50 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                                    تحميل PNG فوري
+                                </span>
+                                <button type="button" onclick="openQuickPreview('certificate')" aria-label="معاينة سريعة للبطاقات والشهادات" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-cream-50 flex items-center justify-center transition">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-end justify-between">
+                                <div>
+                                    <span class="text-[11px] text-cream-200 block">4 قوالب متدرجة</span>
+                                    <span class="font-serif text-xl font-bold">الشهادات والبطاقات</span>
+                                </div>
+                                <div class="cover-icon w-14 h-14 rounded-2xl bg-cream-50 text-burgundy-700 flex items-center justify-center shadow-lg">
+                                    <i data-lucide="award" class="w-7 h-7"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                <span class="text-[11px] font-bold bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded-lg border border-amber-200">تفوق للممتاز فقط</span>
+                                <span class="text-[11px] font-bold bg-cream-100 text-stone-700 px-2.5 py-0.5 rounded-lg">تخصيص بالاسم</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-burgundy-800 mb-1.5">بطاقة شكر أو شهادة تفوق</h3>
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                                صمّمي بطاقة شكر باسمكِ وحمّليها كصورة عالية الجودة، مع شهادة تفوق خاصة بتقدير ممتاز (46–60).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                        <a href="certificate.html" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition active:scale-95">
+                            <span>اصنعي بطاقتكِ</span>
+                            <span class="cta-arrow">←</span>
+                        </a>
+                        <button type="button" onclick="openQuickPreview('certificate')" class="px-3.5 py-3 rounded-2xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs font-bold transition">
+                            تفاصيل
+                        </button>
+                    </div>
+                </article>
+
+                <!-- بطاقة 6: مؤشرات التميز وخطط التحسين -->
+                <article data-category="learning" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 bg-gradient-to-bl from-cream-200 via-cream-100 to-burgundy-50 p-5 flex flex-col justify-between text-burgundy-800">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-burgundy-700 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                                    الجودة والتميز
+                                </span>
+                                <button type="button" onclick="openQuickPreview('evaluation')" aria-label="معاينة سريعة لمؤشرات التميز" class="w-9 h-9 rounded-full bg-white hover:bg-cream-50 text-burgundy-800 flex items-center justify-center transition shadow-2xs">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-end justify-between">
+                                <div>
+                                    <span class="text-[11px] text-burgundy-600 font-bold block">3 مؤشرات أداء</span>
+                                    <span class="font-serif text-xl font-bold">خطط التحسين</span>
+                                </div>
+                                <div class="cover-icon w-14 h-14 rounded-2xl bg-burgundy-700 text-cream-50 flex items-center justify-center shadow-lg">
+                                    <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                <span class="text-[11px] font-bold bg-burgundy-50 text-burgundy-700 px-2.5 py-0.5 rounded-lg">التعلم النشط</span>
+                                <span class="text-[11px] font-bold bg-cream-100 text-stone-700 px-2.5 py-0.5 rounded-lg">نواتج نافس</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-burgundy-800 mb-1.5">مؤشرات التميز وخطط التحسين</h3>
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                                استعراض مؤشرات تفعيل التعلم النشط، تحسين نواتج التعلم (نافس)، والشراكة المجتمعية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                        <a href="evaluation.html" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition active:scale-95">
+                            <span>عرض المؤشرات</span>
+                            <span class="cta-arrow">←</span>
+                        </a>
+                        <button type="button" onclick="openQuickPreview('evaluation')" class="px-3.5 py-3 rounded-2xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs font-bold transition">
+                            تفاصيل
+                        </button>
+                    </div>
+                </article>
             </div>
         </div>
     </main>
 
+    <!-- نافذة المعاينة السريعة للبطاقة (Quick View Modal مثل المتاجر) -->
+    <div id="quick-preview-modal" role="dialog" aria-modal="true" aria-labelledby="qp-title" onclick="if(event.target.id==='quick-preview-modal') closeQuickPreview()" class="fixed inset-0 z-50 hidden bg-burgundy-800/45 backdrop-blur-2xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border border-cream-200 shadow-2xl relative">
+            <button type="button" onclick="closeQuickPreview()" aria-label="إغلاق المعاينة" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-burgundy-800 flex items-center justify-center font-bold transition">
+                ✕
+            </button>
+            <span id="qp-badge" class="inline-block px-3 py-1 rounded-full bg-burgundy-100 text-burgundy-700 text-xs font-bold mb-3">قسم تفاعلي</span>
+            <h3 id="qp-title" class="font-serif text-2xl font-bold text-burgundy-800 mb-2"></h3>
+            <p id="qp-desc" class="text-stone-600 text-sm leading-relaxed mb-4"></p>
+            <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200 mb-5">
+                <h4 class="font-bold text-xs text-burgundy-800 mb-2">ماذا ستجدين داخل هذا القسم؟</h4>
+                <ul id="qp-features" class="text-xs text-stone-700 space-y-1.5 list-disc list-inside"></ul>
+            </div>
+            <div class="flex gap-2">
+                <a id="qp-link" href="quiz.html" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl font-bold text-sm text-center transition">
+                    الانتقال إلى القسم ←
+                </a>
+                <button type="button" onclick="closeQuickPreview()" class="px-4 py-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 font-bold text-xs transition">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
     <footer id="site-footer" class="bg-burgundy-800 text-cream-100 py-10 px-4 text-center"></footer>
     <script src="assets/app.js"></script>
-    <script>bootPage('home');</script>
+    <script>
+        bootPage('home');
+
+        const SECTION_PREVIEWS = {
+            quiz: {
+                badge: '12 سؤالاً • 60 درجة',
+                title: 'تحدي الإعراب واللغويات التفاعلي',
+                desc: 'اختبار تفاعلي متكامل لقياس المهارات النحوية والإملائية للمرحلة المتوسطة مع تغذية راجعة فورية لكل سؤال.',
+                features: [
+                    '12 سؤالاً متنوعاً بواقع 5 درجات لكل سؤال (الإجمالي 60 درجة).',
+                    'تقدير تلقائي: ضعيف (0–20)، جيد (21–30)، جيد جداً (31–45)، ممتاز (46–60).',
+                    'فتح استخراج شهادة التفوق تلقائياً عند تحقيق تقدير ممتاز.'
+                ],
+                href: 'quiz.html'
+            },
+            podcast: {
+                badge: '4 حلقات صوتية',
+                title: 'بودكاست لغتي',
+                desc: 'مساحة إذاعية تربوية بصوت واضح ومشغل مدمج يتيح الاستماع المباشر وقراءة أو نسخ نص كل حلقة.',
+                features: [
+                    'مشغل صوتي مدمج مع شريط تقدم ومؤشر موجة صوتية.',
+                    'إمكانية عرض وإخفاء النص الكامل لكل حلقة ونسخه بضغطة واحدة.',
+                    'دعم تحديث مسار الملف الصوتي وحفظه محلياً.'
+                ],
+                href: 'podcast.html'
+            },
+            initiatives: {
+                badge: '6 مبادرات تربوية',
+                title: 'ركن المبادرات التربوية والقيم',
+                desc: 'عرض منظم للمبادرات اللغوية والقيمية والتطوعية التي تنمي شخصية الطالبة ومهاراتها التواصلية.',
+                features: [
+                    'مبادرة بصمة امتنان، بودكاست لغتي، وصنّاع الحوار.',
+                    'أقلام واعدة، صنّاع الأثر التطوعي، وأبطال نافس والقراءة.',
+                    'نافذة تفصيلية توضح أهداف ومخرجات كل مبادرة.'
+                ],
+                href: 'initiatives.html'
+            },
+            gratitude: {
+                badge: 'حائط تفاعلي مباشر',
+                title: 'حائط بصمة امتنان',
+                desc: 'لوحة تقدير تفاعلية تجمع كلمات الشكر والدعوات الصادقة من الطالبات وأولياء الأمور والمعلمات.',
+                features: [
+                    'إضافة رسالة باسم الطالبة أو ولية الأمر أو المعلمة.',
+                    'تثبيت فوري للبطاقة على الحائط وحفظها في المتصفح.',
+                    'تحديث تلقائي لعداد البصمات والمشاركات في المنصة.'
+                ],
+                href: 'gratitude.html'
+            },
+            certificate: {
+                badge: 'تصميم وتحميل فوري',
+                title: 'بطاقات الشكر وشهادة التفوق',
+                desc: 'مولد بطاقات تقدير فورية مخصصة بالاسم مع إمكانية حفظها كصورة PNG عالية الجودة.',
+                features: [
+                    'شهادة تفوق وتميز لغوي مخصصة للحاصلات على تقدير ممتاز (46–60).',
+                    'بطاقات شكر للمبادرات، أولياء الأمور، وزوار المنصة.',
+                    'معاينة مباشرة وتحميل فوري بصيغة PNG.'
+                ],
+                href: 'certificate.html'
+            },
+            evaluation: {
+                badge: 'الجودة والتميز',
+                title: 'مؤشرات التميز وخطط التحسين',
+                desc: 'عرض بصري لمؤشرات الأداء التعليمية وخطط رفع نواتج التعلم والشراكة المجتمعية.',
+                features: [
+                    'مؤشر تفعيل التعلم النشط (95%).',
+                    'مؤشر تحسين نواتج التعلم واختبارات نافس (92%).',
+                    'مؤشر الشراكة المجتمعية والرقمية (98%).'
+                ],
+                href: 'evaluation.html'
+            }
+        };
+
+        function filterSectionCards(category, btnEl) {
+            document.querySelectorAll('.filter-tab').forEach((tab) => {
+                tab.classList.remove('bg-burgundy-700', 'text-cream-50', 'shadow-xs');
+                tab.classList.add('bg-white', 'text-burgundy-800', 'border', 'border-cream-300');
+            });
+            btnEl.classList.remove('bg-white', 'text-burgundy-800', 'border', 'border-cream-300');
+            btnEl.classList.add('bg-burgundy-700', 'text-cream-50', 'shadow-xs');
+
+            document.querySelectorAll('#store-sections-grid > article').forEach((card) => {
+                const match = category === 'all' || card.dataset.category === category;
+                card.classList.toggle('hidden', !match);
+            });
+        }
+
+        function openQuickPreview(key) {
+            const data = SECTION_PREVIEWS[key];
+            if (!data) return;
+            document.getElementById('qp-badge').textContent = data.badge;
+            document.getElementById('qp-title').textContent = data.title;
+            document.getElementById('qp-desc').textContent = data.desc;
+            document.getElementById('qp-link').href = data.href;
+
+            const list = document.getElementById('qp-features');
+            list.innerHTML = '';
+            data.features.forEach((f) => {
+                const li = document.createElement('li');
+                li.textContent = f;
+                list.appendChild(li);
+            });
+
+            document.getElementById('quick-preview-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeQuickPreview() {
+            document.getElementById('quick-preview-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('quick-preview-modal');
+                if (modal && !modal.classList.contains('hidden')) closeQuickPreview();
+            }
+        });
+    </script>
 </body>
 </html>
