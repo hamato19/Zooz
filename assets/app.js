@@ -338,6 +338,17 @@ function setDynamicDates() {
     }
 }
 
+function toggleAppDropdown(forceClose = false) {
+    const dropdown = document.getElementById('app-menu-dropdown');
+    const toggleBtn = document.getElementById('app-menu-toggle');
+    if (!dropdown || !toggleBtn) return;
+
+    const isOpen = !dropdown.classList.contains('hidden');
+    const nextOpen = forceClose ? false : !isOpen;
+    dropdown.classList.toggle('hidden', !nextOpen);
+    toggleBtn.setAttribute('aria-expanded', String(nextOpen));
+}
+
 function renderSharedShell(activePage) {
     const navItems = [
         { href: 'index.html', key: 'home', label: 'الرئيسية', mobileLabel: '🏠 الرئيسية' },
@@ -358,17 +369,17 @@ function renderSharedShell(activePage) {
             return `<a href="${item.href}" class="${activeCls} transition">${item.label}</a>`;
         }).join('');
 
-        const mobileLinks = navItems.map((item) => {
+        const dropdownLinks = navItems.map((item) => {
             const activeCls = item.key === activePage
-                ? 'bg-burgundy-700 text-cream-50 shadow-xs'
-                : 'bg-white text-burgundy-700 shadow-2xs';
-            return `<a href="${item.href}" class="whitespace-nowrap px-3 py-1.5 rounded-lg ${activeCls}">${item.mobileLabel}</a>`;
+                ? 'bg-burgundy-700 text-cream-50'
+                : 'text-burgundy-800 hover:bg-cream-100';
+            return `<a href="${item.href}" class="block px-4 py-2.5 rounded-xl text-sm font-bold ${activeCls} transition">${item.mobileLabel}</a>`;
         }).join('');
 
         navEl.innerHTML = `
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center h-16">
-                    <a href="index.html" class="flex items-center gap-3 group">
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16 gap-2">
+                    <a href="index.html" class="flex items-center gap-3 group shrink-0">
                         <div class="w-10 h-10 rounded-xl bg-burgundy-700 text-cream-50 flex items-center justify-center font-serif text-xl font-bold shadow-sm group-hover:bg-burgundy-800 transition">
                             ض
                         </div>
@@ -382,14 +393,34 @@ function renderSharedShell(activePage) {
                         ${desktopLinks}
                     </div>
 
-                    <button type="button" onclick="copyPageLink()" class="flex items-center gap-2 bg-burgundy-100 hover:bg-burgundy-200 text-burgundy-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95">
-                        <i data-lucide="share-2" class="w-4 h-4"></i>
-                        <span>نسخ الرابط</span>
-                    </button>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="copyPageLink()" class="flex items-center gap-2 bg-burgundy-100 hover:bg-burgundy-200 text-burgundy-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                            <span>نسخ الرابط</span>
+                        </button>
+
+                        <button
+                            id="app-menu-toggle"
+                            type="button"
+                            onclick="toggleAppDropdown()"
+                            aria-expanded="false"
+                            aria-controls="app-menu-dropdown"
+                            aria-label="فتح أو إغلاق القائمة"
+                            class="md:hidden w-10 h-10 rounded-xl bg-white hover:bg-cream-100 border border-cream-300 text-burgundy-800 flex flex-col items-center justify-center gap-1.5 transition active:scale-95"
+                        >
+                            <span style="display:block;width:18px;height:2px;background:#541423;border-radius:9999px;"></span>
+                            <span style="display:block;width:18px;height:2px;background:#541423;border-radius:9999px;"></span>
+                            <span style="display:block;width:18px;height:2px;background:#541423;border-radius:9999px;"></span>
+                        </button>
+                    </div>
                 </div>
-            </div>
-            <div class="md:hidden flex overflow-x-auto no-scrollbar gap-2 px-4 py-2 bg-cream-100/80 border-t border-cream-200 text-xs font-bold">
-                ${mobileLinks}
+
+                <div
+                    id="app-menu-dropdown"
+                    class="md:hidden hidden absolute left-4 right-4 top-16 z-50 bg-cream-50 border border-cream-200 rounded-2xl p-2 shadow-xl space-y-1"
+                >
+                    ${dropdownLinks}
+                </div>
             </div>
         `;
     }
@@ -1109,8 +1140,18 @@ function bootPage(activePage) {
     if (activePage === 'gratitude') renderGratitudeCards();
     if (activePage === 'certificate') initCertificatePage();
 
+    document.addEventListener('click', (e) => {
+        const dropdown = document.getElementById('app-menu-dropdown');
+        const toggleBtn = document.getElementById('app-menu-toggle');
+        if (!dropdown || !toggleBtn) return;
+        if (!dropdown.contains(e.target) && !toggleBtn.contains(e.target)) {
+            toggleAppDropdown(true);
+        }
+    });
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+            toggleAppDropdown(true);
             const modal = document.getElementById('initiative-modal');
             if (modal && !modal.classList.contains('hidden')) {
                 closeInitiativeModal();
