@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقات الشكر والتفوق | إشراقة اللغة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="assets/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: { 50: '#FDFBF7', 100: '#F9F5EE', 200: '#F1E8D9', 300: '#E5D5BC' },
+                        burgundy: { 50: '#FDF2F4', 100: '#FCE7EB', 200: '#F8D0D8', 500: '#A63A50', 600: '#88293D', 700: '#6D1D2F', 800: '#541423' },
+                        gold: { 400: '#D4AF37', 500: '#C59B27' }
+                    },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'], serif: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800">
+    <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200"></nav>
+
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-burgundy-800 text-cream-50 px-6 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold border border-burgundy-600">
+            <i data-lucide="sparkles" class="w-5 h-5 text-gold-400 shrink-0"></i>
+            <span id="toast-message">تم التنفيذ بنجاح!</span>
+        </div>
+    </div>
+
+    <section class="py-14 px-4 min-h-[75vh]">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">تقدير فوري</span>
+                <h1 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-3">اصنع بطاقة شكر أو شهادة تفوق</h1>
+                <p class="text-stone-600 text-sm sm:text-base mt-2">شهادة التفوق تظهر حصراً لتقدير (ممتاز: 46–60 درجة) في تحدي الإعراب</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-cream-200 card-shadow">
+                    <div id="cert-eligibility-status" class="p-3.5 rounded-2xl bg-cream-100 border border-cream-300 text-burgundy-800 text-xs font-medium mb-4"></div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="cert-name-input" class="block text-xs font-bold text-burgundy-800 mb-1.5">الاسم المراد كتابته في البطاقة</label>
+                            <input type="text" id="cert-name-input" maxlength="55" oninput="updateCertificate()" placeholder="اكتبي الاسم هنا..." class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-sm font-bold">
+                        </div>
+
+                        <div>
+                            <label for="cert-type-input" class="block text-xs font-bold text-burgundy-800 mb-1.5">اختر نوع البطاقة</label>
+                            <select id="cert-type-input" onchange="updateCertificate()" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-sm">
+                                <option value="excellence">شهادة تفوق (ممتاز: 46–60 درجة فقط)</option>
+                                <option value="initiative">شهادة مشاركة في المبادرات التربوية</option>
+                                <option value="gratitude">بطاقة شكر وتقدير لولية أمر متميزة</option>
+                                <option value="visitor">بطاقة ترحيب وتقدير لزيارة المنصة</option>
+                            </select>
+                        </div>
+
+                        <button type="button" onclick="celebrateCertificate()" class="w-full bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shadow-md active:scale-95">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+                            <span>اعتماد البطاقة والاحتفال بها</span>
+                        </button>
+
+                        <button type="button" id="download-cert-btn" onclick="downloadCertificateImage()" class="w-full bg-cream-100 hover:bg-cream-200 text-burgundy-800 border border-burgundy-200 py-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 active:scale-95">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>تحميل البطاقة كصورة (PNG)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div id="certificate-preview" class="bg-cream-50 p-4 sm:p-6 rounded-3xl border-2 border-burgundy-200 shadow-xl relative overflow-hidden">
+                        <div class="bg-white rounded-2xl p-6 sm:p-10 border-4 border-double border-burgundy-600 text-center relative">
+                            <div class="w-8 h-8 border-t-2 border-r-2 border-gold-500 absolute top-3 right-3"></div>
+                            <div class="w-8 h-8 border-t-2 border-l-2 border-gold-500 absolute top-3 left-3"></div>
+                            <div class="w-8 h-8 border-b-2 border-r-2 border-gold-500 absolute bottom-3 right-3"></div>
+                            <div class="w-8 h-8 border-b-2 border-l-2 border-gold-500 absolute bottom-3 left-3"></div>
+
+                            <div class="inline-block px-4 py-1 rounded-full bg-burgundy-50 text-burgundy-700 text-xs font-bold mb-2">
+                                مبادرة إشراقة اللغة والمبادرات التربوية
+                            </div>
+
+                            <div id="cert-score-badge" class="hidden mb-3 inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold"></div>
+
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mb-3" id="cert-title-display">
+                                بطاقة ترحيب وتقدير
+                            </h2>
+
+                            <p class="text-xs sm:text-sm text-stone-500 mb-2">تتقدم معلمة اللغة العربية بكل فخر واعتزاز بتكريم</p>
+
+                            <div class="my-4 py-2 px-6 bg-cream-100/80 rounded-xl inline-block border border-cream-300">
+                                <span class="font-serif text-xl sm:text-3xl font-bold text-burgundy-700" id="cert-name-display">
+                                    المبدعة المتألقة
+                                </span>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-stone-600 max-w-md mx-auto leading-relaxed mb-6" id="cert-body-display"></p>
+
+                            <div class="pt-4 border-t border-cream-200 flex justify-between items-center text-xs sm:text-sm">
+                                <div class="text-right">
+                                    <span class="text-stone-400 block text-xs">التاريخ</span>
+                                    <span class="font-bold text-burgundy-800" id="cert-date-display">1448 هـ</span>
+                                </div>
+                                <div class="text-left">
+                                    <span class="text-stone-400 block text-xs">إعداد المعلمة</span>
+                                    <span class="font-bold text-burgundy-800">زهراء الحسني</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="site-footer" class="bg-burgundy-800 text-cream-100 py-10 px-4 text-center"></footer>
+    <script src="assets/app.js"></script>
+    <script>bootPage('certificate');</script>
+</body>
+</html>
