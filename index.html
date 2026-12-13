@@ -124,7 +124,7 @@
                 <!-- أزرار تصفية الأقسام على خط واحد -->
                 <div class="flex flex-nowrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="تصنيف الأقسام">
                     <button type="button" onclick="filterSectionCards('all', this)" class="filter-tab bg-burgundy-700 text-cream-50 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition whitespace-nowrap shrink-0">
-                        الكل (6)
+                        الكل (7)
                     </button>
                     <button type="button" onclick="filterSectionCards('learning', this)" class="filter-tab bg-white hover:bg-cream-50 text-burgundy-800 border border-cream-300 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
                         التحديات والجودة
@@ -366,6 +366,44 @@
                         </button>
                     </div>
                 </article>
+
+                <!-- بطاقة 7: بنك أسئلة نافس المرجعي -->
+                <article data-category="learning" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[4/3] w-full bg-cream-50 overflow-hidden border-b border-cream-200">
+                            <img src="PTPg0jBOfbT1DqbO.jpg" alt="بنك أسئلة نافس المرجعي" class="cover-img w-full h-full object-contain">
+                            <div class="absolute top-3 right-3 left-3 flex items-center justify-between pointer-events-none">
+                                <span class="bg-burgundy-700/90 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                    مرجع 1200 سؤال
+                                </span>
+                                <button type="button" onclick="openQuickPreview('nafis')" aria-label="معاينة سريعة لبنك أسئلة نافس" class="pointer-events-auto w-8 h-8 rounded-full bg-white/95 hover:bg-white text-burgundy-800 flex items-center justify-center transition shadow-sm border border-cream-200">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                <span class="text-[11px] font-bold bg-burgundy-50 text-burgundy-700 px-2.5 py-0.5 rounded-lg">الفهم القرائي</span>
+                                <span class="text-[11px] font-bold bg-cream-100 text-stone-700 px-2.5 py-0.5 rounded-lg">نحو وإملاء وبلاغة</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-burgundy-800 mb-1.5">بنك أسئلة نافس المرجعي</h3>
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                                مرجع تدريبي موسّع يضم 1,200 سؤال مع بحث بالرقم أو الكلمة وشروحات إجابات فورية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                        <a href="nafis.html" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition active:scale-95">
+                            <span>دخول البنك</span>
+                            <span class="cta-arrow">←</span>
+                        </a>
+                        <button type="button" onclick="openQuickPreview('nafis')" class="px-3.5 py-3 rounded-2xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs font-bold transition">
+                            تفاصيل
+                        </button>
+                    </div>
+                </article>
             </div>
         </div>
     </main>
@@ -471,6 +509,17 @@
                     'مؤشر الشراكة المجتمعية والرقمية (98%).'
                 ],
                 href: 'evaluation.html'
+            },
+            nafis: {
+                badge: '1200 سؤال مرجعي',
+                title: 'بنك أسئلة نافس المرجعي',
+                desc: 'مرجع تدريبي موسّع لمحاكاة اختبارات نافس في الفهم القرائي والنحو والإملاء والمفردات والبلاغة.',
+                features: [
+                    '1,200 سؤال مقسمة على 4 مسارات بواقع 300 سؤال لكل مسار.',
+                    'بحث سريع برقم السؤال أو الكلمة المفتاحية مع ترقيم صفحات.',
+                    'إمكانية إظهار الشروحات المرجعية وإعادة المحاولة.'
+                ],
+                href: 'nafis.html'
             }
         };
 
