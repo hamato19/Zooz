@@ -75,7 +75,7 @@
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800">
-    <!-- هيدر متجاوب مع 3 شرطات على اليسار في الجوال -->
+    <!-- هيدر متجاوب مع 3 شرطات على اليسار في الجوال (بدون أيقونة الرئيسية) -->
     <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
             <!-- الشعار والعنوان (يمين في RTL) -->
@@ -91,7 +91,6 @@
 
             <!-- روابط التنقل للشاشات الكبيرة -->
             <div class="desktop-links hidden lg:flex items-center gap-1">
-                <a href="index.html" aria-current="page" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-burgundy-700 text-cream-50 transition">الرئيسية</a>
                 <a href="initiatives.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">المبادرات</a>
                 <a href="podcast.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">البودكاست</a>
                 <a href="quiz.html" class="px-3.5 py-2 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">تحدي الإعراب</a>
@@ -119,7 +118,6 @@
         <!-- القائمة المنسدلة للجوال -->
         <div id="mobile-nav-drawer" class="lg:hidden hidden bg-cream-50 border-t border-cream-200 px-4 py-3 shadow-lg">
             <div class="flex flex-col space-y-1 max-w-6xl mx-auto">
-                <a href="index.html" aria-current="page" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-burgundy-700 text-cream-50">الرئيسية</a>
                 <a href="initiatives.html" class="px-4 py-2.5 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">المبادرات التربوية</a>
                 <a href="podcast.html" class="px-4 py-2.5 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">بودكاست لغتي</a>
                 <a href="quiz.html" class="px-4 py-2.5 rounded-xl text-sm font-bold text-burgundy-800 hover:bg-cream-200/70 transition">تحدي الإعراب واللغويات</a>
@@ -137,7 +135,7 @@
         </div>
     </div>
 
-    <header class="relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-14 px-4">
+    <header class="relative overflow-hidden pt-10 pb-10 sm:pt-14 sm:pb-12 px-4">
         <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-burgundy-100/60 blur-3xl -z-10"></div>
         <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cream-200/70 blur-3xl -z-10"></div>
 
@@ -151,28 +149,9 @@
                 أهلاً بكم في واحة <span class="text-burgundy-500 underline decoration-cream-300 decoration-4 underline-offset-8">إشراقة اللغة</span>
             </h1>
 
-            <p class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto leading-relaxed mb-8">
+            <p class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto leading-relaxed">
                 مساحة إبداعية تفاعلية بإشراف المعلمة <strong class="text-burgundy-700">زهراء الحسني</strong> (معلمة اللغة العربية للمرحلة المتوسطة)؛ نجمع فيها بين متعة تعلم لغتنا الخالدة، وأثر المبادرات القيمية، والتميز التعليمي.
             </p>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-3xl mx-auto">
-                <a href="initiatives.html" class="bg-white/90 p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">6</div>
-                    <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">مبادرات تربوية</div>
-                </a>
-                <a href="podcast.html" class="bg-white/90 p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">4</div>
-                    <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">حلقات بودكاست</div>
-                </a>
-                <a href="quiz.html" class="bg-white/90 p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700">12 سؤالاً</div>
-                    <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">من 60 درجة</div>
-                </a>
-                <a href="gratitude.html" class="bg-white/90 p-4 rounded-2xl border border-cream-200 card-shadow card-hover">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-burgundy-700" id="visitor-counter">142</div>
-                    <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">بصمة ومشاركة</div>
-                </a>
-            </div>
         </div>
     </header>
 
@@ -461,10 +440,6 @@
     <footer id="site-footer" class="bg-burgundy-800 text-cream-100 py-10 px-4 text-center"></footer>
     <script src="assets/app.js"></script>
     <script>
-        if (typeof bootPage === 'function') {
-            bootPage('home');
-        }
-
         function enforceMobileMenuLayout() {
             const nav = document.getElementById('site-nav');
             if (!nav) return;
@@ -473,15 +448,27 @@
             const drawer = document.getElementById('mobile-nav-drawer');
 
             nav.querySelectorAll('a, button').forEach((el) => {
-                if (el === menuBtn || (drawer && drawer.contains(el)) || el.getAttribute('href') === 'index.html') return;
-                if (window.innerWidth < 1024) {
-                    el.classList.add('hidden');
-                } else {
-                    el.classList.remove('hidden');
+                const isBrand = el.getAttribute('href') === 'index.html';
+                const isMenuBtn = el === menuBtn || (menuBtn && menuBtn.contains(el));
+                const isInDrawer = drawer && drawer.contains(el);
+                const isDesktopLink = el.closest('.desktop-links');
+
+                if (isBrand || isMenuBtn || isInDrawer) return;
+
+                if (window.innerWidth < 1024 || !isDesktopLink) {
+                    el.remove();
                 }
             });
+
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
         }
 
+        if (typeof bootPage === 'function') {
+            bootPage('home');
+        }
+        enforceMobileMenuLayout();
         window.addEventListener('DOMContentLoaded', () => setTimeout(enforceMobileMenuLayout, 0));
         window.addEventListener('load', () => setTimeout(enforceMobileMenuLayout, 50));
 
@@ -493,10 +480,11 @@
             const bar3 = document.getElementById('bar-3');
             if (!drawer || !btn) return;
 
-            const isOpen = !drawer.classList.contains('hidden');
-            const nextOpen = forceClose ? false : !isOpen;
+            const isCurrentlyOpen = !drawer.classList.contains('hidden');
+            const nextOpen = forceClose ? false : !isCurrentlyOpen;
 
             drawer.classList.toggle('hidden', !nextOpen);
+            drawer.style.display = nextOpen ? 'block' : 'none';
             btn.setAttribute('aria-expanded', String(nextOpen));
 
             if (bar1 && bar2 && bar3) {
@@ -511,7 +499,9 @@
         window.addEventListener('resize', () => {
             enforceMobileMenuLayout();
             if (window.innerWidth >= 1024) {
+                const drawer = document.getElementById('mobile-nav-drawer');
                 toggleMobileMenu(true);
+                if (drawer) drawer.style.display = '';
             }
         });
 
