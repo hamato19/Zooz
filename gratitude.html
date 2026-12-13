@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حائط بصمة امتنان | إشراقة اللغة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="assets/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: { 50: '#FDFBF7', 100: '#F9F5EE', 200: '#F1E8D9', 300: '#E5D5BC' },
+                        burgundy: { 50: '#FDF2F4', 100: '#FCE7EB', 200: '#F8D0D8', 500: '#A63A50', 600: '#88293D', 700: '#6D1D2F', 800: '#541423' },
+                        gold: { 400: '#D4AF37', 500: '#C59B27' }
+                    },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'], serif: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800">
+    <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200"></nav>
+
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-burgundy-800 text-cream-50 px-6 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold border border-burgundy-600">
+            <i data-lucide="sparkles" class="w-5 h-5 text-gold-400 shrink-0"></i>
+            <span id="toast-message">تم التنفيذ بنجاح!</span>
+        </div>
+    </div>
+
+    <section class="py-14 px-4 bg-burgundy-50/60 min-h-[75vh]">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-white px-3 py-1 rounded-full border border-burgundy-200">شاركينا كلمتك</span>
+                <h1 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-3">حائط "بصمة امتنان" التفاعلي</h1>
+                <p class="text-stone-600 text-sm sm:text-base mt-2">اتركي رسالة شكر، دعوة صادقة، أو كلمة ملهمة لتظهر فوراً على لوحة الحائط</p>
+            </div>
+
+            <form onsubmit="addGratitudeCard(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-burgundy-200 card-shadow mb-10 max-w-2xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="sender-name" class="block text-xs font-bold text-burgundy-800 mb-1.5">الاسم الكريم (أو اللقب)</label>
+                        <input type="text" id="sender-name" maxlength="60" placeholder="مثال: الطالبة سارة / ولية أمر" class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-sm">
+                    </div>
+                    <div>
+                        <label for="sender-role" class="block text-xs font-bold text-burgundy-800 mb-1.5">الصفة</label>
+                        <select id="sender-role" class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-sm">
+                            <option value="طالبة مبدعة 🌸">طالبة مبدعة 🌸</option>
+                            <option value="ولية أمر 🤍">ولية أمر 🤍</option>
+                            <option value="معلمة / مشرفة ✨">معلمة / مشرفة ✨</option>
+                            <option value="زائرة كريمة 🌿">زائرة كريمة 🌿</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="sender-message" class="block text-xs font-bold text-burgundy-800 mb-1.5">رسالة الامتنان أو التشجيع</label>
+                    <textarea id="sender-message" rows="3" maxlength="320" placeholder="اكتبي هنا بصمتك الجميلة..." class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 active:scale-95">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>تثبيت البصمة على الحائط</span>
+                </button>
+            </form>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="gratitude-cards-container"></div>
+        </div>
+    </section>
+
+    <footer id="site-footer" class="bg-burgundy-800 text-cream-100 py-10 px-4 text-center"></footer>
+    <script src="assets/app.js"></script>
+    <script>bootPage('gratitude');</script>
+</body>
+</html>
