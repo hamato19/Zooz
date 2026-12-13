@@ -32,11 +32,11 @@
             box-shadow: 0 22px 40px -12px rgba(109, 29, 47, 0.16);
             border-color: #D8B4BE;
         }
-        .store-card .cover-icon {
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        .store-card .cover-img {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .store-card:hover .cover-icon {
-            transform: scale(1.08) rotate(-3deg);
+        .store-card:hover .cover-img {
+            transform: scale(1.04);
         }
         .store-card .cta-arrow {
             transition: transform 0.25s ease;
@@ -178,22 +178,24 @@
                 <!-- بطاقة 1: تحدي الإعراب -->
                 <article data-category="learning" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="relative h-40 bg-gradient-to-bl from-burgundy-800 via-burgundy-700 to-burgundy-600 p-5 flex flex-col justify-between text-cream-50">
-                            <div class="flex items-center justify-between">
-                                <span class="bg-white/15 backdrop-blur-xs border border-white/20 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="PTPg0jBOfbT1DqbO.jpg" alt="تحدي الإعراب واللغويات" class="cover-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-burgundy-900/60 via-transparent to-black/30"></div>
+                            <div class="absolute top-4 right-4 flex items-center justify-between left-4">
+                                <span class="bg-burgundy-700/85 backdrop-blur-xs border border-white/20 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
                                     الأكثر تفاعلاً
                                 </span>
-                                <button type="button" onclick="openQuickPreview('quiz')" aria-label="معاينة سريعة لتحدي الإعراب" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-cream-50 flex items-center justify-center transition">
+                                <button type="button" onclick="openQuickPreview('quiz')" aria-label="معاينة سريعة لتحدي الإعراب" class="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-burgundy-800 flex items-center justify-center transition shadow-sm">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                 </button>
                             </div>
-                            <div class="flex items-end justify-between">
+                            <div class="absolute bottom-4 right-4 left-4 flex items-end justify-between text-white">
                                 <div>
-                                    <span class="text-[11px] text-cream-200 block">12 سؤالاً • 60 درجة</span>
-                                    <span class="font-serif text-xl font-bold">تحدي الإعراب</span>
+                                    <span class="text-[10px] text-cream-100 font-medium block">12 سؤالاً • 60 درجة</span>
+                                    <span class="font-serif text-lg font-bold">تحدي الإعراب واللغويات</span>
                                 </div>
-                                <div class="cover-icon w-14 h-14 rounded-2xl bg-cream-50 text-burgundy-700 flex items-center justify-center shadow-lg">
-                                    <i data-lucide="target" class="w-7 h-7"></i>
+                                <div class="w-10 h-10 rounded-xl bg-white/95 text-burgundy-700 flex items-center justify-center shadow-md shrink-0">
+                                    <i data-lucide="target" class="w-5 h-5"></i>
                                 </div>
                             </div>
                         </div>
@@ -224,22 +226,24 @@
                 <!-- بطاقة 2: بودكاست لغتي -->
                 <article data-category="media" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="relative h-40 bg-gradient-to-bl from-cream-300 via-cream-200 to-burgundy-100 p-5 flex flex-col justify-between text-burgundy-800">
-                            <div class="flex items-center justify-between">
-                                <span class="bg-burgundy-700 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="input_8d2961_5.jpg" alt="بودكاست لغتي" class="cover-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-burgundy-900/60 via-transparent to-black/30"></div>
+                            <div class="absolute top-4 right-4 flex items-center justify-between left-4">
+                                <span class="bg-burgundy-700/85 backdrop-blur-xs border border-white/20 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
                                     صوتيات + نص
                                 </span>
-                                <button type="button" onclick="openQuickPreview('podcast')" aria-label="معاينة سريعة لبودكاست لغتي" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white text-burgundy-800 flex items-center justify-center transition shadow-2xs">
+                                <button type="button" onclick="openQuickPreview('podcast')" aria-label="معاينة سريعة لبودكاست لغتي" class="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-burgundy-800 flex items-center justify-center transition shadow-sm">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                 </button>
                             </div>
-                            <div class="flex items-end justify-between">
+                            <div class="absolute bottom-4 right-4 left-4 flex items-end justify-between text-white">
                                 <div>
-                                    <span class="text-[11px] text-burgundy-600 font-bold block">4 حلقات إذاعية</span>
-                                    <span class="font-serif text-xl font-bold text-burgundy-800">بودكاست لغتي</span>
+                                    <span class="text-[10px] text-cream-100 font-medium block">4 حلقات إذاعية</span>
+                                    <span class="font-serif text-lg font-bold">بودكاست لغتي</span>
                                 </div>
-                                <div class="cover-icon w-14 h-14 rounded-2xl bg-burgundy-700 text-cream-50 flex items-center justify-center shadow-lg">
-                                    <i data-lucide="mic" class="w-7 h-7"></i>
+                                <div class="w-10 h-10 rounded-xl bg-white/95 text-burgundy-700 flex items-center justify-center shadow-md shrink-0">
+                                    <i data-lucide="mic" class="w-5 h-5"></i>
                                 </div>
                             </div>
                         </div>
@@ -270,22 +274,24 @@
                 <!-- بطاقة 3: المبادرات والقيم -->
                 <article data-category="media" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="relative h-40 bg-gradient-to-bl from-burgundy-700 via-burgundy-600 to-burgundy-500 p-5 flex flex-col justify-between text-cream-50">
-                            <div class="flex items-center justify-between">
-                                <span class="bg-white/15 backdrop-blur-xs border border-white/20 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="1a4d36-7-revised.jpg" alt="المبادرات التربوية والقيم" class="cover-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-burgundy-900/60 via-transparent to-black/30"></div>
+                            <div class="absolute top-4 right-4 flex items-center justify-between left-4">
+                                <span class="bg-burgundy-700/85 backdrop-blur-xs border border-white/20 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
                                     أثرٌ يبقى
                                 </span>
-                                <button type="button" onclick="openQuickPreview('initiatives')" aria-label="معاينة سريعة للمبادرات" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-cream-50 flex items-center justify-center transition">
+                                <button type="button" onclick="openQuickPreview('initiatives')" aria-label="معاينة سريعة للمبادرات" class="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-burgundy-800 flex items-center justify-center transition shadow-sm">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                 </button>
                             </div>
-                            <div class="flex items-end justify-between">
+                            <div class="absolute bottom-4 right-4 left-4 flex items-end justify-between text-white">
                                 <div>
-                                    <span class="text-[11px] text-cream-200 block">6 مبادرات متكاملة</span>
-                                    <span class="font-serif text-xl font-bold">ركن المبادرات</span>
+                                    <span class="text-[10px] text-cream-100 font-medium block">6 مبادرات متكاملة</span>
+                                    <span class="font-serif text-lg font-bold">ركن المبادرات والقيم</span>
                                 </div>
-                                <div class="cover-icon w-14 h-14 rounded-2xl bg-cream-50 text-burgundy-700 flex items-center justify-center shadow-lg">
-                                    <i data-lucide="sprout" class="w-7 h-7"></i>
+                                <div class="w-10 h-10 rounded-xl bg-white/95 text-burgundy-700 flex items-center justify-center shadow-md shrink-0">
+                                    <i data-lucide="sprout" class="w-5 h-5"></i>
                                 </div>
                             </div>
                         </div>
@@ -316,22 +322,24 @@
                 <!-- بطاقة 4: بصمة امتنان -->
                 <article data-category="community" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="relative h-40 bg-gradient-to-bl from-burgundy-100 via-cream-200 to-cream-100 p-5 flex flex-col justify-between text-burgundy-800">
-                            <div class="flex items-center justify-between">
-                                <span class="bg-burgundy-700 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="d6bb33-2-backup.jpg" alt="بصمة امتنان" class="cover-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-burgundy-900/60 via-transparent to-black/30"></div>
+                            <div class="absolute top-4 right-4 flex items-center justify-between left-4">
+                                <span class="bg-burgundy-700/85 backdrop-blur-xs border border-white/20 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
                                     مشاركة فورية
                                 </span>
-                                <button type="button" onclick="openQuickPreview('gratitude')" aria-label="معاينة سريعة لبصمة امتنان" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white text-burgundy-800 flex items-center justify-center transition shadow-2xs">
+                                <button type="button" onclick="openQuickPreview('gratitude')" aria-label="معاينة سريعة لبصمة امتنان" class="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-burgundy-800 flex items-center justify-center transition shadow-sm">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                 </button>
                             </div>
-                            <div class="flex items-end justify-between">
+                            <div class="absolute bottom-4 right-4 left-4 flex items-end justify-between text-white">
                                 <div>
-                                    <span class="text-[11px] text-burgundy-600 font-bold block">حائط رسائل تفاعلي</span>
-                                    <span class="font-serif text-xl font-bold">بصمة امتنان</span>
+                                    <span class="text-[10px] text-cream-100 font-medium block">حائط رسائل تفاعلي</span>
+                                    <span class="font-serif text-lg font-bold">بصمة امتنان</span>
                                 </div>
-                                <div class="cover-icon w-14 h-14 rounded-2xl bg-burgundy-700 text-cream-50 flex items-center justify-center shadow-lg">
-                                    <i data-lucide="heart-handshake" class="w-7 h-7"></i>
+                                <div class="w-10 h-10 rounded-xl bg-white/95 text-burgundy-700 flex items-center justify-center shadow-md shrink-0">
+                                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
                                 </div>
                             </div>
                         </div>
@@ -362,22 +370,24 @@
                 <!-- بطاقة 5: بطاقة شكر وشهادة تفوق -->
                 <article data-category="community" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="relative h-40 bg-gradient-to-bl from-burgundy-800 via-burgundy-700 to-amber-900 p-5 flex flex-col justify-between text-cream-50">
-                            <div class="flex items-center justify-between">
-                                <span class="bg-gold-500/25 border border-gold-400/50 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="294029-4-original.jpg" alt="بطاقة شكر وشهادة تفوق" class="cover-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-burgundy-900/60 via-transparent to-black/30"></div>
+                            <div class="absolute top-4 right-4 flex items-center justify-between left-4">
+                                <span class="bg-burgundy-700/85 backdrop-blur-xs border border-white/20 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
                                     تحميل PNG فوري
                                 </span>
-                                <button type="button" onclick="openQuickPreview('certificate')" aria-label="معاينة سريعة للبطاقات والشهادات" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-cream-50 flex items-center justify-center transition">
+                                <button type="button" onclick="openQuickPreview('certificate')" aria-label="معاينة سريعة للبطاقات والشهادات" class="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-burgundy-800 flex items-center justify-center transition shadow-sm">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                 </button>
                             </div>
-                            <div class="flex items-end justify-between">
+                            <div class="absolute bottom-4 right-4 left-4 flex items-end justify-between text-white">
                                 <div>
-                                    <span class="text-[11px] text-cream-200 block">4 قوالب متدرجة</span>
-                                    <span class="font-serif text-xl font-bold">الشهادات والبطاقات</span>
+                                    <span class="text-[10px] text-cream-100 font-medium block">4 قوالب متدرجة</span>
+                                    <span class="font-serif text-lg font-bold">الشهادات والبطاقات</span>
                                 </div>
-                                <div class="cover-icon w-14 h-14 rounded-2xl bg-cream-50 text-burgundy-700 flex items-center justify-center shadow-lg">
-                                    <i data-lucide="award" class="w-7 h-7"></i>
+                                <div class="w-10 h-10 rounded-xl bg-white/95 text-burgundy-700 flex items-center justify-center shadow-md shrink-0">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
                                 </div>
                             </div>
                         </div>
@@ -408,22 +418,24 @@
                 <!-- بطاقة 6: مؤشرات التميز وخطط التحسين -->
                 <article data-category="learning" class="store-card bg-white rounded-3xl border border-cream-200 card-shadow overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="relative h-40 bg-gradient-to-bl from-cream-200 via-cream-100 to-burgundy-50 p-5 flex flex-col justify-between text-burgundy-800">
-                            <div class="flex items-center justify-between">
-                                <span class="bg-burgundy-700 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="temp_a15586_3.jpg" alt="مؤشرات التميز وخطط التحسين" class="cover-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-burgundy-900/60 via-transparent to-black/30"></div>
+                            <div class="absolute top-4 right-4 flex items-center justify-between left-4">
+                                <span class="bg-burgundy-700/85 backdrop-blur-xs border border-white/20 text-cream-50 text-[11px] font-bold px-3 py-1 rounded-full">
                                     الجودة والتميز
                                 </span>
-                                <button type="button" onclick="openQuickPreview('evaluation')" aria-label="معاينة سريعة لمؤشرات التميز" class="w-9 h-9 rounded-full bg-white hover:bg-cream-50 text-burgundy-800 flex items-center justify-center transition shadow-2xs">
+                                <button type="button" onclick="openQuickPreview('evaluation')" aria-label="معاينة سريعة لمؤشرات التميز" class="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-burgundy-800 flex items-center justify-center transition shadow-sm">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                 </button>
                             </div>
-                            <div class="flex items-end justify-between">
+                            <div class="absolute bottom-4 right-4 left-4 flex items-end justify-between text-white">
                                 <div>
-                                    <span class="text-[11px] text-burgundy-600 font-bold block">3 مؤشرات أداء</span>
-                                    <span class="font-serif text-xl font-bold">خطط التحسين</span>
+                                    <span class="text-[10px] text-cream-100 font-medium block">3 مؤشرات أداء</span>
+                                    <span class="font-serif text-lg font-bold">مؤشرات التميز والتحسين</span>
                                 </div>
-                                <div class="cover-icon w-14 h-14 rounded-2xl bg-burgundy-700 text-cream-50 flex items-center justify-center shadow-lg">
-                                    <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
+                                <div class="w-10 h-10 rounded-xl bg-white/95 text-burgundy-700 flex items-center justify-center shadow-md shrink-0">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
                                 </div>
                             </div>
                         </div>
