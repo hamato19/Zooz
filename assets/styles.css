@@ -1,0 +1,108 @@
+body {
+    background-color: #FDFBF7;
+    color: #3D2B2E;
+    scroll-behavior: smooth;
+}
+
+.card-shadow {
+    box-shadow: 0 10px 30px -5px rgba(109, 29, 47, 0.07);
+}
+
+.card-hover {
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px -6px rgba(109, 29, 47, 0.13);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.clean-audio-capsule {
+    height: 54px;
+    border-radius: 9999px;
+    background: #F4EFE6;
+    border: 1.5px solid #E5D5BC;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 4px 12px -3px rgba(109, 29, 47, 0.08);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clean-audio-capsule:hover {
+    border-color: #D8B4BE;
+    box-shadow: 0 6px 16px -3px rgba(109, 29, 47, 0.14);
+}
+
+.capsule-seek-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background: #E5D5BC;
+    outline: none;
+    cursor: pointer;
+}
+
+.capsule-seek-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #6D1D2F;
+    cursor: pointer;
+    border: 2px solid #FDFBF7;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.capsule-seek-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #6D1D2F;
+    cursor: pointer;
+    border: 2px solid #FDFBF7;
+}
+
+@keyframes eqBar {
+    0%, 100% { height: 6px; }
+    50% { height: 18px; }
+}
+
+.eq-bar {
+    width: 3px;
+    border-radius: 9999px;
+    background-color: #6D1D2F;
+    transition: height 0.2s ease;
+}
+
+.is-playing .eq-bar:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite; }
+.is-playing .eq-bar:nth-child(2) { animation: eqBar 0.5s ease-in-out infinite 0.15s; }
+.is-playing .eq-bar:nth-child(3) { animation: eqBar 0.8s ease-in-out infinite 0.3s; }
+.is-playing .eq-bar:nth-child(4) { animation: eqBar 0.6s ease-in-out infinite 0.1s; }
+.is-playing .eq-bar:nth-child(5) { animation: eqBar 0.75s ease-in-out infinite 0.25s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-float, .eq-bar { animation: none !important; }
+    body { scroll-behavior: auto; }
+}
