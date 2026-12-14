@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>بودكاست لغتي | إشراقة اللغة</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -22,26 +22,81 @@
             }
         }
     </script>
-</head>
-<body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800">
-    <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200"></nav>
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
 
-    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-burgundy-800 text-cream-50 px-6 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold border border-burgundy-600">
-            <i data-lucide="sparkles" class="w-5 h-5 text-gold-400 shrink-0"></i>
-            <span id="toast-message">تم التنفيذ بنجاح!</span>
+        body {
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        input, button {
+            font-size: 16px;
+            touch-action: manipulation;
+        }
+
+        @media (min-width: 640px) {
+            input, button {
+                font-size: revert;
+            }
+        }
+
+        #podcast-episodes-grid article {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        @media (max-width: 767.98px) {
+            #app-menu-toggle {
+                display: inline-flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 5px !important;
+                width: 40px !important;
+                height: 40px !important;
+                flex-shrink: 0 !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+            }
+            #app-menu-toggle span {
+                display: block !important;
+                width: 18px !important;
+                height: 2px !important;
+                background-color: #541423 !important;
+                border-radius: 9999px !important;
+            }
+            #app-menu-dropdown:not(.hidden) {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800 bg-cream-50">
+    <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200"></nav>
+
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none w-[calc(100%-2rem)] max-w-md">
+        <div class="bg-burgundy-800 text-cream-50 px-4 sm:px-6 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-bold border border-burgundy-600 justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4 sm:w-5 sm:h-5 text-gold-400 shrink-0"></i>
+            <span id="toast-message" class="truncate">تم التنفيذ بنجاح!</span>
         </div>
     </div>
 
-    <section class="py-14 px-4 bg-cream-50 min-h-[75vh]">
+    <section class="py-8 sm:py-12 lg:py-14 px-3 sm:px-6 bg-cream-50 min-h-[75vh]">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-10">
-                <span class="text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">إذاعة لغتي الصوتية</span>
-                <h1 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800 mt-3">بودكاست لغتي</h1>
-                <p class="text-stone-600 text-sm sm:text-base mt-2">استمعي إلى الحلقات الصوتية مباشرة داخل الصفحة بإشراف الأستاذة زهراء الحسني</p>
+            <div class="text-center mb-8 sm:mb-10 px-1">
+                <span class="inline-block text-[11px] sm:text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">إذاعة لغتي الصوتية</span>
+                <h1 class="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-burgundy-800 mt-3 leading-snug">بودكاست لغتي</h1>
+                <p class="text-stone-600 text-xs sm:text-base mt-2 max-w-2xl mx-auto leading-relaxed">استمعي إلى الحلقات الصوتية مباشرة داخل الصفحة بإشراف الأستاذة زهراء الحسني</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="podcast-episodes-grid"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6" id="podcast-episodes-grid"></div>
         </div>
     </section>
 
