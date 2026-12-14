@@ -1,7 +1,24 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
+    max-width: 100%;
+    overflow-x: clip;
     background-color: #FDFBF7;
     color: #3D2B2E;
     scroll-behavior: smooth;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
 }
 
 .card-shadow {
@@ -17,6 +34,13 @@ body {
     box-shadow: 0 16px 35px -6px rgba(109, 29, 47, 0.13);
 }
 
+@media (hover: none) {
+    .card-hover:hover {
+        transform: none;
+        box-shadow: 0 10px 30px -5px rgba(109, 29, 47, 0.07);
+    }
+}
+
 .no-scrollbar::-webkit-scrollbar {
     display: none;
 }
@@ -27,7 +51,8 @@ body {
 }
 
 .clean-audio-capsule {
-    height: 54px;
+    min-height: 54px;
+    max-width: 100%;
     border-radius: 9999px;
     background: #F4EFE6;
     border: 1.5px solid #E5D5BC;
@@ -47,32 +72,48 @@ body {
 .capsule-seek-slider {
     -webkit-appearance: none;
     appearance: none;
+    flex: 1;
+    min-width: 64px;
     height: 6px;
     border-radius: 9999px;
     background: #E5D5BC;
     outline: none;
     cursor: pointer;
+    touch-action: none;
 }
 
 .capsule-seek-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 14px;
-    height: 14px;
+    width: 18px;
+    height: 18px;
     border-radius: 9999px;
     background: #6D1D2F;
     cursor: pointer;
     border: 2px solid #FDFBF7;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
 }
 
 .capsule-seek-slider::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
+    width: 18px;
+    height: 18px;
     border-radius: 9999px;
     background: #6D1D2F;
     cursor: pointer;
     border: 2px solid #FDFBF7;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+@media (min-width: 640px) {
+    .capsule-seek-slider::-webkit-slider-thumb {
+        width: 14px;
+        height: 14px;
+    }
+
+    .capsule-seek-slider::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+    }
 }
 
 @keyframes eqBar {
