@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="بنك أسئلة نافس المرجعي للغة العربية للمرحلة المتوسطة بإشراف المعلمة زهراء الحسني — منصة إشراقة اللغة.">
     <title>بنك أسئلة نافس المرجعي (1200 سؤال) | إشراقة اللغة - أ. زهراء الحسني</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -25,6 +25,35 @@
         }
     </script>
     <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        input, button {
+            font-size: 16px;
+            touch-action: manipulation;
+        }
+
+        @media (min-width: 640px) {
+            input, button {
+                font-size: revert;
+            }
+        }
+
+        #nafis-questions-list article {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -61,112 +90,112 @@
     <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur-md border-b border-cream-200"></nav>
 
     <!-- إشعار Toast -->
-    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-burgundy-800 text-cream-50 px-6 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold border border-burgundy-600">
-            <i data-lucide="sparkles" class="w-5 h-5 text-gold-400 shrink-0"></i>
-            <span id="toast-message">تم التنفيذ بنجاح!</span>
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none w-[calc(100%-2rem)] max-w-md">
+        <div class="bg-burgundy-800 text-cream-50 px-4 sm:px-6 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-bold border border-burgundy-600 justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4 sm:w-5 sm:h-5 text-gold-400 shrink-0"></i>
+            <span id="toast-message" class="truncate">تم التنفيذ بنجاح!</span>
         </div>
     </div>
 
     <!-- ترويسة الصفحة -->
-    <header class="relative overflow-hidden pt-8 pb-6 px-4 border-b border-cream-200 bg-gradient-to-b from-cream-50 to-cream-100/70">
+    <header class="relative overflow-hidden pt-7 sm:pt-8 pb-6 px-3 sm:px-6 border-b border-cream-200 bg-gradient-to-b from-cream-50 to-cream-100/70">
         <div class="max-w-5xl mx-auto text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-burgundy-50 border border-burgundy-200 text-burgundy-700 text-xs sm:text-sm font-bold mb-3">
-                <i data-lucide="book-open-check" class="w-4 h-4"></i>
-                <span>المرجع التدريبي الموسّع • نافس (لغتي الخالدة - المرحلة المتوسطة)</span>
+            <div class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-burgundy-50 border border-burgundy-200 text-burgundy-700 text-[11px] sm:text-sm font-bold mb-3 max-w-full">
+                <i data-lucide="book-open-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+                <span class="truncate">المرجع التدريبي الموسّع • نافس (لغتي الخالدة - المرحلة المتوسطة)</span>
             </div>
 
-            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy-800 mb-3 leading-tight">
+            <h1 class="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-burgundy-800 mb-3 leading-snug">
                 بنك أسئلة <span class="text-burgundy-500 underline decoration-cream-300 decoration-4 underline-offset-8">نافس</span> المرجعي
             </h1>
 
-            <p class="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
+            <p class="text-xs sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
                 بنك تدريبي مرجعي يضم <strong class="text-burgundy-700">1,200 سؤال</strong> بنمط اختبارات <strong class="text-burgundy-700">نافس</strong> بإشراف المعلمة <strong class="text-burgundy-700">زهراء الحسني</strong>، لتغطية مهارات الفهم القرائي والنحو والإملاء والمفردات والبلاغة.
             </p>
 
             <!-- شريط الإحصائيات السريعة -->
-            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto mt-6">
-                <div class="bg-white rounded-2xl p-3 border border-cream-200 shadow-2xs">
-                    <span class="block text-[11px] text-stone-500 font-medium">إجمالي البنك</span>
-                    <span id="stat-total" class="font-extrabold text-lg sm:text-xl text-burgundy-800">1200</span>
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-xl mx-auto mt-5 sm:mt-6">
+                <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-cream-200 shadow-2xs min-w-0">
+                    <span class="block text-[10px] sm:text-[11px] text-stone-500 font-medium">إجمالي البنك</span>
+                    <span id="stat-total" class="font-extrabold text-base sm:text-xl text-burgundy-800" dir="ltr">1200</span>
                 </div>
-                <div class="bg-white rounded-2xl p-3 border border-cream-200 shadow-2xs">
-                    <span class="block text-[11px] text-stone-500 font-medium">الإجابات الصحيحة</span>
-                    <span id="stat-correct" class="font-extrabold text-lg sm:text-xl text-emerald-700">0</span>
+                <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-cream-200 shadow-2xs min-w-0">
+                    <span class="block text-[10px] sm:text-[11px] text-stone-500 font-medium">الإجابات الصحيحة</span>
+                    <span id="stat-correct" class="font-extrabold text-base sm:text-xl text-emerald-700" dir="ltr">0</span>
                 </div>
-                <div class="bg-white rounded-2xl p-3 border border-cream-200 shadow-2xs">
-                    <span class="block text-[11px] text-stone-500 font-medium">نسبة الإتقان</span>
-                    <span id="stat-rate" class="font-extrabold text-lg sm:text-xl text-burgundy-700">0%</span>
+                <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-cream-200 shadow-2xs min-w-0">
+                    <span class="block text-[10px] sm:text-[11px] text-stone-500 font-medium">نسبة الإتقان</span>
+                    <span id="stat-rate" class="font-extrabold text-base sm:text-xl text-burgundy-700" dir="ltr">0%</span>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- المحتوى الرئيسي لبنك الأسئلة -->
-    <main class="py-8 pb-16 px-4">
+    <main class="py-6 sm:py-8 pb-14 sm:pb-16 px-3 sm:px-6">
         <div class="max-w-4xl mx-auto">
             <!-- شريط التصفية والبحث وأدوات المراجعة -->
             <div class="space-y-3 mb-6">
                 <div class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="تصنيف مهارات نافس">
-                    <button type="button" onclick="filterNafisQuestions('all', this)" class="nafis-tab bg-burgundy-700 text-cream-50 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                    <button type="button" onclick="filterNafisQuestions('all', this)" class="nafis-tab bg-burgundy-700 text-cream-50 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
                         جميع المهارات (1200)
                     </button>
-                    <button type="button" onclick="filterNafisQuestions('reading', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                    <button type="button" onclick="filterNafisQuestions('reading', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
                         الفهم القرائي (300)
                     </button>
-                    <button type="button" onclick="filterNafisQuestions('grammar', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                    <button type="button" onclick="filterNafisQuestions('grammar', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
                         الأساليب النحوية (300)
                     </button>
-                    <button type="button" onclick="filterNafisQuestions('spelling', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                    <button type="button" onclick="filterNafisQuestions('spelling', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
                         الإملاء والخط (300)
                     </button>
-                    <button type="button" onclick="filterNafisQuestions('vocabulary', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                    <button type="button" onclick="filterNafisQuestions('vocabulary', this)" class="nafis-tab bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
                         المفردات والبلاغة (300)
                     </button>
                 </div>
 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    <div class="relative flex-1">
+                    <div class="relative flex-1 min-w-0">
                         <input
                             type="search"
                             id="nafis-search-input"
                             oninput="onNafisSearchInput(this.value)"
                             placeholder="ابحثي برقم السؤال (مثلاً: 15) أو كلمة مفتاحية..."
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-xs sm:text-sm text-burgundy-900 focus:outline-hidden focus:border-burgundy-500"
+                            class="w-full px-3.5 sm:px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-xs sm:text-sm text-burgundy-900 focus:outline-hidden focus:border-burgundy-500 min-h-[42px]"
                         >
                     </div>
 
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" id="toggle-all-solutions-btn" onclick="toggleStudySolutions()" class="inline-flex items-center justify-center gap-1.5 bg-burgundy-50 hover:bg-burgundy-100 text-burgundy-800 border border-burgundy-200 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
-                            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-                            <span id="study-btn-label">إظهار الشروحات</span>
+                    <div class="grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
+                        <button type="button" id="toggle-all-solutions-btn" onclick="toggleStudySolutions()" class="inline-flex items-center justify-center gap-1.5 bg-burgundy-50 hover:bg-burgundy-100 text-burgundy-800 border border-burgundy-200 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs font-bold transition min-h-[42px]">
+                            <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span id="study-btn-label" class="truncate">إظهار الشروحات</span>
                         </button>
 
-                        <button type="button" onclick="resetNafisBank()" class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
-                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                            <span>إعادة المحاولة</span>
+                        <button type="button" onclick="resetNafisBank()" class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-cream-100 text-burgundy-800 border border-cream-300 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs font-bold transition min-h-[42px]">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span class="truncate">إعادة المحاولة</span>
                         </button>
                     </div>
                 </div>
             </div>
 
             <!-- مؤشر الصفحة وعدد النتائج -->
-            <div class="flex items-center justify-between text-xs text-stone-600 mb-4 px-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-stone-600 mb-4 px-1">
                 <span id="nafis-results-summary">عرض الأسئلة 1 – 20 من 1200</span>
                 <span id="nafis-page-indicator" class="font-bold text-burgundy-800">صفحة 1 من 60</span>
             </div>
 
             <!-- قائمة بطاقات الأسئلة -->
-            <div id="nafis-questions-list" class="space-y-5"></div>
+            <div id="nafis-questions-list" class="space-y-4 sm:space-y-5"></div>
 
             <!-- أزرار التنقل بين صفحات البنك -->
-            <div id="nafis-pagination" class="mt-8 flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-cream-200">
-                <button type="button" id="prev-page-btn" onclick="changeNafisPage(-1)" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs sm:text-sm font-bold disabled:opacity-40 transition">
-                    → الصفحة السابقة
+            <div id="nafis-pagination" class="mt-6 sm:mt-8 flex items-center justify-between gap-2 sm:gap-3 bg-white p-3 sm:p-3.5 rounded-2xl border border-cream-200">
+                <button type="button" id="prev-page-btn" onclick="changeNafisPage(-1)" class="px-3 sm:px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 text-xs sm:text-sm font-bold disabled:opacity-40 transition min-h-[40px] shrink-0">
+                    → السابقة
                 </button>
-                <span id="bottom-page-label" class="text-xs sm:text-sm font-bold text-burgundy-800">صفحة 1</span>
-                <button type="button" id="next-page-btn" onclick="changeNafisPage(1)" class="px-4 py-2 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 text-xs sm:text-sm font-bold disabled:opacity-40 transition">
-                    الصفحة التالية ←
+                <span id="bottom-page-label" class="text-xs sm:text-sm font-bold text-burgundy-800 text-center">صفحة 1</span>
+                <button type="button" id="next-page-btn" onclick="changeNafisPage(1)" class="px-3 sm:px-4 py-2 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 text-xs sm:text-sm font-bold disabled:opacity-40 transition min-h-[40px] shrink-0">
+                    التالية ←
                 </button>
             </div>
         </div>
@@ -536,12 +565,12 @@
                 const revealExplanation = isAnswered || showStudySolutions;
 
                 const card = document.createElement('article');
-                card.className = 'bg-white rounded-3xl p-5 sm:p-6 border border-cream-200 card-shadow';
+                card.className = 'bg-white rounded-3xl p-4 sm:p-6 border border-cream-200 card-shadow';
 
                 let passageHtml = '';
                 if (item.passage) {
                     passageHtml = `
-                        <div class="mb-4 p-4 rounded-2xl bg-cream-50 border-r-4 border-burgundy-600 text-stone-700 text-sm sm:text-base leading-loose font-serif">
+                        <div class="mb-4 p-3.5 sm:p-4 rounded-2xl bg-cream-50 border-r-4 border-burgundy-600 text-stone-700 text-xs sm:text-base leading-loose font-serif">
                             ${item.passage}
                         </div>
                     `;
@@ -571,9 +600,9 @@
                             type="button"
                             ${isAnswered ? 'disabled' : ''}
                             onclick="selectNafisOption('${item.id}', ${optIdx})"
-                            class="w-full text-right p-3.5 rounded-2xl border-2 font-bold text-xs sm:text-sm transition flex items-center justify-between gap-3 ${btnClass}"
+                            class="w-full text-right p-3 sm:p-3.5 rounded-2xl border-2 font-bold text-xs sm:text-sm transition flex items-center justify-between gap-2.5 min-h-[46px] ${btnClass}"
                         >
-                            <span>${opt}</span>
+                            <span class="leading-snug">${opt}</span>
                             ${badgeHtml}
                         </button>
                     `;
@@ -600,7 +629,7 @@
 
                 card.innerHTML = `
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span class="text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">
+                        <span class="text-[11px] sm:text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">
                             سؤال #${item.number} • ${item.domainLabel}
                         </span>
                         <span class="text-[11px] font-bold bg-cream-100 text-stone-600 px-2.5 py-1 rounded-lg border border-cream-200">
@@ -610,7 +639,7 @@
 
                     ${passageHtml}
 
-                    <h2 class="font-bold text-base sm:text-lg text-burgundy-800 mb-4 leading-relaxed">
+                    <h2 class="font-bold text-sm sm:text-lg text-burgundy-800 mb-4 leading-relaxed">
                         ${item.question}
                     </h2>
 
