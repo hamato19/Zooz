@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>أثرٌ يبقى | إشراقة اللغة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="assets/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: { 50: '#FDFBF7', 100: '#F9F5EE', 200: '#F1E8D9', 300: '#E5D5BC' },
+                        burgundy: { 50: '#FDF2F4', 100: '#FCE7EB', 200: '#F8D0D8', 500: '#A63A50', 600: '#88293D', 700: '#6D1D2F', 800: '#541423' },
+                        gold: { 400: '#D4AF37', 500: '#C59B27' }
+                    },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'], serif: ['Amiri', 'serif'] }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-sans antialiased bg-cream-50">
+    <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200"></nav>
+
+    <section class="py-8 sm:py-12 px-3 sm:px-6 min-h-[75vh]">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-8">
+                <span class="inline-block text-xs font-bold text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">ركن المبادرات التربوية والقيم</span>
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy-800 mt-3">أثرٌ يبقى</h1>
+                <p class="text-stone-600 text-xs sm:text-base mt-2">انقري على أي مبادرة لاستعراض تفاصيلها وأهدافها في تنمية مهارات الطالبات</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-cream-200 p-6 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cream-200 pb-4">
+                    <div class="flex items-center gap-3">
+                        <label for="athar-grade-filter" class="text-sm font-bold text-burgundy-800">المرحلة الدراسية:</label>
+                        <select id="athar-grade-filter" onchange="loadAtharVideos()" class="px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-300 text-sm">
+                            <option value="الكل">الكل</option>
+                            <option value="الثاني متوسط">الثاني متوسط</option>
+                            <option value="الثالث متوسط">الثالث متوسط</option>
+                        </select>
+                    </div>
+                    <span id="athar-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-cream-100 text-burgundy-800 border border-cream-300">بانتظار التمويل</span>
+                </div>
+
+                <div id="athar-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-[260px]"></div>
+
+                <div id="athar-empty-state" class="py-14 px-4 text-center rounded-2xl border-2 border-dashed border-cream-300 bg-cream-50/70">
+                    <i data-lucide="film" class="w-10 h-10 text-burgundy-400 mx-auto mb-3"></i>
+                    <p class="font-serif text-xl font-bold text-burgundy-800">لا توجد فيديوهات معروضة حالياً</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="site-footer" class="bg-burgundy-800 text-cream-100 py-10 px-4 text-center"></footer>
+    <script src="assets/app.js"></script>
+    <script>
+        const WORKER_MEDIA_ENDPOINT = "https://ishraqa-media-worker.YOUR-SUBDOMAIN.workers.dev/media";
+
+        async function loadAtharVideos() {
+            const grade = document.getElementById("athar-grade-filter").value;
+            const grid = document.getElementById("athar-videos-grid");
+            const emptyState = document.getElementById("athar-empty-state");
+            const badge = document.getElementById("athar-status-badge");
+
+            let map = {};
+            try {
+                const res = await fetch(WORKER_MEDIA_ENDPOINT, { cache: "no-store" });
+                map = res.ok ? await res.json() : {};
+            } catch {
+                map = {};
+            }
+
+            const entries = Object.entries(map)
+                .map(([key, item]) => {
+                    if (!item || item.kind !== "video" || !item.url) return null;
+                    const [entryGrade = "عام", type = "initiative"] = key.split("__");
+                    return { key, grade: entryGrade, type, title: item.videoTitle || item.title || "مبادرة تربوية", url: item.url };
+                })
+                .filter(Boolean)
+                .filter(e => grade === "الكل" || e.grade === grade);
+
+            grid.innerHTML = "";
+            if (!entries.length) {
+                emptyState.classList.remove("hidden");
+                badge.textContent = "بانتظار التمويل";
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            badge.textContent = `${entries.length} فيديو`;
+
+            for (const entry of entries) {
+                const card = document.createElement("article");
+                card.className = "rounded-2xl border border-cream-300 bg-cream-50 overflow-hidden shadow-sm";
+                card.innerHTML = `
+                    <div class="bg-stone-950 aspect-video w-full">
+                        <video controls playsinline preload="metadata" class="w-full h-full object-contain" src="${entry.url}"></video>
+                    </div>
+                    <div class="p-4 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <h2 class="font-bold text-burgundy-800 text-sm truncate">${entry.title}</h2>
+                            <span class="text-[11px] text-stone-500">${entry.grade}</span>
+                        </div>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-burgundy-100 text-burgundy-700">${entry.type}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+        }
+
+        if (typeof bootPage === "function") bootPage("athar");
+        window.addEventListener("DOMContentLoaded", () => {
+            loadAtharVideos();
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
