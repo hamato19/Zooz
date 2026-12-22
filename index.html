@@ -17,7 +17,7 @@
                 extend: {
                     colors: {
                         cream: { 50: '#FDFBF7', 100: '#F9F5EE', 200: '#F1E8D9', 300: '#E5D5BC' },
-                        burgundy: { 50: '#FDF2F4', 100: '#FCE7EB', 200: '#F8D0D8', 500: '#A63A50', 600: '#88293D', 700: '#6D1D2F', 800: '#541423' },
+                        burgundy: { 50: '#FDF2F4', 100: '#FCE7EB', 200: '#F8D0D8', 500: '#A63A50', 600: '#88293D', 700: '#6D1D2F', 800: '#541423', 900: '#3D0D18', 950: '#26060E' },
                         gold: { 400: '#D4AF37', 500: '#C59B27' }
                     },
                     fontFamily: { sans: ['Tajawal', 'sans-serif'], serif: ['Amiri', 'serif'] }
@@ -53,6 +53,26 @@
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
+        }
+
+        /* تثبيت الهيدر على سطر واحد ومنع التفاف الروابط فوق بعض */
+        #site-nav .flex.justify-between.items-center {
+            flex-wrap: nowrap;
+            gap: 0.75rem;
+        }
+        #site-nav .hidden.md\:flex {
+            flex-wrap: nowrap;
+            gap: 0.75rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        #site-nav .hidden.md\:flex::-webkit-scrollbar {
+            display: none;
+        }
+        #site-nav .hidden.md\:flex a,
+        #site-nav button {
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         /* ضمان ظهور زر الـ 3 شرطات والقائمة المنسدلة التي يولّدها assets/app.js */
@@ -514,7 +534,19 @@
             servicesYearEl.textContent = String(new Date().getFullYear());
         }
 
+        function normalizeSingleLineHeader() {
+            const navLinksWrap = document.querySelector('#site-nav .hidden.md\\:flex');
+            if (!navLinksWrap) return;
+            navLinksWrap.classList.remove('gap-4', 'text-xs', 'lg:text-sm');
+            navLinksWrap.classList.add('gap-3', 'xl:gap-4', 'text-xs', 'flex-nowrap', 'overflow-x-auto', 'no-scrollbar');
+            navLinksWrap.querySelectorAll('a').forEach((a) => {
+                a.classList.add('whitespace-nowrap', 'shrink-0');
+            });
+        }
+
         function enhanceHeaderMenuWithNafisAndShare() {
+            normalizeSingleLineHeader();
+
             const dropdown = document.getElementById('app-menu-dropdown');
             if (!dropdown) return;
 
@@ -768,7 +800,6 @@
             }
         });
     </script>
-<script src="assets/welcome-popup.js" defer></script>
-
+    <script src="assets/welcome-popup.js" defer></script>
 </body>
 </html>
