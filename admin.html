@@ -73,6 +73,13 @@
                 <input type="file" id="media-files" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm font-normal">
             </label>
             <button type="button" id="upload-btn" onclick="uploadFiles()" class="w-full bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl text-sm font-bold disabled:bg-stone-400">رفع ونشر</button>
+            <div class="border-t border-cream-200 pt-4 space-y-2">
+                <label class="block text-xs font-bold text-burgundy-800">أو رابط فيديو من قوقل درايف أو يوتيوب (لأي حجم)
+                    <input type="url" id="media-link" dir="ltr" placeholder="https://drive.google.com/file/d/..." class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm font-normal">
+                </label>
+                <p class="text-[11px] text-stone-500">في درايف: مشاركة ← «أي شخص لديه الرابط» ← مُشاهد.</p>
+                <button type="button" onclick="addLink()" class="w-full bg-cream-100 hover:bg-cream-200 border border-cream-300 text-burgundy-800 py-3 rounded-xl text-sm font-bold">نشر الرابط</button>
+            </div>
             <p id="admin-status" class="text-xs font-bold text-burgundy-700 min-h-[1.25rem] whitespace-pre-line"></p>
         </section>
 
@@ -134,8 +141,9 @@
                 if (!items.length) list.append(el("p", "text-xs text-stone-500", "لا توجد ملفات بعد."));
                 for (const item of items) {
                     const card = el("article", "rounded-2xl border border-cream-300 bg-cream-50 overflow-hidden");
-                    const media = el(item.kind === "image" ? "img" : "video", "w-full aspect-video object-contain bg-stone-950");
-                    if (item.kind === "video") { media.controls = true; media.preload = "metadata"; media.playsInline = true; }
+                    const media = el(item.embed ? "iframe" : item.kind === "image" ? "img" : "video", "w-full aspect-video object-contain bg-stone-950");
+                    if (item.embed) media.allowFullscreen = true;
+                    else if (item.kind === "video") { media.controls = true; media.preload = "metadata"; media.playsInline = true; }
                     media.src = item.url;
                     const info = el("div", "p-3 space-y-2");
                     const del = el("button", "w-full py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold", "حذف");
@@ -143,7 +151,7 @@
                     del.onclick = () => removeItem(item);
                     info.append(
                         el("p", "text-sm font-bold text-burgundy-800 truncate", item.title),
-                        el("p", "text-[11px] text-stone-500", `${item.grade} • ${(item.size / 1048576).toFixed(2)} MB`),
+                        el("p", "text-[11px] text-stone-500", `${item.grade} • ${item.embed ? "رابط خارجي" : (item.size / 1048576).toFixed(2) + " MB"}`),
                         del
                     );
                     card.append(media, info);
@@ -183,6 +191,26 @@
             status.textContent = [`تم رفع ${done} من ${files.length}.`, ...problems].join("\n");
             if (!problems.length) { $("media-files").value = ""; $("media-title").value = ""; }
             await refreshList();
+        }
+
+        async function addLink() {
+            const status = $("admin-status");
+            const url = $("media-link").value.trim();
+            if (!url) return void (status.textContent = "الصق الرابط أولاً.");
+            try {
+                const res = await fetch(`${WORKER}/link`, {
+                    method: "POST",
+                    headers: { ...authHeader(), "Content-Type": "application/json" },
+                    body: JSON.stringify({ url, title: $("media-title").value.trim(), grade: $("media-grade").value })
+                });
+                if (!res.ok) return void (status.textContent = (await res.json()).error);
+                status.textContent = "تم نشر الرابط.";
+                $("media-link").value = "";
+                $("media-title").value = "";
+                await refreshList();
+            } catch {
+                status.textContent = "تعذر الاتصال بالخادم.";
+            }
         }
 
         async function removeItem(item) {
