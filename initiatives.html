@@ -3,9 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#6D1D2F">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2388293D'/%3E%3Cstop offset='100%25' stop-color='%23541423'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E6C65C'/%3E%3Cstop offset='100%25' stop-color='%23C59B27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='url(%23bg)' stroke='%23D4AF37' stroke-width='2.5'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23FDFBF7' font-family='Amiri, Georgia, serif' font-size='35' font-weight='700'%3E%D8%B6%3C/text%3E%3Ccircle cx='45' cy='17' r='4' fill='url(%23gold)'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236D1D2F'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23FDFBF7' font-family='Amiri, Georgia, serif' font-size='35' font-weight='700'%3E%D8%B6%3C/text%3E%3C/svg%3E">
     <title>أثرٌ يبقى | إشراقة اللغة</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -17,255 +14,109 @@
                 extend: {
                     colors: {
                         cream: { 50: '#FDFBF7', 100: '#F9F5EE', 200: '#F1E8D9', 300: '#E5D5BC' },
-                        burgundy: { 50: '#FDF2F4', 100: '#FCE7EB', 200: '#F8D0D8', 500: '#A63A50', 600: '#88293D', 700: '#6D1D2F', 800: '#541423', 900: '#3D0D18', 950: '#26060E' },
+                        burgundy: { 50: '#FDF2F4', 100: '#FCE7EB', 200: '#F8D0D8', 500: '#A63A50', 600: '#88293D', 700: '#6D1D2F', 800: '#541423' },
                         gold: { 400: '#D4AF37', 500: '#C59B27' }
                     },
                     fontFamily: { sans: ['Tajawal', 'sans-serif'], serif: ['Amiri', 'serif'] }
                 }
             }
-        }
+        };
     </script>
-    <style>
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            padding-left: env(safe-area-inset-left);
-            padding-right: env(safe-area-inset-right);
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-
-        select, button {
-            font-size: 16px;
-            touch-action: manipulation;
-        }
-
-        @media (min-width: 640px) {
-            select, button {
-                font-size: revert;
-            }
-        }
-
-        @media (max-width: 767.98px) {
-            #app-menu-toggle {
-                display: inline-flex !important;
-                flex-direction: column !important;
-                align-items: center !important;
-                justify-content: center !important;
-                gap: 5px !important;
-                width: 40px !important;
-                height: 40px !important;
-                flex-shrink: 0 !important;
-                visibility: visible !important;
-                opacity: 1 !important;
-            }
-            #app-menu-toggle span {
-                display: block !important;
-                width: 18px !important;
-                height: 2px !important;
-                background-color: #541423 !important;
-                border-radius: 9999px !important;
-            }
-            #app-menu-dropdown:not(.hidden) {
-                display: block !important;
-            }
-        }
-    </style>
 </head>
-<body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800 bg-cream-50">
-    <!-- استدعاء الهيدر المنفصل -->
-    <div id="header-slot"></div>
+<body class="font-sans antialiased bg-cream-50">
+    <nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200"></nav>
 
-    <section class="py-8 sm:py-12 lg:py-14 px-3 sm:px-6 min-h-[75vh]">
+    <section class="py-8 sm:py-12 px-3 sm:px-6 min-h-[75vh]">
         <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-7 sm:mb-10 px-1">
-                <span class="inline-block text-[11px] sm:text-xs font-bold tracking-wider uppercase text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">ركن المبادرات التربوية والقيم</span>
-                <h1 class="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-burgundy-800 mt-3 leading-snug">أثرٌ يبقى</h1>
-                <p class="text-stone-600 text-xs sm:text-base mt-2 max-w-2xl mx-auto leading-relaxed">انقري على أي مبادرة لاستعراض تفاصيلها وأهدافها في تنمية مهارات الطالبات</p>
+            <div class="text-center mb-8">
+                <span class="inline-block text-xs font-bold text-burgundy-600 bg-burgundy-100 px-3 py-1 rounded-full">ركن المبادرات التربوية والقيم</span>
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy-800 mt-3">أثرٌ يبقى</h1>
+                <p class="text-stone-600 text-xs sm:text-base mt-2">انقري على أي مبادرة لاستعراض تفاصيلها وأهدافها في تنمية مهارات الطالبات</p>
             </div>
 
-            <div class="bg-white rounded-3xl border border-cream-200 card-shadow p-4 sm:p-6 lg:p-8 space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-cream-200 pb-4">
-                    <div class="flex flex-wrap items-center gap-3">
-                        <label for="athar-grade-filter" class="text-xs sm:text-sm font-bold text-burgundy-800">المرحلة الدراسية:</label>
-                        <select id="athar-grade-filter" onchange="loadAtharMedia()" class="px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs sm:text-sm text-burgundy-900">
+            <div class="bg-white rounded-3xl border border-cream-200 p-6 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cream-200 pb-4">
+                    <div class="flex items-center gap-3">
+                        <label for="athar-grade-filter" class="text-sm font-bold text-burgundy-800">المرحلة الدراسية:</label>
+                        <select id="athar-grade-filter" onchange="loadAtharVideos()" class="px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-300 text-sm">
                             <option value="الكل">الكل</option>
                             <option value="الثاني متوسط">الثاني متوسط</option>
                             <option value="الثالث متوسط">الثالث متوسط</option>
                         </select>
-
-                        <label for="athar-kind-filter" class="text-xs sm:text-sm font-bold text-burgundy-800">النوع:</label>
-                        <select id="athar-kind-filter" onchange="loadAtharMedia()" class="px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs sm:text-sm text-burgundy-900">
-                            <option value="all">الكل (صور وفيديوهات)</option>
-                            <option value="video">فيديوهات فقط</option>
-                            <option value="image">صور فقط</option>
-                        </select>
                     </div>
-                    <span id="athar-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-cream-100 text-burgundy-800 border border-cream-300 self-start sm:self-auto">
-                        بانتظار التمويل من لوحة التحكم
-                    </span>
+                    <span id="athar-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-cream-100 text-burgundy-800 border border-cream-300">بانتظار التمويل</span>
                 </div>
 
-                <!-- منطقة عرض الصور والفيديوهات -->
-                <div id="athar-media-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-[280px]"></div>
+                <div id="athar-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-[260px]"></div>
 
                 <div id="athar-empty-state" class="py-14 px-4 text-center rounded-2xl border-2 border-dashed border-cream-300 bg-cream-50/70">
-                    <i data-lucide="layers" class="w-10 h-10 text-burgundy-400 mx-auto mb-3"></i>
-                    <p class="font-serif text-xl font-bold text-burgundy-800">لا توجد صور أو فيديوهات معروضة حالياً</p>
-                    <p class="text-xs sm:text-sm text-stone-500 mt-1.5 max-w-md mx-auto">
-                        هذه المساحة مخصصة لاستقبال صور وفيديوهات المبادرات المموّلة من لوحة تحكم الأدمن الخارجية.
-                    </p>
+                    <i data-lucide="film" class="w-10 h-10 text-burgundy-400 mx-auto mb-3"></i>
+                    <p class="font-serif text-xl font-bold text-burgundy-800">لا توجد فيديوهات معروضة حالياً</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- نافذة تكبير الصورة -->
-    <div id="image-lightbox-modal" onclick="if(event.target.id==='image-lightbox-modal') closeImageLightbox()" class="fixed inset-0 z-50 hidden bg-stone-950/85 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-cream-200">
-            <button type="button" onclick="closeImageLightbox()" aria-label="إغلاق" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-white/95 text-burgundy-800 font-bold shadow">✕</button>
-            <img id="lightbox-img" src="" alt="" class="w-full max-h-[82vh] object-contain bg-stone-950">
-            <p id="lightbox-caption" class="p-3.5 text-center text-sm font-bold text-burgundy-800 bg-cream-50"></p>
-        </div>
-    </div>
-
-    <!-- استدعاء الفوتر المنفصل -->
-    <div id="footer-slot"></div>
-
-    <script src="assets/layout-loader.js"></script>
+    <footer id="site-footer" class="bg-burgundy-800 text-cream-100 py-10 px-4 text-center"></footer>
     <script src="assets/app.js"></script>
     <script>
-        const STORAGE_KEY = 'ishraqa_admin_media_v1';
-        const DEFAULT_WORKER_MEDIA_URL = 'https://super-firefly-4f9b.m0508928219.workers.dev/media';
-        const ENDPOINT_KEY = 'ishraqa_admin_media_endpoint_v1';
+        const WORKER_MEDIA_ENDPOINT = "https://ishraqa-media-worker.YOUR-SUBDOMAIN.workers.dev/media";
 
-        function readLocalAdminMap() {
+        async function loadAtharVideos() {
+            const grade = document.getElementById("athar-grade-filter").value;
+            const grid = document.getElementById("athar-videos-grid");
+            const emptyState = document.getElementById("athar-empty-state");
+            const badge = document.getElementById("athar-status-badge");
+
+            let map = {};
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : {};
-                return parsed && typeof parsed === 'object' ? parsed : {};
+                const res = await fetch(WORKER_MEDIA_ENDPOINT, { cache: "no-store" });
+                map = res.ok ? await res.json() : {};
             } catch {
-                return {};
+                map = {};
             }
-        }
 
-        async function fetchRemoteAdminMap() {
-            const endpoint = (localStorage.getItem(ENDPOINT_KEY) || DEFAULT_WORKER_MEDIA_URL).trim();
-            if (!endpoint) return null;
-            try {
-                const res = await fetch(endpoint, { cache: 'no-store' });
-                if (!res.ok) return null;
-                const data = await res.json();
-                return data && typeof data === 'object' ? data : null;
-            } catch {
-                return null;
-            }
-        }
-
-        function inferMediaKind(item) {
-            if (item?.kind === 'image' || item?.kind === 'video') return item.kind;
-            const url = String(item?.url || '').toLowerCase();
-            if (/\.(png|jpe?g|webp|gif|avif)(\?|$)/.test(url)) return 'image';
-            return 'video';
-        }
-
-        function normalizeMediaEntries(map, selectedGrade, selectedKind) {
-            return Object.entries(map)
+            const entries = Object.entries(map)
                 .map(([key, item]) => {
-                    if (!item || !item.url) return null;
-                    const kind = inferMediaKind(item);
-                    const parts = key.split('__');
-                    const grade = parts.length > 1 ? parts[0] : 'عام';
-                    const type = parts.length > 1 ? parts[1] : 'initiative';
-                    return {
-                        key,
-                        kind,
-                        grade,
-                        type,
-                        title: item.videoTitle || item.title || (kind === 'image' ? 'صورة مبادرة تربوية' : 'مبادرة تربوية'),
-                        url: item.url
-                    };
+                    if (!item || item.kind !== "video" || !item.url) return null;
+                    const [entryGrade = "عام", type = "initiative"] = key.split("__");
+                    return { key, grade: entryGrade, type, title: item.videoTitle || item.title || "مبادرة تربوية", url: item.url };
                 })
                 .filter(Boolean)
-                .filter(entry => selectedKind === 'all' || entry.kind === selectedKind)
-                .filter(entry => selectedGrade === 'الكل' || entry.grade === 'عام' || entry.grade === selectedGrade);
-        }
+                .filter(e => grade === "الكل" || e.grade === grade);
 
-        function openImageLightbox(url, title) {
-            document.getElementById('lightbox-img').src = url;
-            document.getElementById('lightbox-img').alt = title;
-            document.getElementById('lightbox-caption').textContent = title;
-            document.getElementById('image-lightbox-modal').classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
-        }
-
-        function closeImageLightbox() {
-            document.getElementById('image-lightbox-modal').classList.add('hidden');
-            document.getElementById('lightbox-img').removeAttribute('src');
-            document.body.classList.remove('overflow-hidden');
-        }
-
-        async function loadAtharMedia() {
-            const grade = document.getElementById('athar-grade-filter').value;
-            const kindFilter = document.getElementById('athar-kind-filter').value;
-            const grid = document.getElementById('athar-media-grid');
-            const emptyState = document.getElementById('athar-empty-state');
-            const badge = document.getElementById('athar-status-badge');
-
-            const remoteMap = await fetchRemoteAdminMap();
-            const sourceMap = remoteMap || readLocalAdminMap();
-            const entries = normalizeMediaEntries(sourceMap, grade, kindFilter);
-
-            grid.innerHTML = '';
-
+            grid.innerHTML = "";
             if (!entries.length) {
-                emptyState.classList.remove('hidden');
-                badge.textContent = 'بانتظار التمويل من لوحة التحكم';
+                emptyState.classList.remove("hidden");
+                badge.textContent = "بانتظار التمويل";
                 return;
             }
 
-            emptyState.classList.add('hidden');
-            const videosCount = entries.filter(e => e.kind === 'video').length;
-            const imagesCount = entries.filter(e => e.kind === 'image').length;
-            badge.textContent = `${entries.length} عنصر (${videosCount} فيديو • ${imagesCount} صورة) • ${remoteMap ? 'سحابي' : 'محلي'}`;
+            emptyState.classList.add("hidden");
+            badge.textContent = `${entries.length} فيديو`;
 
             for (const entry of entries) {
-                const card = document.createElement('article');
-                card.className = 'rounded-2xl border border-cream-300 bg-cream-50 overflow-hidden shadow-sm flex flex-col';
-
-                const mediaHtml = entry.kind === 'image'
-                    ? `<button type="button" onclick="openImageLightbox('${entry.url.replace(/'/g, "\\'")}', '${entry.title.replace(/'/g, "\\'")}')" class="bg-stone-950 aspect-video w-full block overflow-hidden">
-                           <img src="${entry.url}" alt="${entry.title}" loading="lazy" class="w-full h-full object-contain hover:scale-[1.02] transition">
-                       </button>`
-                    : `<div class="bg-stone-950 aspect-video w-full">
-                           <video controls playsinline preload="metadata" class="w-full h-full object-contain" src="${entry.url}"></video>
-                       </div>`;
-
-                const kindLabel = entry.kind === 'image' ? 'صورة' : 'فيديو';
-
+                const card = document.createElement("article");
+                card.className = "rounded-2xl border border-cream-300 bg-cream-50 overflow-hidden shadow-sm";
                 card.innerHTML = `
-                    ${mediaHtml}
+                    <div class="bg-stone-950 aspect-video w-full">
+                        <video controls playsinline preload="metadata" class="w-full h-full object-contain" src="${entry.url}"></video>
+                    </div>
                     <div class="p-4 flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <h2 class="font-bold text-burgundy-800 text-sm truncate">${entry.title}</h2>
                             <span class="text-[11px] text-stone-500">${entry.grade}</span>
                         </div>
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-burgundy-100 text-burgundy-700 shrink-0">${kindLabel}</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-burgundy-100 text-burgundy-700">${entry.type}</span>
                     </div>
                 `;
                 grid.appendChild(card);
             }
         }
 
-        if (typeof bootPage === 'function') bootPage('athar');
-        window.addEventListener('DOMContentLoaded', async () => {
-            if (typeof loadPlatformLayout === 'function') {
-                await loadPlatformLayout();
-            }
-            loadAtharMedia();
+        if (typeof bootPage === "function") bootPage("athar");
+        window.addEventListener("DOMContentLoaded", () => {
+            loadAtharVideos();
             if (window.lucide) lucide.createIcons();
         });
     </script>
