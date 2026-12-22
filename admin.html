@@ -28,7 +28,7 @@
             <div class="text-center space-y-1">
                 <span class="inline-block text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">Cloudflare Worker Auth</span>
                 <h1 class="font-serif text-2xl font-bold text-burgundy-800">تسجيل دخول الأدمن</h1>
-                <p class="text-xs text-stone-600">أدخل كلمة المرور فقط. بعد 3 محاولات خاطئة يُغلق الحقل مؤقتاً.</p>
+                <p class="text-xs text-stone-600">أدخل كلمة المرور فقط. بعد 3 محاولات خاطئة يوقف الخادم المحاولات دقيقة.</p>
             </div>
 
             <form onsubmit="unlockWithWorker(event)" class="space-y-4">
@@ -47,371 +47,154 @@
     <div id="admin-shell" class="max-w-5xl mx-auto space-y-6 hidden">
         <header class="bg-white border border-cream-200 rounded-3xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <span class="inline-block text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">إدارة سحابية</span>
-                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mt-2">لوحة تمويل الفيديوهات والصور</h1>
-                <p class="text-xs sm:text-sm text-stone-600 mt-1">مفتاح المطابقة: <code id="admin-key-label" class="bg-cream-100 px-1.5 py-0.5 rounded"></code></p>
+                <span class="inline-block text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">قاعدة بيانات سحابية</span>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mt-2">وسائط صفحة «أثرٌ يبقى»</h1>
             </div>
-            <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="refreshFromWorker()" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 border border-cream-300 text-xs font-bold">تحديث</button>
-                <button type="button" onclick="lockAdmin()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 text-xs font-bold">قفل اللوحة</button>
+            <div class="flex gap-2">
+                <button type="button" onclick="refreshList()" class="px-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold">تحديث</button>
+                <button type="button" onclick="lockAdmin()" class="px-4 py-2.5 rounded-xl bg-stone-100 border border-stone-300 text-xs font-bold">قفل اللوحة</button>
             </div>
         </header>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <section class="lg:col-span-6 bg-white border border-cream-200 rounded-3xl p-6 space-y-4 shadow-sm">
-                <div>
-                    <label for="admin-video-title" class="block text-xs font-bold text-burgundy-800 mb-1">عنوان الفيديو</label>
-                    <input type="text" id="admin-video-title" placeholder="مثال: رسالة تهنئة لطالبات التفوق" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
-                </div>
+        <section class="bg-white border border-cream-200 rounded-3xl p-6 shadow-sm space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+                <label class="block text-xs font-bold text-burgundy-800">العنوان
+                    <input type="text" id="media-title" maxlength="150" placeholder="مثال: رسالة تهنئة لطالبات التفوق" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm font-normal">
+                </label>
+                <label class="block text-xs font-bold text-burgundy-800">المرحلة
+                    <select id="media-grade" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm font-normal">
+                        <option value="عام">عام (تظهر للجميع)</option>
+                        <option>الثاني متوسط</option>
+                        <option>الثالث متوسط</option>
+                    </select>
+                </label>
+            </div>
+            <label class="block text-xs font-bold text-burgundy-800">الملفات (صور أو فيديو، حتى 25MB للملف)
+                <input type="file" id="media-files" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm font-normal">
+            </label>
+            <button type="button" id="upload-btn" onclick="uploadFiles()" class="w-full bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl text-sm font-bold disabled:bg-stone-400">رفع ونشر</button>
+            <p id="admin-status" class="text-xs font-bold text-burgundy-700 min-h-[1.25rem] whitespace-pre-line"></p>
+        </section>
 
-                <div>
-                    <label for="admin-file" class="block text-xs font-bold text-burgundy-800 mb-1">رفع صورة أو مقطع فيديو من الجهاز</label>
-                    <input type="file" id="admin-file" accept="image/*,video/mp4,video/webm,video/quicktime" onchange="handleDeviceFileChange(event)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm file:ml-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-burgundy-700 file:text-cream-50 file:text-xs file:font-bold hover:file:bg-burgundy-800">
-                    <p id="admin-file-meta" class="text-[11px] text-stone-500 mt-1 min-h-[1rem]"></p>
-                </div>
-
-                <div class="flex gap-2 pt-2">
-                    <button type="button" onclick="saveMapping()" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl text-sm font-bold">حفظ في Worker</button>
-                    <button type="button" onclick="deleteMapping()" class="px-4 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-sm font-bold">حذف</button>
-                </div>
-
-                <p id="admin-status" class="text-xs font-bold text-burgundy-700 min-h-[1.25rem]"></p>
-            </section>
-
-            <section class="lg:col-span-6 bg-white border border-cream-200 rounded-3xl p-6 space-y-4 shadow-sm">
-                <div class="rounded-2xl border border-cream-300 bg-stone-950 overflow-hidden min-h-[220px] flex items-center justify-center">
-                    <video id="admin-preview-video" controls playsinline muted class="hidden w-full max-h-72 object-contain"></video>
-                    <img id="admin-preview-image" alt="معاينة" class="hidden w-full max-h-72 object-contain">
-                    <span id="admin-preview-empty" class="text-xs text-cream-200">لا توجد معاينة حالياً</span>
-                </div>
-                <textarea id="admin-json-output" rows="10" readonly class="w-full p-3 rounded-2xl bg-cream-50 border border-cream-300 text-xs font-mono text-stone-800" dir="ltr"></textarea>
-            </section>
-        </div>
+        <section class="bg-white border border-cream-200 rounded-3xl p-6 shadow-sm">
+            <h2 class="font-bold text-burgundy-800 mb-3">المنشور حالياً</h2>
+            <div id="media-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
     </div>
 
     <script>
-        // رابط الـ Worker الخاص بمنصة إشراقة اللغة
-        const DEFAULT_WORKER_URL = "https://super-firefly-4f9b.m0508928219.workers.dev";
-        const WORKER_URL_KEY = "ishraqa_worker_url_v1";
-        const DEFAULT_MEDIA_KEY = "default_media";
-
-        const MAX_ATTEMPTS = 3;
-        const LOCK_DURATION_MS = 60 * 1000; // 60 ثانية
-        const FAIL_COUNT_KEY = "ishraqa_admin_fail_count_v1";
-        const LOCK_UNTIL_KEY = "ishraqa_admin_lock_until_v1";
-
-        let sessionSecret = "";
-        let mediaMapCache = {};
-        let lockInterval = null;
-        let selectedFile = null;
-        let selectedKind = "video";
-        let previewObjectUrl = "";
-
-        function normalizeBaseUrl(raw) {
-            return String(raw || "").trim().replace(/\/+$/, "");
-        }
-
-        function getWorkerBaseUrl() {
-            const saved = normalizeBaseUrl(localStorage.getItem(WORKER_URL_KEY));
-            return saved || normalizeBaseUrl(DEFAULT_WORKER_URL);
-        }
-
-        function getAdminKey() {
-            if (mediaMapCache && Object.prototype.hasOwnProperty.call(mediaMapCache, DEFAULT_MEDIA_KEY)) {
-                return DEFAULT_MEDIA_KEY;
-            }
-            const keys = Object.keys(mediaMapCache || {});
-            return keys[0] || DEFAULT_MEDIA_KEY;
-        }
-
-        function revokePreviewObjectUrl() {
-            if (previewObjectUrl) {
-                URL.revokeObjectURL(previewObjectUrl);
-                previewObjectUrl = "";
-            }
-        }
-
-        function getRemainingLockSeconds() {
-            const until = Number(localStorage.getItem(LOCK_UNTIL_KEY) || 0);
-            const diff = until - Date.now();
-            return diff > 0 ? Math.ceil(diff / 1000) : 0;
-        }
-
-        function updateLockStateUI() {
-            const input = document.getElementById("auth-secret");
-            const btn = document.getElementById("auth-submit-btn");
-            const timerEl = document.getElementById("auth-lock-timer");
-            const remaining = getRemainingLockSeconds();
-
-            if (remaining > 0) {
-                input.disabled = true;
-                input.value = "";
-                btn.disabled = true;
-                timerEl.textContent = `تم إغلاق حقل كلمة المرور بعد 3 محاولات خاطئة. أعد المحاولة بعد ${remaining} ثانية.`;
-                if (!lockInterval) {
-                    lockInterval = setInterval(() => {
-                        const sec = getRemainingLockSeconds();
-                        if (sec <= 0) {
-                            clearInterval(lockInterval);
-                            lockInterval = null;
-                            updateLockStateUI();
-                        } else {
-                            timerEl.textContent = `تم إغلاق حقل كلمة المرور بعد 3 محاولات خاطئة. أعد المحاولة بعد ${sec} ثانية.`;
-                        }
-                    }, 1000);
-                }
-            } else {
-                input.disabled = false;
-                btn.disabled = false;
-                timerEl.textContent = "";
-            }
-        }
-
-        function recordFailedAttempt() {
-            const count = Number(localStorage.getItem(FAIL_COUNT_KEY) || 0) + 1;
-            if (count >= MAX_ATTEMPTS) {
-                localStorage.setItem(FAIL_COUNT_KEY, "0");
-                localStorage.setItem(LOCK_UNTIL_KEY, String(Date.now() + LOCK_DURATION_MS));
-                updateLockStateUI();
-                return true;
-            }
-            localStorage.setItem(FAIL_COUNT_KEY, String(count));
-            return false;
-        }
-
-        function clearFailedAttempts() {
-            localStorage.removeItem(FAIL_COUNT_KEY);
-            localStorage.removeItem(LOCK_UNTIL_KEY);
-            updateLockStateUI();
-        }
+        const WORKER = "https://super-firefly-4f9b.m0508928219.workers.dev";
+        const MAX_BYTES = 25 * 1024 * 1024;
+        let secret = "";
+        const $ = (id) => document.getElementById(id);
+        const authHeader = () => ({ Authorization: `Bearer ${secret}` });
 
         async function unlockWithWorker(event) {
             event.preventDefault();
-            if (getRemainingLockSeconds() > 0) {
-                updateLockStateUI();
-                return;
-            }
-
-            const workerUrl = getWorkerBaseUrl();
-            const secret = document.getElementById("auth-secret").value.trim();
-            const errEl = document.getElementById("auth-error");
-            errEl.textContent = "";
-
+            const value = $("auth-secret").value.trim();
+            const err = $("auth-error");
+            err.textContent = "";
             try {
-                const checkRes = await fetch(`${workerUrl}/media?key=__auth_check__`, {
-                    method: "DELETE",
-                    headers: { Authorization: `Bearer ${secret}` }
-                });
-
-                if (checkRes.status === 401) {
-                    const lockedNow = recordFailedAttempt();
-                    const left = Math.max(0, MAX_ATTEMPTS - Number(localStorage.getItem(FAIL_COUNT_KEY) || 0));
-                    errEl.textContent = lockedNow
-                        ? "تم إغلاق حقل كلمة المرور."
-                        : `كلمة المرور غير صحيحة (المحاولات المتبقية: ${left}).`;
-                    return;
-                }
-
-                if (!checkRes.ok) {
-                    errEl.textContent = "تعذر التحقق من الخادم.";
-                    return;
-                }
-
-                clearFailedAttempts();
-                sessionSecret = secret;
-                document.getElementById("admin-auth-gate").classList.add("hidden");
-                document.getElementById("admin-shell").classList.remove("hidden");
-                await refreshFromWorker();
+                const res = await fetch(`${WORKER}/login`, { method: "POST", headers: { Authorization: `Bearer ${value}` } });
+                const data = await res.json();
+                if (res.status === 429) return void (err.textContent = `محاولات كثيرة، أعد المحاولة بعد ${data.retryAfter} ثانية.`);
+                if (res.status === 401) return void (err.textContent = `كلمة المرور غير صحيحة (المحاولات المتبقية: ${data.left}).`);
+                if (!res.ok) return void (err.textContent = "تعذر التحقق من الخادم.");
+                secret = value;
+                $("auth-secret").value = "";
+                $("admin-auth-gate").classList.add("hidden");
+                $("admin-shell").classList.remove("hidden");
+                await refreshList();
             } catch {
-                errEl.textContent = "تعذر الاتصال بالخادم.";
+                err.textContent = "تعذر الاتصال بالخادم.";
             }
         }
 
         function lockAdmin() {
-            sessionSecret = "";
-            mediaMapCache = {};
-            selectedFile = null;
-            revokePreviewObjectUrl();
-            document.getElementById("auth-secret").value = "";
-            document.getElementById("admin-json-output").value = "";
-            document.getElementById("admin-shell").classList.add("hidden");
-            document.getElementById("admin-auth-gate").classList.remove("hidden");
-            updateLockStateUI();
+            secret = "";
+            $("media-list").replaceChildren();
+            $("admin-shell").classList.add("hidden");
+            $("admin-auth-gate").classList.remove("hidden");
         }
 
-        async function refreshFromWorker() {
-            const workerUrl = getWorkerBaseUrl();
-            const res = await fetch(`${workerUrl}/media`, { cache: "no-store" });
-            mediaMapCache = res.ok ? await res.json() : {};
-            document.getElementById("admin-json-output").value = JSON.stringify(mediaMapCache, null, 2);
-            loadFormForKey();
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            node.className = className;
+            if (text) node.textContent = text;
+            return node;
         }
 
-        function handleDeviceFileChange(event) {
-            const file = event.target.files && event.target.files[0] ? event.target.files[0] : null;
-            const metaEl = document.getElementById("admin-file-meta");
-
-            revokePreviewObjectUrl();
-            selectedFile = file;
-
-            if (!file) {
-                metaEl.textContent = "";
-                loadFormForKey();
-                return;
-            }
-
-            selectedKind = file.type.startsWith("image/") ? "image" : "video";
-            previewObjectUrl = URL.createObjectURL(file);
-            const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
-            metaEl.textContent = `الملف المحدد: ${file.name} (${selectedKind === "image" ? "صورة" : "فيديو"} • ${sizeMb} MB)`;
-            updateAdminPreview(previewObjectUrl, selectedKind);
-        }
-
-        function loadFormForKey() {
-            const key = getAdminKey();
-            document.getElementById("admin-key-label").textContent = key;
-
-            selectedFile = null;
-            revokePreviewObjectUrl();
-            const fileInput = document.getElementById("admin-file");
-            if (fileInput) fileInput.value = "";
-            document.getElementById("admin-file-meta").textContent = "";
-
-            const item = mediaMapCache[key];
-            selectedKind = item?.kind === "image" ? "image" : "video";
-            document.getElementById("admin-video-title").value = item?.videoTitle || item?.title || "";
-            updateAdminPreview(item?.url || "", selectedKind);
-        }
-
-        function updateAdminPreview(url = "", kind = selectedKind) {
-            const video = document.getElementById("admin-preview-video");
-            const img = document.getElementById("admin-preview-image");
-            const empty = document.getElementById("admin-preview-empty");
-
-            video.pause();
-            video.removeAttribute("src");
-            img.removeAttribute("src");
-            video.classList.add("hidden");
-            img.classList.add("hidden");
-            empty.classList.add("hidden");
-
-            const cleanUrl = String(url || "").trim();
-            if (!cleanUrl) {
-                empty.classList.remove("hidden");
-                return;
-            }
-            if (kind === "image") {
-                img.src = cleanUrl;
-                img.classList.remove("hidden");
-            } else {
-                video.src = cleanUrl;
-                video.classList.remove("hidden");
-                video.load();
+        async function refreshList() {
+            const list = $("media-list");
+            try {
+                const res = await fetch(`${WORKER}/media`, { cache: "no-store" });
+                if (!res.ok) throw new Error();
+                const items = Object.values(await res.json()).sort((a, b) => b.id - a.id);
+                list.replaceChildren();
+                if (!items.length) list.append(el("p", "text-xs text-stone-500", "لا توجد ملفات بعد."));
+                for (const item of items) {
+                    const card = el("article", "rounded-2xl border border-cream-300 bg-cream-50 overflow-hidden");
+                    const media = el(item.kind === "image" ? "img" : "video", "w-full aspect-video object-contain bg-stone-950");
+                    if (item.kind === "video") { media.controls = true; media.preload = "metadata"; media.playsInline = true; }
+                    media.src = item.url;
+                    const info = el("div", "p-3 space-y-2");
+                    const del = el("button", "w-full py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold", "حذف");
+                    del.type = "button";
+                    del.onclick = () => removeItem(item);
+                    info.append(
+                        el("p", "text-sm font-bold text-burgundy-800 truncate", item.title),
+                        el("p", "text-[11px] text-stone-500", `${item.grade} • ${(item.size / 1048576).toFixed(2)} MB`),
+                        del
+                    );
+                    card.append(media, info);
+                    list.append(card);
+                }
+            } catch {
+                list.replaceChildren(el("p", "text-xs text-rose-700", "تعذر تحميل القائمة."));
             }
         }
 
-        async function uploadSelectedFileToWorker(workerUrl, key, file) {
-            const formData = new FormData();
-            formData.append("file", file);
-            formData.append("key", key);
-            formData.append("kind", selectedKind);
-
-            const uploadRes = await fetch(`${workerUrl}/upload`, {
-                method: "POST",
-                headers: { Authorization: `Bearer ${sessionSecret}` },
-                body: formData
-            });
-
-            if (uploadRes.ok) {
-                const uploaded = await uploadRes.json();
-                return uploaded.url || uploaded.fileUrl || "";
-            }
-
-            const fallbackRes = await fetch(`${workerUrl}/media/upload?key=${encodeURIComponent(key)}`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": file.type || "application/octet-stream",
-                    Authorization: `Bearer ${sessionSecret}`
-                },
-                body: file
-            });
-
-            if (!fallbackRes.ok) {
-                throw new Error("upload_failed");
-            }
-            const fallbackData = await fallbackRes.json();
-            return fallbackData.url || fallbackData.fileUrl || "";
-        }
-
-        async function saveMapping() {
-            const workerUrl = getWorkerBaseUrl();
-            const key = getAdminKey();
-            const videoTitle = document.getElementById("admin-video-title").value.trim();
-            const statusEl = document.getElementById("admin-status");
-            const existingItem = mediaMapCache[key];
-
-            let finalUrl = existingItem?.url || "";
-            let finalKind = existingItem?.kind || selectedKind;
-
-            if (selectedFile) {
-                statusEl.textContent = "جاري رفع الملف من الجهاز إلى Worker...";
+        async function uploadFiles() {
+            const files = [...$("media-files").files];
+            const status = $("admin-status");
+            if (!files.length) return void (status.textContent = "اختر ملفاً أولاً.");
+            const title = $("media-title").value.trim();
+            const grade = $("media-grade").value;
+            const problems = [];
+            let done = 0;
+            $("upload-btn").disabled = true;
+            for (const [i, file] of files.entries()) {
+                status.textContent = `جاري رفع ${i + 1} من ${files.length}: ${file.name}`;
+                if (file.size > MAX_BYTES) { problems.push(`${file.name}: أكبر من 25MB`); continue; }
+                const query = new URLSearchParams({ grade, title: title && files.length > 1 ? `${title} (${i + 1})` : title });
                 try {
-                    finalUrl = await uploadSelectedFileToWorker(workerUrl, key, selectedFile);
-                    finalKind = selectedKind;
+                    const res = await fetch(`${WORKER}/upload?${query}`, {
+                        method: "POST",
+                        headers: { ...authHeader(), "Content-Type": file.type },
+                        body: file
+                    });
+                    if (res.ok) done++;
+                    else problems.push(`${file.name}: ${(await res.json()).error}`);
                 } catch {
-                    statusEl.textContent = "فشل رفع الملف من الجهاز (تأكد من مسار الرفع في Worker).";
-                    return;
+                    problems.push(`${file.name}: انقطع الاتصال`);
                 }
             }
-
-            if (!finalUrl) {
-                statusEl.textContent = "اختر صورة أو مقطع فيديو من الجهاز أولاً.";
-                return;
-            }
-
-            const res = await fetch(`${workerUrl}/media`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${sessionSecret}`
-                },
-                body: JSON.stringify({ key, kind: finalKind, videoTitle, title: videoTitle, url: finalUrl })
-            });
-
-            if (!res.ok) {
-                statusEl.textContent = "فشل الحفظ (تحقق من الصلاحية).";
-                return;
-            }
-            const data = await res.json();
-            mediaMapCache = data.map || mediaMapCache;
-            document.getElementById("admin-json-output").value = JSON.stringify(mediaMapCache, null, 2);
-            selectedFile = null;
-            revokePreviewObjectUrl();
-            document.getElementById("admin-file").value = "";
-            document.getElementById("admin-file-meta").textContent = "";
-            updateAdminPreview(finalUrl, finalKind);
-            statusEl.textContent = `تم الحفظ في Worker للمفتاح: ${key}`;
+            $("upload-btn").disabled = false;
+            status.textContent = [`تم رفع ${done} من ${files.length}.`, ...problems].join("\n");
+            if (!problems.length) { $("media-files").value = ""; $("media-title").value = ""; }
+            await refreshList();
         }
 
-        async function deleteMapping() {
-            const workerUrl = getWorkerBaseUrl();
-            const key = getAdminKey();
-            const res = await fetch(`${workerUrl}/media?key=${encodeURIComponent(key)}`, {
-                method: "DELETE",
-                headers: { Authorization: `Bearer ${sessionSecret}` }
-            });
-            if (res.ok) {
-                const data = await res.json();
-                mediaMapCache = data.map || mediaMapCache;
-                document.getElementById("admin-json-output").value = JSON.stringify(mediaMapCache, null, 2);
-                loadFormForKey();
-                document.getElementById("admin-status").textContent = `تم الحذف: ${key}`;
+        async function removeItem(item) {
+            if (!confirm(`حذف «${item.title}» نهائياً؟`)) return;
+            try {
+                const res = await fetch(`${WORKER}/media?id=${item.id}`, { method: "DELETE", headers: authHeader() });
+                $("admin-status").textContent = res.ok ? "تم الحذف." : "فشل الحذف.";
+            } catch {
+                $("admin-status").textContent = "تعذر الاتصال بالخادم.";
             }
+            await refreshList();
         }
-
-        document.addEventListener("DOMContentLoaded", () => {
-            updateLockStateUI();
-        });
     </script>
 </body>
 </html>
