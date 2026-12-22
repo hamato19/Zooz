@@ -6,23 +6,31 @@
         </a>
 
         <div class="hidden md:flex items-center gap-3 xl:gap-4 text-xs font-bold text-burgundy-800 flex-nowrap overflow-x-auto no-scrollbar">
-            <a href="index.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">الرئيسية</a>
-            <a href="quiz.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">تحدي الإعراب</a>
-            <a href="podcast.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">بودكاست لغتي</a>
-            <a href="initiatives.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">المبادرات</a>
-            <a href="gratitude.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">بصمة امتنان</a>
-            <a href="certificate.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">الشهادات</a>
-            <a href="evaluation.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">مؤشرات التميز</a>
-            <a href="nafis.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">بنك نافس</a>
+            <a href="index.html" data-nav="index" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">الرئيسية</a>
+            <a href="quiz.html" data-nav="quiz" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">تحدي الإعراب</a>
+            <a href="podcast.html" data-nav="podcast" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">بودكاست لغتي</a>
+            <a href="initiatives.html" data-nav="initiatives" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">المبادرات</a>
+            <a href="gratitude.html" data-nav="gratitude" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">بصمة امتنان</a>
+            <a href="certificate.html" data-nav="certificate" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">الشهادات</a>
+            <a href="evaluation.html" data-nav="evaluation" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">مؤشرات التميز</a>
+            <a href="nafis.html" data-nav="nafis" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">بنك نافس</a>
         </div>
 
         <div class="relative flex items-center gap-2 shrink-0">
-            <button type="button" id="app-menu-toggle" aria-label="فتح القائمة" aria-expanded="false" class="md:hidden inline-flex flex-col items-center justify-center gap-[5px] w-10 h-10 rounded-xl bg-cream-100 border border-cream-300">
-                <span></span>
-                <span></span>
-                <span></span>
+            <!-- زر مشاركة الموقع (ظاهر في الديسكتوب والموبايل) -->
+            <button type="button" id="header-share-site-btn" onclick="sharePlatformSite()" aria-label="مشاركة رابط المنصة" class="inline-flex items-center gap-1.5 px-3 h-10 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 text-xs font-bold border border-gold-400/50 transition whitespace-nowrap shrink-0">
+                <span>مشاركة</span>
+                <span aria-hidden="true">↗</span>
             </button>
 
+            <!-- زر قائمة الموبايل -->
+            <button type="button" id="app-menu-toggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="app-menu-dropdown" class="md:hidden inline-flex flex-col items-center justify-center gap-[5px] w-10 h-10 rounded-xl bg-cream-100 border border-cream-300 text-burgundy-800">
+                <span class="block w-[18px] h-[2px] bg-burgundy-800 rounded-full"></span>
+                <span class="block w-[18px] h-[2px] bg-burgundy-800 rounded-full"></span>
+                <span class="block w-[18px] h-[2px] bg-burgundy-800 rounded-full"></span>
+            </button>
+
+            <!-- القائمة المنسدلة -->
             <div id="app-menu-dropdown" class="hidden absolute left-0 top-12 w-56 bg-white rounded-2xl shadow-xl border border-cream-200 py-2 z-50">
                 <a href="index.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">الرئيسية</a>
                 <a href="nafis.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">بنك أسئلة نافس</a>
@@ -33,11 +41,96 @@
                 <a href="certificate.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">الشهادات والبطاقات</a>
                 <a href="evaluation.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">مؤشرات التميز</a>
                 <div class="my-1 border-t border-cream-200"></div>
-                <button type="button" id="header-share-link-btn" onclick="openSocialShareModal()" class="w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-700 hover:bg-burgundy-50 flex items-center justify-between gap-2 transition">
-                    <span>مشاركة الرابط</span>
-                    <span>↗</span>
+                <button type="button" id="header-share-link-btn" onclick="sharePlatformSite()" class="w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-700 hover:bg-burgundy-50 flex items-center justify-between gap-2 transition">
+                    <span>مشاركة رابط الموقع</span>
+                    <span aria-hidden="true">↗</span>
                 </button>
             </div>
         </div>
     </div>
 </nav>
+
+<script>
+    (function initHeaderControls() {
+        const nav = document.getElementById('site-nav');
+        const toggle = document.getElementById('app-menu-toggle');
+        const dropdown = document.getElementById('app-menu-dropdown');
+
+        if (nav && !nav.dataset.headerBound) {
+            nav.dataset.headerBound = '1';
+
+            const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+            nav.querySelectorAll('a[href]').forEach((link) => {
+                const href = (link.getAttribute('href') || '').split('?')[0].toLowerCase();
+                if (href === currentFile) {
+                    link.classList.add('text-burgundy-600', 'underline', 'decoration-gold-400', 'decoration-2', 'underline-offset-8');
+                }
+            });
+
+            const closeDropdown = () => {
+                if (!dropdown) return;
+                dropdown.classList.add('hidden');
+                if (toggle) toggle.setAttribute('aria-expanded', 'false');
+            };
+
+            if (toggle && dropdown) {
+                toggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (typeof window.toggleAppDropdown === 'function') {
+                        window.toggleAppDropdown();
+                        return;
+                    }
+                    const willOpen = dropdown.classList.contains('hidden');
+                    dropdown.classList.toggle('hidden', !willOpen);
+                    toggle.setAttribute('aria-expanded', String(willOpen));
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!dropdown.classList.contains('hidden') && !dropdown.contains(e.target) && !toggle.contains(e.target)) {
+                        closeDropdown();
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeDropdown();
+                });
+            }
+        }
+
+        if (typeof window.sharePlatformSite !== 'function') {
+            window.sharePlatformSite = async function () {
+                const shareUrl = window.location.origin ? `${window.location.origin}/` : window.location.href;
+                const shareData = {
+                    title: 'إشراقة اللغة',
+                    text: 'منصة إشراقة اللغة والمبادرات التربوية',
+                    url: shareUrl
+                };
+
+                if (typeof window.openSocialShareModal === 'function') {
+                    window.openSocialShareModal();
+                    return;
+                }
+
+                if (navigator.share) {
+                    try {
+                        await navigator.share(shareData);
+                        return;
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') return;
+                    }
+                }
+
+                try {
+                    await navigator.clipboard.writeText(shareUrl);
+                    if (typeof window.showToast === 'function') {
+                        window.showToast('تم نسخ رابط الموقع بنجاح!');
+                    } else {
+                        alert('تم نسخ رابط الموقع: ' + shareUrl);
+                    }
+                } catch {
+                    prompt('انسخ رابط الموقع:', shareUrl);
+                }
+            };
+        }
+    })();
+</script>
