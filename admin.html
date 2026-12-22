@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>لوحة تحكم الأدمن للوسائط | إشراقة اللغة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: { 50: '#FDFBF7', 100: '#F9F5EE', 200: '#F1E8D9', 300: '#E5D5BC' },
+                        burgundy: { 50: '#FDF2F4', 100: '#FCE7EB', 200: '#F8D0D8', 500: '#A63A50', 600: '#88293D', 700: '#6D1D2F', 800: '#541423' },
+                        gold: { 400: '#D4AF37', 500: '#C59B27' }
+                    },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'], serif: ['Amiri', 'serif'] }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-cream-50 text-burgundy-900 font-sans min-h-screen p-4 sm:p-8">
+    <div class="max-w-5xl mx-auto space-y-6">
+        <header class="bg-white border border-cream-200 rounded-3xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <span class="inline-block text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">إدارة خارجية</span>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mt-2">لوحة تمويل الفيديوهات والصور للبطاقات</h1>
+                <p class="text-xs sm:text-sm text-stone-600 mt-1">تستخدم نفس مفاتيح المطابقة: <code class="bg-cream-100 px-1.5 py-0.5 rounded">المرحلة__نوع_البطاقة</code></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="exportJson()" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 border border-cream-300 text-xs font-bold">تصدير JSON</button>
+                <label class="px-4 py-2.5 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 text-xs font-bold cursor-pointer">
+                    استيراد JSON
+                    <input type="file" accept="application/json,.json" class="hidden" onchange="importJson(event)">
+                </label>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <section class="lg:col-span-6 bg-white border border-cream-200 rounded-3xl p-6 space-y-4 shadow-sm">
+                <h2 class="font-bold text-burgundy-800 text-base">ربط وسيط بقائمة مطابقة</h2>
+
+                <div>
+                    <label for="admin-grade" class="block text-xs font-bold text-burgundy-800 mb-1">المرحلة الدراسية</label>
+                    <select id="admin-grade" onchange="loadFormForKey()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
+                        <option value="الثاني متوسط">الثاني متوسط</option>
+                        <option value="الثالث متوسط">الثالث متوسط</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="admin-type" class="block text-xs font-bold text-burgundy-800 mb-1">نوع البطاقة</label>
+                    <select id="admin-type" onchange="loadFormForKey()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
+                        <option value="excellence">شهادة تفوق (ممتاز: 46–60 درجة فقط)</option>
+                        <option value="initiative">شهادة مشاركة في المبادرات التربوية</option>
+                        <option value="gratitude">بطاقة شكر وتقدير لولية أمر متميزة</option>
+                        <option value="visitor">بطاقة ترحيب وتقدير لزيارة المنصة</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="admin-kind" class="block text-xs font-bold text-burgundy-800 mb-1">نوع الوسيط</label>
+                    <select id="admin-kind" onchange="updateAdminPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
+                        <option value="video">فيديو (MP4 / WebM)</option>
+                        <option value="image">صورة (PNG / JPG / WebP)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="admin-title" class="block text-xs font-bold text-burgundy-800 mb-1">عنوان مختصر (اختياري)</label>
+                    <input type="text" id="admin-title" placeholder="مثال: فيديو تهنئة المتفوقات" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
+                </div>
+
+                <div>
+                    <label for="admin-url" class="block text-xs font-bold text-burgundy-800 mb-1">رابط الفيديو أو الصورة المباشر</label>
+                    <input type="url" id="admin-url" oninput="updateAdminPreview()" placeholder="https://cdn.example.com/video.mp4" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
+                </div>
+
+                <div>
+                    <label for="admin-remote-endpoint" class="block text-xs font-bold text-burgundy-800 mb-1">رابط ملف JSON السحابي (اختياري للمزامنة)</label>
+                    <input type="url" id="admin-remote-endpoint" onchange="saveEndpoint()" placeholder="https://.../media-map.json" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="saveMapping()" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl text-sm font-bold">حفظ الربط</button>
+                    <button type="button" onclick="deleteMapping()" class="px-4 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-sm font-bold">حذف</button>
+                </div>
+
+                <p id="admin-status" class="text-xs font-bold text-burgundy-700 min-h-[1.25rem]"></p>
+            </section>
+
+            <section class="lg:col-span-6 bg-white border border-cream-200 rounded-3xl p-6 space-y-4 shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="font-bold text-burgundy-800 text-base">معاينة المفتاح الحالي</h2>
+                    <code id="admin-key-label" class="text-xs bg-cream-100 px-2.5 py-1 rounded-lg text-burgundy-800"></code>
+                </div>
+
+                <div class="rounded-2xl border border-cream-300 bg-stone-950 overflow-hidden min-h-[220px] flex items-center justify-center">
+                    <video id="admin-preview-video" controls playsinline muted class="hidden w-full max-h-72 object-contain"></video>
+                    <img id="admin-preview-image" alt="معاينة" class="hidden w-full max-h-72 object-contain">
+                    <span id="admin-preview-empty" class="text-xs text-cream-200">لا توجد معاينة حالياً</span>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold text-burgundy-800 mb-2">خريطة JSON المطابقة لصفحة البطاقات</h3>
+                    <textarea id="admin-json-output" rows="10" readonly class="w-full p-3 rounded-2xl bg-cream-50 border border-cream-300 text-xs font-mono text-stone-800" dir="ltr"></textarea>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'ishraqa_admin_media_v1';
+        const ENDPOINT_KEY = 'ishraqa_admin_media_endpoint_v1';
+
+        function getAdminKey() {
+            const g = document.getElementById('admin-grade').value;
+            const t = document.getElementById('admin-type').value;
+            return `${g}__${t}`;
+        }
+
+        function readMap() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch {
+                return {};
+            }
+        }
+
+        function writeMap(map) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+            renderJsonOutput(map);
+        }
+
+        function renderJsonOutput(map = readMap()) {
+            document.getElementById('admin-json-output').value = JSON.stringify(map, null, 2);
+        }
+
+        function setStatus(msg) {
+            document.getElementById('admin-status').textContent = msg;
+        }
+
+        function saveEndpoint() {
+            const ep = document.getElementById('admin-remote-endpoint').value.trim();
+            if (ep) localStorage.setItem(ENDPOINT_KEY, ep);
+            else localStorage.removeItem(ENDPOINT_KEY);
+            setStatus('تم حفظ رابط JSON السحابي.');
+        }
+
+        function loadFormForKey() {
+            const key = getAdminKey();
+            document.getElementById('admin-key-label').textContent = key;
+            const map = readMap();
+            const item = map[key];
+
+            document.getElementById('admin-kind').value = item?.kind || 'video';
+            document.getElementById('admin-title').value = item?.title || '';
+            document.getElementById('admin-url').value = item?.url || '';
+            updateAdminPreview();
+            renderJsonOutput(map);
+        }
+
+        function updateAdminPreview() {
+            const kind = document.getElementById('admin-kind').value;
+            const url = document.getElementById('admin-url').value.trim();
+            const video = document.getElementById('admin-preview-video');
+            const img = document.getElementById('admin-preview-image');
+            const empty = document.getElementById('admin-preview-empty');
+
+            video.pause();
+            video.removeAttribute('src');
+            img.removeAttribute('src');
+            video.classList.add('hidden');
+            img.classList.add('hidden');
+            empty.classList.add('hidden');
+
+            if (!url) {
+                empty.classList.remove('hidden');
+                return;
+            }
+            if (kind === 'video') {
+                video.src = url;
+                video.classList.remove('hidden');
+                video.load();
+            } else {
+                img.src = url;
+                img.classList.remove('hidden');
+            }
+        }
+
+        function saveMapping() {
+            const key = getAdminKey();
+            const kind = document.getElementById('admin-kind').value;
+            const title = document.getElementById('admin-title').value.trim();
+            const url = document.getElementById('admin-url').value.trim();
+
+            if (!url) {
+                setStatus('أدخل رابطاً مباشراً للفيديو أو الصورة أولاً.');
+                return;
+            }
+
+            const map = readMap();
+            map[key] = {
+                kind,
+                title,
+                url,
+                updatedAt: new Date().toISOString()
+            };
+            writeMap(map);
+            setStatus(`تم حفظ التمويل للمفتاح: ${key}`);
+        }
+
+        function deleteMapping() {
+            const key = getAdminKey();
+            const map = readMap();
+            delete map[key];
+            writeMap(map);
+            loadFormForKey();
+            setStatus(`تم حذف التمويل عن المفتاح: ${key}`);
+        }
+
+        function exportJson() {
+            const map = readMap();
+            const blob = new Blob([JSON.stringify(map, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'ishraqa-media-map.json';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        function importJson(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
+                    writeMap(parsed);
+                    loadFormForKey();
+                    setStatus('تم استيراد خريطة الوسائط بنجاح.');
+                } catch {
+                    setStatus('ملف JSON غير صالح.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('admin-remote-endpoint').value = localStorage.getItem(ENDPOINT_KEY) || '';
+            loadFormForKey();
+        });
+    </script>
+</body>
+</html>
