@@ -169,60 +169,136 @@
     <script src="assets/layout-loader.js"></script>
     <script src="assets/app.js"></script>
     <script>
+        const FALLBACK_QUIZ_QUESTIONS = [
+            { category: 'المهارة: الفاعل وعلامة رفعه', question: 'في جملة: (أبدعَ الطالبانِ في الإلقاء)، ما علامة رفع الفاعل؟', options: ['الضمة الظاهرة', 'الألف لأنه مثنى', 'الواو لأنه جمع مذكر', 'ثبوت النون'], correct: 1 },
+            { category: 'المهارة: الأسماء الخمسة', question: 'اختر الجملة الصحيحة نحوياً مما يلي:', options: ['كافأ المديرُ أخوك', 'كافأ المديرُ أخيك', 'كافأ المديرُ أخاك', 'كافأ المديرُ أخي'], correct: 2 },
+            { category: 'المهارة: كان وأخواتها', question: 'في جملة: (أصبحتِ القراءةُ عادةً)، إعراب كلمة (عادةً):', options: ['اسم أصبح مرفوع', 'خبر أصبح منصوب', 'حال منصوبة', 'مفعول به'], correct: 1 },
+            { category: 'المهارة: إن وأخواتها', question: 'ما أثر (إنّ) على الجملة الاسمية؟', options: ['ترفع المبتدأ وتنصب الخبر', 'تنصب المبتدأ وترفع الخبر', 'تجزم الفعل المضارع', 'تجر الاسم'], correct: 1 },
+            { category: 'المهارة: نائب الفاعل', question: 'عند بناء الفعل (كرّمَ المعلمُ المتفوقةَ) للمجهول تصبح:', options: ['كُرّمَتِ المتفوقةُ', 'كُرّمَ المتفوقةَ', 'تُكَرّمُ المتفوقةَ', 'كَرّمَتِ المتفوقةُ'], correct: 0 },
+            { category: 'المهارة: المفعول المطلق', question: 'في جملة: (اجتهدتِ الطالبةُ اجتهاداً)، (اجتهاداً) تعرب:', options: ['مفعولاً لأجله', 'مفعولاً مطلقاً منصوباً', 'ظرف زمان', 'تمييزاً'], correct: 1 },
+            { category: 'المهارة: الحال', question: 'ما صاحب الحال في جملة: (أقبلتِ الضيفةُ مبتسمةً)؟', options: ['الضيفةُ', 'مبتسمةً', 'أقبلتِ', 'لا يوجد'], correct: 0 },
+            { category: 'المهارة: الهمزة المتوسطة', question: 'الرسم الإملائي الصحيح لكلمة (سأل) في المضارع:', options: ['يَسأَل', 'يَسئَل', 'يَسؤَل', 'يَسءَل'], correct: 0 },
+            { category: 'المهارة: الألف اللينة', question: 'تُكتب الألف اللينة ألفاً قائمة في الفعل (دعا) لأن أصلها:', options: ['ياء', 'واو', 'ألف', 'همزة'], correct: 1 },
+            { category: 'المهارة: البلاغة والبيان', question: 'في قولنا: (العلمُ نورٌ)، الأسلوب يمثل:', options: ['تشبيهاً بليغاً', 'استعارة مكنية', 'كناية عن الجهل', 'طباقاً'], correct: 0 },
+            { category: 'المهارة: علامات الجر', question: 'تُجر الكسرة المقدرة في الاسم:', options: ['المقصور', 'المنقوص', 'المثنى', 'جمع المذكر السالم'], correct: 0 },
+            { category: 'المهارة: النعت', question: 'يتبع النعتُ المنعوتَ في:', options: ['الإعراب فقط', 'التعريف والتنكير فقط', 'الإعراب والتعريف/التنكير والتذكير/التأنيث والعدد', 'العدد فقط'], correct: 2 }
+        ];
+
+        function persistQuizEligibility(score) {
+            const total = 60;
+            const passedExcellence = score >= 46;
+            const payload = { score, total, passedExcellence, updatedAt: Date.now() };
+            try {
+                localStorage.setItem('ishraqa_quiz_result', JSON.stringify(payload));
+                localStorage.setItem('excellence_eligible', passedExcellence ? 'true' : 'false');
+            } catch {}
+        }
+
         function ensureFallbackQuizLoaded() {
             const qText = document.getElementById('question-text');
             const optionsEl = document.getElementById('options-container');
-            if (!qText || !optionsEl) return;
-            if (optionsEl.children.length > 0) return;
-
-            if (typeof initQuizPage === 'function' && Array.isArray(window.QUIZ_QUESTIONS || (typeof QUIZ_QUESTIONS !== 'undefined' ? QUIZ_QUESTIONS : null))) {
-                initQuizPage();
-                return;
-            }
-
-            const fallbackQuestions = [
-                {
-                    category: 'المهارة: الفاعل وعلامة رفعه',
-                    question: 'في جملة: (أبدعَ الطالبانِ في الإلقاء)، ما علامة رفع الفاعل؟',
-                    options: ['الضمة الظاهرة', 'الألف لأنه مثنى', 'الواو لأنه جمع مذكر', 'ثبوت النون'],
-                    correct: 1
-                },
-                {
-                    category: 'المهارة: الأسماء الخمسة',
-                    question: 'اختر الجملة الصحيحة نحوياً مما يلي:',
-                    options: ['كافأ المديرُ أخوك', 'كافأ المديرُ أخيك', 'كافأ المديرُ أخاك', 'كافأ المديرُ أخي'],
-                    correct: 2
-                }
-            ];
+            if (!qText || !optionsEl || optionsEl.children.length > 0) return;
 
             let idx = 0;
             let pts = 0;
+            const perQuestion = 60 / FALLBACK_QUIZ_QUESTIONS.length;
 
-            const renderFallback = () => {
-                const q = fallbackQuestions[idx];
-                document.getElementById('question-number').textContent = `السؤال ${idx + 1} من ${fallbackQuestions.length}`;
+            const showResult = () => {
+                persistQuizEligibility(pts);
+                document.getElementById('quiz-content').classList.add('hidden');
+                const resultEl = document.getElementById('quiz-result');
+                resultEl.classList.remove('hidden');
+
+                const badge = document.getElementById('grade-tier-badge');
+                const headline = document.getElementById('grade-headline');
+                const scoreText = document.getElementById('final-score-text');
+                const msgText = document.getElementById('grade-message-text');
+                const note = document.getElementById('non-excellent-note');
+                const certLink = document.getElementById('excellence-cert-link');
+
+                scoreText.textContent = `الدرجة النهائية: ${pts} من 60`;
+                let tier = 'ضعيف';
+                let msg = 'بداية طيبة؛ راجعي القواعد الأساسية وأعيدي التحدي.';
+                if (pts >= 46) {
+                    tier = 'ممتاز';
+                    msg = 'أداء مشرف! تستحقين استخراج شهادة التفوق.';
+                    certLink.classList.remove('hidden');
+                    note.classList.add('hidden');
+                    if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+                } else if (pts >= 31) {
+                    tier = 'جيد جداً';
+                    msg = 'مستوى متقدم جداً، يتبقى خطوة بسيطة للوصول إلى التفوق.';
+                    certLink.classList.add('hidden');
+                    note.classList.remove('hidden');
+                } else if (pts >= 21) {
+                    tier = 'جيد';
+                    msg = 'مستوى مقبول، واصل التدريب على مهارات الإعراب والإملاء.';
+                    certLink.classList.add('hidden');
+                    note.classList.remove('hidden');
+                } else {
+                    certLink.classList.add('hidden');
+                    note.classList.remove('hidden');
+                }
+
+                badge.textContent = `التقدير: ${tier}`;
+                headline.textContent = pts >= 46 ? 'مبارك التفوق اللغوي!' : 'أتممتِ التحدي بنجاح';
+                msgText.textContent = msg;
+            };
+
+            const renderQuestion = () => {
+                const q = FALLBACK_QUIZ_QUESTIONS[idx];
+                document.getElementById('question-number').textContent = `السؤال ${idx + 1} من ${FALLBACK_QUIZ_QUESTIONS.length}`;
                 document.getElementById('question-category').textContent = q.category;
+                document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / FALLBACK_QUIZ_QUESTIONS.length) * 100}%`;
                 qText.textContent = q.question;
                 optionsEl.innerHTML = '';
+
+                const feedback = document.getElementById('quiz-feedback');
+                feedback.classList.add('hidden');
+
                 q.options.forEach((opt, i) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = 'text-right p-4 rounded-2xl border-2 border-cream-200 hover:border-burgundy-400 bg-cream-50 font-bold text-sm text-burgundy-800';
+                    btn.className = 'text-right p-4 rounded-2xl border-2 border-cream-200 hover:border-burgundy-400 bg-cream-50 font-bold text-sm text-burgundy-800 transition';
                     btn.textContent = opt;
                     btn.onclick = () => {
-                        if (i === q.correct) {
-                            pts += 5;
+                        optionsEl.querySelectorAll('button').forEach((b) => (b.disabled = true));
+                        const isCorrect = i === q.correct;
+                        if (isCorrect) {
+                            pts += perQuestion;
                             document.getElementById('quiz-score').textContent = String(pts);
+                            btn.className = 'text-right p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-sm text-emerald-900';
+                            document.getElementById('feedback-icon').textContent = '✅';
+                            document.getElementById('feedback-text').textContent = 'إجابة صحيحة (+5 درجات)';
+                        } else {
+                            btn.className = 'text-right p-4 rounded-2xl border-2 border-rose-600 bg-rose-50 font-bold text-sm text-rose-900';
+                            document.getElementById('feedback-icon').textContent = '❌';
+                            document.getElementById('feedback-text').textContent = `الإجابة الصحيحة: ${q.options[q.correct]}`;
                         }
-                        if (idx + 1 < fallbackQuestions.length) {
-                            idx++;
-                            renderFallback();
-                        }
+                        feedback.classList.remove('hidden');
+                        feedback.querySelector('button').onclick = () => {
+                            if (idx + 1 < FALLBACK_QUIZ_QUESTIONS.length) {
+                                idx++;
+                                renderQuestion();
+                            } else {
+                                showResult();
+                            }
+                        };
                     };
                     optionsEl.appendChild(btn);
                 });
             };
-            renderFallback();
+
+            window.restartQuiz = () => {
+                idx = 0;
+                pts = 0;
+                document.getElementById('quiz-score').textContent = '0';
+                document.getElementById('quiz-result').classList.add('hidden');
+                document.getElementById('quiz-content').classList.remove('hidden');
+                renderQuestion();
+            };
+
+            renderQuestion();
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
