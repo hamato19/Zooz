@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
     <title>لوحة تحكم الأدمن للوسائط | إشراقة اللغة</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -22,26 +23,45 @@
     </script>
 </head>
 <body class="bg-cream-50 text-burgundy-900 font-sans min-h-screen p-4 sm:p-8">
-    <div class="max-w-5xl mx-auto space-y-6">
+    <div id="admin-auth-gate" class="fixed inset-0 z-50 bg-cream-50/95 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white border border-cream-200 rounded-3xl p-6 sm:p-8 shadow-lg space-y-5">
+            <div class="text-center space-y-1">
+                <span class="inline-block text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">Cloudflare Worker Auth</span>
+                <h1 class="font-serif text-2xl font-bold text-burgundy-800">تسجيل دخول الأدمن</h1>
+                <p class="text-xs text-stone-600">يتم التحقق من كلمة السر على الخادم دون تخزينها في الكود.</p>
+            </div>
+
+            <form onsubmit="unlockWithWorker(event)" class="space-y-4">
+                <div>
+                    <label for="auth-worker-url" class="block text-xs font-bold text-burgundy-800 mb-1">رابط Worker</label>
+                    <input type="url" id="auth-worker-url" required placeholder="https://ishraqa-media-worker.xxx.workers.dev" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm" dir="ltr">
+                </div>
+                <div>
+                    <label for="auth-secret" class="block text-xs font-bold text-burgundy-800 mb-1">كلمة السر (ADMIN_SECRET)</label>
+                    <input type="password" id="auth-secret" required autocomplete="current-password" placeholder="أدخل كلمة السر..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
+                </div>
+                <button type="submit" class="w-full bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl text-sm font-bold">دخول</button>
+            </form>
+
+            <p id="auth-error" class="text-xs font-bold text-rose-700 text-center min-h-[1.25rem]"></p>
+        </div>
+    </div>
+
+    <div id="admin-shell" class="max-w-5xl mx-auto space-y-6 hidden">
         <header class="bg-white border border-cream-200 rounded-3xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <span class="inline-block text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">إدارة خارجية</span>
-                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mt-2">لوحة تمويل الفيديوهات والصور للبطاقات</h1>
-                <p class="text-xs sm:text-sm text-stone-600 mt-1">تستخدم نفس مفاتيح المطابقة: <code class="bg-cream-100 px-1.5 py-0.5 rounded">المرحلة__نوع_البطاقة</code></p>
+                <span class="inline-block text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">إدارة سحابية</span>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mt-2">لوحة تمويل الفيديوهات والصور</h1>
+                <p class="text-xs sm:text-sm text-stone-600 mt-1">مفتاح المطابقة: <code id="admin-key-label" class="bg-cream-100 px-1.5 py-0.5 rounded"></code></p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="exportJson()" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 border border-cream-300 text-xs font-bold">تصدير JSON</button>
-                <label class="px-4 py-2.5 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 text-xs font-bold cursor-pointer">
-                    استيراد JSON
-                    <input type="file" accept="application/json,.json" class="hidden" onchange="importJson(event)">
-                </label>
+                <button type="button" onclick="refreshFromWorker()" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-burgundy-800 border border-cream-300 text-xs font-bold">تحديث</button>
+                <button type="button" onclick="lockAdmin()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 text-xs font-bold">قفل اللوحة</button>
             </div>
         </header>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <section class="lg:col-span-6 bg-white border border-cream-200 rounded-3xl p-6 space-y-4 shadow-sm">
-                <h2 class="font-bold text-burgundy-800 text-base">ربط وسيط بقائمة مطابقة</h2>
-
                 <div>
                     <label for="admin-grade" class="block text-xs font-bold text-burgundy-800 mb-1">المرحلة الدراسية</label>
                     <select id="admin-grade" onchange="loadFormForKey()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
@@ -69,8 +89,8 @@
                 </div>
 
                 <div>
-                    <label for="admin-title" class="block text-xs font-bold text-burgundy-800 mb-1">عنوان مختصر (اختياري)</label>
-                    <input type="text" id="admin-title" placeholder="مثال: فيديو تهنئة المتفوقات" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
+                    <label for="admin-video-title" class="block text-xs font-bold text-burgundy-800 mb-1">عنوان الفيديو</label>
+                    <input type="text" id="admin-video-title" placeholder="مثال: رسالة تهنئة لطالبات التفوق" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
                 </div>
 
                 <div>
@@ -78,13 +98,8 @@
                     <input type="url" id="admin-url" oninput="updateAdminPreview()" placeholder="https://cdn.example.com/video.mp4" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
                 </div>
 
-                <div>
-                    <label for="admin-remote-endpoint" class="block text-xs font-bold text-burgundy-800 mb-1">رابط ملف JSON السحابي (اختياري للمزامنة)</label>
-                    <input type="url" id="admin-remote-endpoint" onchange="saveEndpoint()" placeholder="https://.../media-map.json" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
-                </div>
-
                 <div class="flex gap-2 pt-2">
-                    <button type="button" onclick="saveMapping()" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl text-sm font-bold">حفظ الربط</button>
+                    <button type="button" onclick="saveMapping()" class="flex-1 bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl text-sm font-bold">حفظ في Worker</button>
                     <button type="button" onclick="deleteMapping()" class="px-4 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-sm font-bold">حذف</button>
                 </div>
 
@@ -92,168 +107,167 @@
             </section>
 
             <section class="lg:col-span-6 bg-white border border-cream-200 rounded-3xl p-6 space-y-4 shadow-sm">
-                <div class="flex items-center justify-between gap-2">
-                    <h2 class="font-bold text-burgundy-800 text-base">معاينة المفتاح الحالي</h2>
-                    <code id="admin-key-label" class="text-xs bg-cream-100 px-2.5 py-1 rounded-lg text-burgundy-800"></code>
-                </div>
-
                 <div class="rounded-2xl border border-cream-300 bg-stone-950 overflow-hidden min-h-[220px] flex items-center justify-center">
                     <video id="admin-preview-video" controls playsinline muted class="hidden w-full max-h-72 object-contain"></video>
                     <img id="admin-preview-image" alt="معاينة" class="hidden w-full max-h-72 object-contain">
                     <span id="admin-preview-empty" class="text-xs text-cream-200">لا توجد معاينة حالياً</span>
                 </div>
-
-                <div>
-                    <h3 class="text-xs font-bold text-burgundy-800 mb-2">خريطة JSON المطابقة لصفحة البطاقات</h3>
-                    <textarea id="admin-json-output" rows="10" readonly class="w-full p-3 rounded-2xl bg-cream-50 border border-cream-300 text-xs font-mono text-stone-800" dir="ltr"></textarea>
-                </div>
+                <textarea id="admin-json-output" rows="10" readonly class="w-full p-3 rounded-2xl bg-cream-50 border border-cream-300 text-xs font-mono text-stone-800" dir="ltr"></textarea>
             </section>
         </div>
     </div>
 
     <script>
-        const STORAGE_KEY = 'ishraqa_admin_media_v1';
-        const ENDPOINT_KEY = 'ishraqa_admin_media_endpoint_v1';
+        const WORKER_URL_KEY = "ishraqa_worker_url_v1";
+        let sessionSecret = "";
+        let mediaMapCache = {};
+
+        function normalizeBaseUrl(raw) {
+            return String(raw || "").trim().replace(/\/+$/, "");
+        }
 
         function getAdminKey() {
-            const g = document.getElementById('admin-grade').value;
-            const t = document.getElementById('admin-type').value;
+            const g = document.getElementById("admin-grade").value;
+            const t = document.getElementById("admin-type").value;
             return `${g}__${t}`;
         }
 
-        function readMap() {
+        async function unlockWithWorker(event) {
+            event.preventDefault();
+            const workerUrl = normalizeBaseUrl(document.getElementById("auth-worker-url").value);
+            const secret = document.getElementById("auth-secret").value.trim();
+            const errEl = document.getElementById("auth-error");
+            errEl.textContent = "";
+
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : {};
-                return parsed && typeof parsed === 'object' ? parsed : {};
+                // اختبار الاعتماد عبر طلب DELETE لمفتاح غير موجود أو GET ثم تحقق فعلي
+                const checkRes = await fetch(`${workerUrl}/media?key=__auth_check__`, {
+                    method: "DELETE",
+                    headers: { Authorization: `Bearer ${secret}` }
+                });
+                if (checkRes.status === 401) {
+                    errEl.textContent = "كلمة السر غير صحيحة.";
+                    return;
+                }
+                if (!checkRes.ok) {
+                    errEl.textContent = "تعذر الاتصال بالـ Worker.";
+                    return;
+                }
+                sessionSecret = secret;
+                localStorage.setItem(WORKER_URL_KEY, workerUrl);
+                document.getElementById("admin-auth-gate").classList.add("hidden");
+                document.getElementById("admin-shell").classList.remove("hidden");
+                await refreshFromWorker();
             } catch {
-                return {};
+                errEl.textContent = "تحقق من رابط الـ Worker وإعدادات CORS.";
             }
         }
 
-        function writeMap(map) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
-            renderJsonOutput(map);
+        function lockAdmin() {
+            sessionSecret = "";
+            mediaMapCache = {};
+            document.getElementById("auth-secret").value = "";
+            document.getElementById("admin-json-output").value = "";
+            document.getElementById("admin-shell").classList.add("hidden");
+            document.getElementById("admin-auth-gate").classList.remove("hidden");
         }
 
-        function renderJsonOutput(map = readMap()) {
-            document.getElementById('admin-json-output').value = JSON.stringify(map, null, 2);
-        }
-
-        function setStatus(msg) {
-            document.getElementById('admin-status').textContent = msg;
-        }
-
-        function saveEndpoint() {
-            const ep = document.getElementById('admin-remote-endpoint').value.trim();
-            if (ep) localStorage.setItem(ENDPOINT_KEY, ep);
-            else localStorage.removeItem(ENDPOINT_KEY);
-            setStatus('تم حفظ رابط JSON السحابي.');
+        async function refreshFromWorker() {
+            const workerUrl = normalizeBaseUrl(localStorage.getItem(WORKER_URL_KEY));
+            const res = await fetch(`${workerUrl}/media`, { cache: "no-store" });
+            mediaMapCache = res.ok ? await res.json() : {};
+            document.getElementById("admin-json-output").value = JSON.stringify(mediaMapCache, null, 2);
+            loadFormForKey();
         }
 
         function loadFormForKey() {
             const key = getAdminKey();
-            document.getElementById('admin-key-label').textContent = key;
-            const map = readMap();
-            const item = map[key];
-
-            document.getElementById('admin-kind').value = item?.kind || 'video';
-            document.getElementById('admin-title').value = item?.title || '';
-            document.getElementById('admin-url').value = item?.url || '';
+            document.getElementById("admin-key-label").textContent = key;
+            const item = mediaMapCache[key];
+            document.getElementById("admin-kind").value = item?.kind || "video";
+            document.getElementById("admin-video-title").value = item?.videoTitle || item?.title || "";
+            document.getElementById("admin-url").value = item?.url || "";
             updateAdminPreview();
-            renderJsonOutput(map);
         }
 
         function updateAdminPreview() {
-            const kind = document.getElementById('admin-kind').value;
-            const url = document.getElementById('admin-url').value.trim();
-            const video = document.getElementById('admin-preview-video');
-            const img = document.getElementById('admin-preview-image');
-            const empty = document.getElementById('admin-preview-empty');
+            const kind = document.getElementById("admin-kind").value;
+            const url = document.getElementById("admin-url").value.trim();
+            const video = document.getElementById("admin-preview-video");
+            const img = document.getElementById("admin-preview-image");
+            const empty = document.getElementById("admin-preview-empty");
 
             video.pause();
-            video.removeAttribute('src');
-            img.removeAttribute('src');
-            video.classList.add('hidden');
-            img.classList.add('hidden');
-            empty.classList.add('hidden');
+            video.removeAttribute("src");
+            img.removeAttribute("src");
+            video.classList.add("hidden");
+            img.classList.add("hidden");
+            empty.classList.add("hidden");
 
             if (!url) {
-                empty.classList.remove('hidden');
+                empty.classList.remove("hidden");
                 return;
             }
-            if (kind === 'video') {
+            if (kind === "video") {
                 video.src = url;
-                video.classList.remove('hidden');
+                video.classList.remove("hidden");
                 video.load();
             } else {
                 img.src = url;
-                img.classList.remove('hidden');
+                img.classList.remove("hidden");
             }
         }
 
-        function saveMapping() {
+        async function saveMapping() {
+            const workerUrl = normalizeBaseUrl(localStorage.getItem(WORKER_URL_KEY));
             const key = getAdminKey();
-            const kind = document.getElementById('admin-kind').value;
-            const title = document.getElementById('admin-title').value.trim();
-            const url = document.getElementById('admin-url').value.trim();
+            const kind = document.getElementById("admin-kind").value;
+            const videoTitle = document.getElementById("admin-video-title").value.trim();
+            const url = document.getElementById("admin-url").value.trim();
+            const statusEl = document.getElementById("admin-status");
 
             if (!url) {
-                setStatus('أدخل رابطاً مباشراً للفيديو أو الصورة أولاً.');
+                statusEl.textContent = "أدخل رابطاً مباشراً أولاً.";
                 return;
             }
 
-            const map = readMap();
-            map[key] = {
-                kind,
-                title,
-                url,
-                updatedAt: new Date().toISOString()
-            };
-            writeMap(map);
-            setStatus(`تم حفظ التمويل للمفتاح: ${key}`);
+            const res = await fetch(`${workerUrl}/media`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${sessionSecret}`
+                },
+                body: JSON.stringify({ key, kind, videoTitle, title: videoTitle, url })
+            });
+
+            if (!res.ok) {
+                statusEl.textContent = "فشل الحفظ (تحقق من الصلاحية).";
+                return;
+            }
+            const data = await res.json();
+            mediaMapCache = data.map || mediaMapCache;
+            document.getElementById("admin-json-output").value = JSON.stringify(mediaMapCache, null, 2);
+            statusEl.textContent = `تم الحفظ في Worker للمفتاح: ${key}`;
         }
 
-        function deleteMapping() {
+        async function deleteMapping() {
+            const workerUrl = normalizeBaseUrl(localStorage.getItem(WORKER_URL_KEY));
             const key = getAdminKey();
-            const map = readMap();
-            delete map[key];
-            writeMap(map);
-            loadFormForKey();
-            setStatus(`تم حذف التمويل عن المفتاح: ${key}`);
+            const res = await fetch(`${workerUrl}/media?key=${encodeURIComponent(key)}`, {
+                method: "DELETE",
+                headers: { Authorization: `Bearer ${sessionSecret}` }
+            });
+            if (res.ok) {
+                const data = await res.json();
+                mediaMapCache = data.map || mediaMapCache;
+                document.getElementById("admin-json-output").value = JSON.stringify(mediaMapCache, null, 2);
+                loadFormForKey();
+                document.getElementById("admin-status").textContent = `تم الحذف: ${key}`;
+            }
         }
 
-        function exportJson() {
-            const map = readMap();
-            const blob = new Blob([JSON.stringify(map, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'ishraqa-media-map.json';
-            a.click();
-            URL.revokeObjectURL(a.href);
-        }
-
-        function importJson(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const parsed = JSON.parse(String(reader.result || '{}'));
-                    if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
-                    writeMap(parsed);
-                    loadFormForKey();
-                    setStatus('تم استيراد خريطة الوسائط بنجاح.');
-                } catch {
-                    setStatus('ملف JSON غير صالح.');
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('admin-remote-endpoint').value = localStorage.getItem(ENDPOINT_KEY) || '';
-            loadFormForKey();
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("auth-worker-url").value = localStorage.getItem(WORKER_URL_KEY) || "";
         });
     </script>
 </body>
