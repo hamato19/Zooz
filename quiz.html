@@ -169,13 +169,81 @@
     <script src="assets/layout-loader.js"></script>
     <script src="assets/app.js"></script>
     <script>
+        function ensureFallbackQuizLoaded() {
+            const qText = document.getElementById('question-text');
+            const optionsEl = document.getElementById('options-container');
+            if (!qText || !optionsEl) return;
+            if (optionsEl.children.length > 0) return;
+
+            if (typeof initQuizPage === 'function' && Array.isArray(window.QUIZ_QUESTIONS || (typeof QUIZ_QUESTIONS !== 'undefined' ? QUIZ_QUESTIONS : null))) {
+                initQuizPage();
+                return;
+            }
+
+            const fallbackQuestions = [
+                {
+                    category: 'المهارة: الفاعل وعلامة رفعه',
+                    question: 'في جملة: (أبدعَ الطالبانِ في الإلقاء)، ما علامة رفع الفاعل؟',
+                    options: ['الضمة الظاهرة', 'الألف لأنه مثنى', 'الواو لأنه جمع مذكر', 'ثبوت النون'],
+                    correct: 1
+                },
+                {
+                    category: 'المهارة: الأسماء الخمسة',
+                    question: 'اختر الجملة الصحيحة نحوياً مما يلي:',
+                    options: ['كافأ المديرُ أخوك', 'كافأ المديرُ أخيك', 'كافأ المديرُ أخاك', 'كافأ المديرُ أخي'],
+                    correct: 2
+                }
+            ];
+
+            let idx = 0;
+            let pts = 0;
+
+            const renderFallback = () => {
+                const q = fallbackQuestions[idx];
+                document.getElementById('question-number').textContent = `السؤال ${idx + 1} من ${fallbackQuestions.length}`;
+                document.getElementById('question-category').textContent = q.category;
+                qText.textContent = q.question;
+                optionsEl.innerHTML = '';
+                q.options.forEach((opt, i) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'text-right p-4 rounded-2xl border-2 border-cream-200 hover:border-burgundy-400 bg-cream-50 font-bold text-sm text-burgundy-800';
+                    btn.textContent = opt;
+                    btn.onclick = () => {
+                        if (i === q.correct) {
+                            pts += 5;
+                            document.getElementById('quiz-score').textContent = String(pts);
+                        }
+                        if (idx + 1 < fallbackQuestions.length) {
+                            idx++;
+                            renderFallback();
+                        }
+                    };
+                    optionsEl.appendChild(btn);
+                });
+            };
+            renderFallback();
+        }
+
         window.addEventListener('DOMContentLoaded', async () => {
-            if (typeof loadPlatformLayout === 'function') {
-                await loadPlatformLayout();
+            try {
+                if (typeof loadPlatformLayout === 'function') {
+                    await loadPlatformLayout({ activePage: 'quiz' });
+                }
+            } catch (err) {
+                console.warn('[quiz layout]', err);
             }
-            if (typeof bootPage === 'function') {
-                bootPage('quiz');
+
+            try {
+                if (typeof bootPage === 'function') {
+                    bootPage('quiz');
+                }
+            } catch (err) {
+                console.warn('[quiz boot]', err);
             }
+
+            ensureFallbackQuizLoaded();
+
             if (window.lucide && typeof window.lucide.createIcons === 'function') {
                 window.lucide.createIcons();
             }
