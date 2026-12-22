@@ -73,6 +73,23 @@
                 display: block !important;
             }
         }
+        /* مشغل الفيديو: ارتفاع يكفي لأزرار درايف ويوتيوب */
+        .athar-player {
+            position: relative;
+            width: 100%;
+            height: clamp(360px, 52vw, 540px);
+            background: #0c0a09;
+        }
+
+        .athar-player > iframe,
+        .athar-player > video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            object-fit: contain;
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800 bg-cream-50">
@@ -138,145 +155,122 @@
     <script src="assets/layout-loader.js"></script>
     <script src="assets/app.js"></script>
     <script>
-        const STORAGE_KEY = 'ishraqa_admin_media_v1';
-        const DEFAULT_WORKER_MEDIA_URL = 'https://super-firefly-4f9b.m0508928219.workers.dev/media';
-        const ENDPOINT_KEY = 'ishraqa_admin_media_endpoint_v1';
+        const WORKER_MEDIA_URL = 'https://super-firefly-4f9b.m0508928219.workers.dev/media';
+        const $ = (id) => document.getElementById(id);
+        let latestRequest = 0;
 
-        function readLocalAdminMap() {
+        // ---------- البيانات ----------
+        async function fetchMedia() {
+            const res = await fetch(WORKER_MEDIA_URL, { cache: 'no-store' });
+            if (!res.ok) throw new Error('fetch_failed');
+            return Object.values(await res.json()).sort((a, b) => b.id - a.id);
+        }
+
+        function filterMedia(items) {
+            const grade = $('athar-grade-filter').value;
+            const kind = $('athar-kind-filter').value;
+            return items.filter(item =>
+                (kind === 'all' || item.kind === kind) &&
+                (grade === 'الكل' || item.grade === 'عام' || item.grade === grade));
+        }
+
+        // ---------- العناصر ----------
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            node.className = className;
+            if (text) node.textContent = text;
+            return node;
+        }
+
+        function createImage(item) {
+            const button = el('button', 'block w-full aspect-video bg-stone-950 overflow-hidden');
+            button.type = 'button';
+            button.onclick = () => openImageLightbox(item.url, item.title);
+            const img = el('img', 'w-full h-full object-contain hover:scale-[1.02] transition');
+            img.src = item.url;
+            img.alt = item.title;
+            img.loading = 'lazy';
+            button.append(img);
+            return button;
+        }
+
+        function createPlayer(item) {
+            const box = el('div', 'athar-player');
+            let player;
+            if (item.embed) {
+                player = document.createElement('iframe');
+                player.title = item.title;
+                player.loading = 'lazy';
+                player.allow = 'encrypted-media; fullscreen; picture-in-picture';
+                player.allowFullscreen = true;
+                player.referrerPolicy = 'strict-origin-when-cross-origin';
+            } else {
+                player = document.createElement('video');
+                player.controls = true;
+                player.playsInline = true;
+                player.preload = 'metadata';
+            }
+            player.src = item.url;
+            box.append(player);
+            return box;
+        }
+
+        function createCard(item) {
+            const isVideo = item.kind === 'video';
+            const card = el('article', 'rounded-2xl border border-cream-300 bg-cream-50 overflow-hidden shadow-sm' + (isVideo ? ' md:col-span-2' : ''));
+            const info = el('div', 'p-4 flex items-center justify-between gap-2');
+            const text = el('div', 'min-w-0');
+            text.append(
+                el('h2', 'font-bold text-burgundy-800 text-sm truncate', item.title),
+                el('span', 'text-[11px] text-stone-500', item.grade));
+            info.append(text, el('span', 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-burgundy-100 text-burgundy-700 shrink-0', isVideo ? 'فيديو' : 'صورة'));
+            card.append(isVideo ? createPlayer(item) : createImage(item), info);
+            return card;
+        }
+
+        // ---------- العرض ----------
+        function render(items, badgeText) {
+            // الفيديوهات أولاً بعرض كامل، ثم الصور في عمودين
+            const ordered = [...items.filter(i => i.kind === 'video'), ...items.filter(i => i.kind === 'image')];
+            $('athar-media-grid').replaceChildren(...ordered.map(createCard));
+            $('athar-media-grid').classList.toggle('hidden', !ordered.length);
+            $('athar-empty-state').classList.toggle('hidden', ordered.length > 0);
+            $('athar-status-badge').textContent = badgeText;
+        }
+
+        async function loadAtharMedia() {
+            const request = ++latestRequest;
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : {};
-                return parsed && typeof parsed === 'object' ? parsed : {};
+                const items = filterMedia(await fetchMedia());
+                if (request !== latestRequest) return;
+                const videos = items.filter(i => i.kind === 'video').length;
+                render(items, items.length
+                    ? `${items.length} عنصر (${videos} فيديو • ${items.length - videos} صورة)`
+                    : 'لا توجد عناصر');
             } catch {
-                return {};
+                if (request === latestRequest) render([], 'تعذر تحميل المحتوى، حدّث الصفحة');
             }
         }
 
-        async function fetchRemoteAdminMap() {
-            const endpoint = (localStorage.getItem(ENDPOINT_KEY) || DEFAULT_WORKER_MEDIA_URL).trim();
-            if (!endpoint) return null;
-            try {
-                const res = await fetch(endpoint, { cache: 'no-store' });
-                if (!res.ok) return null;
-                const data = await res.json();
-                return data && typeof data === 'object' ? data : null;
-            } catch {
-                return null;
-            }
-        }
-
-        function inferMediaKind(item) {
-            if (item?.kind === 'image' || item?.kind === 'video') return item.kind;
-            const url = String(item?.url || '').toLowerCase();
-            if (/\.(png|jpe?g|webp|gif|avif)(\?|$)/.test(url)) return 'image';
-            return 'video';
-        }
-
-        function normalizeMediaEntries(map, selectedGrade, selectedKind) {
-            return Object.entries(map)
-                .map(([key, item]) => {
-                    if (!item || !item.url) return null;
-                    const kind = inferMediaKind(item);
-                    const parts = key.split('__');
-                    const grade = parts.length > 1 ? parts[0] : 'عام';
-                    const type = parts.length > 1 ? parts[1] : 'initiative';
-                    return {
-                        key,
-                        kind,
-                        grade,
-                        type,
-                        title: item.videoTitle || item.title || (kind === 'image' ? 'صورة مبادرة تربوية' : 'مبادرة تربوية'),
-                        url: item.url,
-                        embed: item.embed === true
-                    };
-                })
-                .filter(Boolean)
-                .filter(entry => selectedKind === 'all' || entry.kind === selectedKind)
-                .filter(entry => selectedGrade === 'الكل' || entry.grade === 'عام' || entry.grade === selectedGrade);
-        }
-
-        function escapeHtml(value) {
-            return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        }
-
+        // ---------- تكبير الصورة ----------
         function openImageLightbox(url, title) {
-            document.getElementById('lightbox-img').src = url;
-            document.getElementById('lightbox-img').alt = title;
-            document.getElementById('lightbox-caption').textContent = title;
-            document.getElementById('image-lightbox-modal').classList.remove('hidden');
+            $('lightbox-img').src = url;
+            $('lightbox-img').alt = title;
+            $('lightbox-caption').textContent = title;
+            $('image-lightbox-modal').classList.remove('hidden');
             document.body.classList.add('overflow-hidden');
         }
 
         function closeImageLightbox() {
-            document.getElementById('image-lightbox-modal').classList.add('hidden');
-            document.getElementById('lightbox-img').removeAttribute('src');
+            $('image-lightbox-modal').classList.add('hidden');
+            $('lightbox-img').removeAttribute('src');
             document.body.classList.remove('overflow-hidden');
         }
 
-        async function loadAtharMedia() {
-            const grade = document.getElementById('athar-grade-filter').value;
-            const kindFilter = document.getElementById('athar-kind-filter').value;
-            const grid = document.getElementById('athar-media-grid');
-            const emptyState = document.getElementById('athar-empty-state');
-            const badge = document.getElementById('athar-status-badge');
-
-            const remoteMap = await fetchRemoteAdminMap();
-            const sourceMap = remoteMap || readLocalAdminMap();
-            const entries = normalizeMediaEntries(sourceMap, grade, kindFilter);
-
-            grid.innerHTML = '';
-
-            if (!entries.length) {
-                emptyState.classList.remove('hidden');
-                badge.textContent = 'بانتظار التمويل من لوحة التحكم';
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            const videosCount = entries.filter(e => e.kind === 'video').length;
-            const imagesCount = entries.filter(e => e.kind === 'image').length;
-            badge.textContent = `${entries.length} عنصر (${videosCount} فيديو • ${imagesCount} صورة) • ${remoteMap ? 'سحابي' : 'محلي'}`;
-
-            for (const entry of entries) {
-                const card = document.createElement('article');
-                card.className = 'rounded-2xl border border-cream-300 bg-cream-50 overflow-hidden shadow-sm flex flex-col';
-
-                const title = escapeHtml(entry.title);
-                const url = escapeHtml(entry.url);
-                const mediaHtml = entry.embed
-                    ? `<div class="bg-stone-950 aspect-video w-full">
-                           <iframe src="${url}" title="${title}" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full border-0"></iframe>
-                       </div>`
-                    : entry.kind === 'image'
-                    ? `<button type="button" class="js-zoom bg-stone-950 aspect-video w-full block overflow-hidden">
-                           <img src="${url}" alt="${title}" loading="lazy" class="w-full h-full object-contain hover:scale-[1.02] transition">
-                       </button>`
-                    : `<div class="bg-stone-950 aspect-video w-full">
-                           <video controls playsinline preload="metadata" class="w-full h-full object-contain" src="${url}"></video>
-                       </div>`;
-
-                const kindLabel = entry.kind === 'image' ? 'صورة' : 'فيديو';
-
-                card.innerHTML = `
-                    ${mediaHtml}
-                    <div class="p-4 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <h2 class="font-bold text-burgundy-800 text-sm truncate">${title}</h2>
-                            <span class="text-[11px] text-stone-500">${escapeHtml(entry.grade)}</span>
-                        </div>
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-burgundy-100 text-burgundy-700 shrink-0">${kindLabel}</span>
-                    </div>
-                `;
-                card.querySelector('.js-zoom')?.addEventListener('click', () => openImageLightbox(entry.url, entry.title));
-                grid.appendChild(card);
-            }
-        }
-
+        // ---------- التشغيل ----------
         if (typeof bootPage === 'function') bootPage('athar');
         window.addEventListener('DOMContentLoaded', async () => {
-            if (typeof loadPlatformLayout === 'function') {
-                await loadPlatformLayout();
-            }
+            if (typeof loadPlatformLayout === 'function') await loadPlatformLayout();
             loadAtharMedia();
             if (window.lucide) lucide.createIcons();
         });
