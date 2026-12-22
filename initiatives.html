@@ -73,16 +73,14 @@
                 display: block !important;
             }
         }
-        /* مشغل الفيديو: ارتفاع يكفي لأزرار درايف ويوتيوب */
-        .athar-player {
+        /* حاوية العرض: ارتفاع يكفي لأزرار درايف ويوتيوب */
+        .viewer-stage {
             position: relative;
-            width: 100%;
-            height: clamp(360px, 52vw, 540px);
+            height: clamp(320px, 72vh, 600px);
             background: #0c0a09;
         }
 
-        .athar-player > iframe,
-        .athar-player > video {
+        .viewer-stage > * {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -127,7 +125,7 @@
                 </div>
 
                 <!-- منطقة عرض الصور والفيديوهات -->
-                <div id="athar-media-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-[280px]"></div>
+                <div id="athar-media-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 content-start min-h-[280px]"></div>
 
                 <div id="athar-empty-state" class="py-14 px-4 text-center rounded-2xl border-2 border-dashed border-cream-300 bg-cream-50/70">
                     <i data-lucide="layers" class="w-10 h-10 text-burgundy-400 mx-auto mb-3"></i>
@@ -140,12 +138,17 @@
         </div>
     </section>
 
-    <!-- نافذة تكبير الصورة -->
-    <div id="image-lightbox-modal" onclick="if(event.target.id==='image-lightbox-modal') closeImageLightbox()" class="fixed inset-0 z-50 hidden bg-stone-950/85 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-cream-200">
-            <button type="button" onclick="closeImageLightbox()" aria-label="إغلاق" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-white/95 text-burgundy-800 font-bold shadow">✕</button>
-            <img id="lightbox-img" src="" alt="" class="w-full max-h-[82vh] object-contain bg-stone-950">
-            <p id="lightbox-caption" class="p-3.5 text-center text-sm font-bold text-burgundy-800 bg-cream-50"></p>
+    <!-- حاوية العرض -->
+    <div id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" class="fixed inset-0 z-50 hidden bg-stone-950/85 flex items-center justify-center p-3 sm:p-6">
+        <div class="w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-cream-200">
+            <div class="flex items-center justify-between gap-3 px-4 py-3 bg-cream-50">
+                <div class="min-w-0">
+                    <p id="viewer-title" class="text-sm font-bold text-burgundy-800 truncate"></p>
+                    <p id="viewer-grade" class="text-[11px] text-stone-500"></p>
+                </div>
+                <button type="button" id="viewer-close" onclick="closeViewer()" aria-label="إغلاق" class="shrink-0 w-9 h-9 rounded-full bg-white text-burgundy-800 font-bold border border-cream-300">✕</button>
+            </div>
+            <div id="viewer-stage" class="viewer-stage"></div>
         </div>
     </div>
 
@@ -182,59 +185,63 @@
             return node;
         }
 
-        function createImage(item) {
-            const button = el('button', 'block w-full aspect-video bg-stone-950 overflow-hidden');
-            button.type = 'button';
-            button.onclick = () => openImageLightbox(item.url, item.title);
-            const img = el('img', 'w-full h-full object-contain hover:scale-[1.02] transition');
-            img.src = item.url;
-            img.alt = item.title;
-            img.loading = 'lazy';
-            button.append(img);
-            return button;
+        // صورة مصغرة: من يوتيوب أو درايف أو من الملف نفسه
+        function thumbnailUrl(item) {
+            if (!item.embed) return item.url;
+            const youtube = item.url.match(/youtube-nocookie\.com\/embed\/([\w-]+)/);
+            if (youtube) return `https://i.ytimg.com/vi/${youtube[1]}/hqdefault.jpg`;
+            const drive = item.url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+            return drive ? `https://drive.google.com/thumbnail?id=${drive[1]}&sz=w640` : '';
         }
 
-        function createPlayer(item) {
-            const box = el('div', 'athar-player');
-            let player;
-            if (item.embed) {
-                player = document.createElement('iframe');
-                player.title = item.title;
-                player.loading = 'lazy';
-                player.allow = 'encrypted-media; fullscreen; picture-in-picture';
-                player.allowFullscreen = true;
-                player.referrerPolicy = 'strict-origin-when-cross-origin';
-            } else {
-                player = document.createElement('video');
-                player.controls = true;
-                player.playsInline = true;
-                player.preload = 'metadata';
+        function createThumbnail(item) {
+            if (item.kind === 'video' && !item.embed) {
+                const video = el('video', 'w-full h-full object-cover pointer-events-none');
+                video.muted = true;
+                video.playsInline = true;
+                video.preload = 'metadata';
+                video.src = `${item.url}#t=0.5`;
+                return video;
             }
-            player.src = item.url;
-            box.append(player);
-            return box;
+            const img = el('img', 'w-full h-full object-cover group-hover:scale-105 transition');
+            img.alt = '';
+            img.loading = 'lazy';
+            img.referrerPolicy = 'strict-origin-when-cross-origin';
+            img.onerror = () => img.remove();
+            img.src = thumbnailUrl(item);
+            return img;
         }
 
         function createCard(item) {
             const isVideo = item.kind === 'video';
-            const card = el('article', 'rounded-2xl border border-cream-300 bg-cream-50 overflow-hidden shadow-sm' + (isVideo ? ' md:col-span-2' : ''));
-            const info = el('div', 'p-4 flex items-center justify-between gap-2');
-            const text = el('div', 'min-w-0');
+            const card = el('button', 'group text-right rounded-2xl border border-cream-300 bg-cream-50 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col');
+            card.type = 'button';
+            card.onclick = () => openViewer(item, card);
+
+            const cover = el('span', 'relative block w-full aspect-video bg-stone-900 overflow-hidden');
+            cover.append(createThumbnail(item));
+            if (isVideo) {
+                const play = el('span', 'absolute inset-0 flex items-center justify-center pointer-events-none');
+                play.append(el('span', 'w-12 h-12 rounded-full bg-white/90 text-burgundy-800 flex items-center justify-center shadow text-lg', '▶'));
+                cover.append(play);
+            }
+
+            const info = el('span', 'p-3 flex items-center justify-between gap-2 w-full');
+            const text = el('span', 'block min-w-0');
             text.append(
-                el('h2', 'font-bold text-burgundy-800 text-sm truncate', item.title),
-                el('span', 'text-[11px] text-stone-500', item.grade));
-            info.append(text, el('span', 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-burgundy-100 text-burgundy-700 shrink-0', isVideo ? 'فيديو' : 'صورة'));
-            card.append(isVideo ? createPlayer(item) : createImage(item), info);
+                el('span', 'block font-bold text-burgundy-800 text-xs sm:text-sm truncate', item.title),
+                el('span', 'block text-[11px] text-stone-500', item.grade));
+            info.append(text, el('span', 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-burgundy-100 text-burgundy-700 shrink-0', isVideo ? 'فيديو' : 'صورة'));
+
+            card.append(cover, info);
             return card;
         }
 
         // ---------- العرض ----------
         function render(items, badgeText) {
-            // الفيديوهات أولاً بعرض كامل، ثم الصور في عمودين
-            const ordered = [...items.filter(i => i.kind === 'video'), ...items.filter(i => i.kind === 'image')];
-            $('athar-media-grid').replaceChildren(...ordered.map(createCard));
-            $('athar-media-grid').classList.toggle('hidden', !ordered.length);
-            $('athar-empty-state').classList.toggle('hidden', ordered.length > 0);
+            $('athar-media-grid').replaceChildren(...items.map(createCard));
+            $('athar-media-grid').classList.toggle('hidden', !items.length);
+            $('athar-empty-state').classList.toggle('hidden', items.length > 0);
             $('athar-status-badge').textContent = badgeText;
         }
 
@@ -252,20 +259,54 @@
             }
         }
 
-        // ---------- تكبير الصورة ----------
-        function openImageLightbox(url, title) {
-            $('lightbox-img').src = url;
-            $('lightbox-img').alt = title;
-            $('lightbox-caption').textContent = title;
-            $('image-lightbox-modal').classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
+        // ---------- حاوية العرض ----------
+        let openerCard = null;
+
+        function createViewerContent(item) {
+            if (item.embed) {
+                const frame = document.createElement('iframe');
+                frame.title = item.title;
+                frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+                frame.allowFullscreen = true;
+                frame.referrerPolicy = 'strict-origin-when-cross-origin';
+                frame.src = item.url;
+                return frame;
+            }
+            if (item.kind === 'video') {
+                const video = document.createElement('video');
+                video.controls = true;
+                video.autoplay = true;
+                video.playsInline = true;
+                video.src = item.url;
+                return video;
+            }
+            const img = document.createElement('img');
+            img.alt = item.title;
+            img.src = item.url;
+            return img;
         }
 
-        function closeImageLightbox() {
-            $('image-lightbox-modal').classList.add('hidden');
-            $('lightbox-img').removeAttribute('src');
-            document.body.classList.remove('overflow-hidden');
+        function openViewer(item, card) {
+            openerCard = card;
+            $('viewer-title').textContent = item.title;
+            $('viewer-grade').textContent = item.grade;
+            $('viewer-stage').replaceChildren(createViewerContent(item));
+            $('viewer').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            $('viewer-close').focus();
         }
+
+        function closeViewer() {
+            $('viewer').classList.add('hidden');
+            $('viewer-stage').replaceChildren(); // يوقف تشغيل الفيديو
+            document.body.classList.remove('overflow-hidden');
+            openerCard?.focus();
+        }
+
+        $('viewer').addEventListener('click', (e) => { if (e.target.id === 'viewer') closeViewer(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !$('viewer').classList.contains('hidden')) closeViewer();
+        });
 
         // ---------- التشغيل ----------
         if (typeof bootPage === 'function') bootPage('athar');
