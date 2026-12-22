@@ -481,6 +481,25 @@
     </div>
 
     <footer id="site-footer" class="bg-burgundy-800 text-cream-100 py-10 px-4 text-center"></footer>
+
+    <div id="services-footer-bar" class="bg-burgundy-950 text-cream-200 border-t border-burgundy-900 py-4 px-4 text-xs sm:text-sm">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+            <p class="font-medium">
+                جميع الحقوق محفوظة © <span id="services-footer-year">2026</span> | <strong class="text-gold-400">خدمات الإنترنت الشاملة</strong>
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <a href="https://khadamatshamila.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-burgundy-800 hover:bg-burgundy-700 text-cream-50 font-bold border border-burgundy-700 transition">
+                    <span>رابط الموقع</span>
+                    <span>↗</span>
+                </a>
+                <a href="https://wa.me/966508928219?text=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+                    <span>تواصل واتساب مباشر</span>
+                    <span>💬</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <script src="assets/app.js"></script>
     <script>
         const PLATFORM_SHARE_URL = 'https://scoolarbic.vercel.app';
@@ -488,6 +507,11 @@
 
         if (typeof bootPage === 'function') {
             bootPage('home');
+        }
+
+        const servicesYearEl = document.getElementById('services-footer-year');
+        if (servicesYearEl) {
+            servicesYearEl.textContent = String(new Date().getFullYear());
         }
 
         function enhanceHeaderMenuWithNafisAndShare() {
