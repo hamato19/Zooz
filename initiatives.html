@@ -186,7 +186,8 @@
                         grade,
                         type,
                         title: item.videoTitle || item.title || (kind === 'image' ? 'صورة مبادرة تربوية' : 'مبادرة تربوية'),
-                        url: item.url
+                        url: item.url,
+                        embed: item.embed === true
                     };
                 })
                 .filter(Boolean)
@@ -242,7 +243,11 @@
 
                 const title = escapeHtml(entry.title);
                 const url = escapeHtml(entry.url);
-                const mediaHtml = entry.kind === 'image'
+                const mediaHtml = entry.embed
+                    ? `<div class="bg-stone-950 aspect-video w-full">
+                           <iframe src="${url}" title="${title}" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full border-0"></iframe>
+                       </div>`
+                    : entry.kind === 'image'
                     ? `<button type="button" class="js-zoom bg-stone-950 aspect-video w-full block overflow-hidden">
                            <img src="${url}" alt="${title}" loading="lazy" class="w-full h-full object-contain hover:scale-[1.02] transition">
                        </button>`
