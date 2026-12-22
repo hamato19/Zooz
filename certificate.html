@@ -109,6 +109,14 @@
                         </div>
 
                         <div>
+                            <label for="cert-grade-input" class="block text-xs font-bold text-burgundy-800 mb-1.5">المرحلة الدراسية</label>
+                            <select id="cert-grade-input" onchange="updateCertificate()" class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-xs sm:text-sm text-burgundy-900">
+                                <option value="الثاني متوسط">الثاني متوسط</option>
+                                <option value="الثالث متوسط">الثالث متوسط</option>
+                            </select>
+                        </div>
+
+                        <div>
                             <label for="cert-type-input" class="block text-xs font-bold text-burgundy-800 mb-1.5">اختر نوع البطاقة</label>
                             <select id="cert-type-input" onchange="updateCertificate()" class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:outline-hidden focus:border-burgundy-500 text-xs sm:text-sm text-burgundy-900">
                                 <option value="excellence">شهادة تفوق (ممتاز: 46–60 درجة فقط)</option>
