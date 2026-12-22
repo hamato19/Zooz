@@ -40,6 +40,10 @@
             padding-bottom: env(safe-area-inset-bottom);
         }
 
+        .capturing #cert-media-slot video {
+            display: none !important;
+        }
+
         @media print {
             @page {
                 size: A4 landscape;
@@ -111,7 +115,7 @@
                         <option value="visitor">بطاقة ترحيب وتقدير لزيارة المنصة</option>
                     </select>
                 </div>
-                <div id="cert-eligibility-status" class="p-3.5 rounded-2xl bg-cream-100 border border-cream-300 text-burgundy-800 text-xs font-medium">
+                <div id="cert-eligibility-status" class="p-3.5 rounded-2xl bg-cream-100 border border-cream-300 text-burgundy-800 text-xs font-medium leading-relaxed">
                     تُمنح شهادة التفوق تلقائياً عند تحقيق تقدير (ممتاز: 46 إلى 60 درجة) في تحدي الإعراب.
                 </div>
                 <div class="p-3 rounded-2xl bg-cream-50 border border-cream-300 text-xs flex justify-between gap-2">
@@ -131,19 +135,21 @@
                         <div class="flex items-center justify-between text-[11px] sm:text-xs font-bold text-burgundy-600 border-b border-cream-200 pb-3">
                             <span>منصة إشراقة اللغة</span>
                             <span id="cert-score-badge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300"></span>
-                            <span>أ. زهراء الحسني</span>
+                            <span>مدرسة أنجال الثقافة بنات</span>
                         </div>
+                        <div class="text-xs font-bold text-gold-500 tracking-wide">✦ إشراقة اللغة والمبادرات التربوية ✦</div>
                         <h2 id="cert-title-display" class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-800">بطاقة ترحيب وتقدير</h2>
-                        <div id="cert-name-display" class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-700 py-1">المبدعة المتألقة</div>
+                        <p class="text-xs sm:text-sm text-stone-500">تُمنح بكل فخر واعتزاز إلى:</p>
+                        <div id="cert-name-display" class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-700 py-1">المبدعة المتألقة</div>
                         <div id="cert-grade-display" class="inline-block px-3.5 py-1 rounded-full bg-cream-100 text-burgundy-800 border border-cream-300 text-xs font-bold">الثاني متوسط</div>
                         <div id="cert-media-slot" class="hidden max-w-lg mx-auto rounded-2xl overflow-hidden border border-gold-400 bg-stone-950">
                             <video id="cert-video-player" controls playsinline muted crossorigin="anonymous" class="hidden w-full max-h-72 object-contain"></video>
                             <img id="cert-image-player" alt="وسيط مخصص" crossorigin="anonymous" class="hidden w-full max-h-72 object-contain">
                         </div>
-                        <p id="cert-body-display" class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-xl mx-auto"></p>
-                        <div class="pt-4 border-t border-cream-200 flex items-center justify-between text-xs text-stone-500">
+                        <p id="cert-body-display" class="text-sm sm:text-base text-stone-700 leading-relaxed max-w-xl mx-auto"></p>
+                        <div class="pt-4 border-t border-cream-200 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
                             <span>التاريخ: <strong id="cert-date-display" class="text-burgundy-800">1448 هـ</strong></span>
-                            <span>التوقيع: <strong class="font-serif text-burgundy-800">زهراء الحسني</strong></span>
+                            <span>إشراف وتوقيع: <strong class="font-serif text-burgundy-800">المعلمة زهراء الحسني</strong></span>
                         </div>
                     </div>
                 </div>
@@ -160,6 +166,186 @@
         const WORKER_MEDIA_ENDPOINT = "https://super-firefly-4f9b.m0508928219.workers.dev/media";
         let workerMapCache = null;
 
+        const CERTIFICATE_TEMPLATES = {
+            excellence: {
+                title: "شهادة تفوق وتميز لغوي",
+                body: (name, grade, scoreText) =>
+                    `تتقدم منصة إشراقة اللغة بخالص التهاني للطالبة المتألقة (${name}) — طالبات ${grade} — لحصولها على تقدير ممتاز ${scoreText} في تحدي الإعراب واللغويات، متمنين لها دوام السداد والرفعة في خدمة لغة الضاد.`
+            },
+            initiative: {
+                title: "شهادة مشاركة في المبادرات التربوية",
+                body: (name, grade) =>
+                    `تشهد منصة إشراقة اللغة بمشاركة (${name}) — ${grade} — الفاعلة والمثمرة في المبادرات والأنشطة اللغوية، تقديراً لروح المبادرة والإبداع والالتزام.`
+            },
+            gratitude: {
+                title: "بطاقة شكر وتقدير لولية أمر متميزة",
+                body: (name, grade) =>
+                    `تُعرب أسرة إشراقة اللغة عن بالغ امتنانها وتقديرها لولية الأمر الكريمة (${name}) — متابعة طالبات ${grade} — على حرصها الصادق وشراكتها التربوية الملهمة في دعم التفوق الدراسي.`
+            },
+            visitor: {
+                title: "بطاقة ترحيب وتقدير لزيارة المنصة",
+                body: (name, grade) =>
+                    `أهلاً وسهلاً بـ (${name}) في رحاب منصة إشراقة اللغة (${grade})؛ نثمّن حضوركِ الكريم واهتمامكِ بإثراء المحتوى التعليمي واللغوي.`
+            }
+        };
+
+        function readQuizResult() {
+            try {
+                const raw = localStorage.getItem("ishraqa_quiz_result");
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed.score === "number") {
+                        return {
+                            score: parsed.score,
+                            total: parsed.total || 60,
+                            eligible: parsed.score >= 46
+                        };
+                    }
+                }
+            } catch {}
+            const eligibleFlag = localStorage.getItem("excellence_eligible") === "true";
+            return { score: null, total: 60, eligible: eligibleFlag };
+        }
+
+        function showToastMessage(msg) {
+            if (typeof showToast === "function") {
+                showToast(msg);
+                return;
+            }
+            const el = document.getElementById("toast-notification");
+            const txt = document.getElementById("toast-message");
+            if (!el || !txt) return;
+            txt.textContent = msg;
+            el.classList.remove("translate-y-24", "opacity-0");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                el.classList.add("translate-y-24", "opacity-0");
+            }, 3000);
+        }
+
+        function syncCertificateContent() {
+            const nameInput = document.getElementById("cert-name-input");
+            const gradeSelect = document.getElementById("cert-grade-input");
+            const typeSelect = document.getElementById("cert-type-input");
+            const params = new URLSearchParams(window.location.search);
+            const quiz = readQuizResult();
+
+            if (params.get("mode") === "excellence" && typeSelect && !typeSelect.dataset.initialized) {
+                typeSelect.value = "excellence";
+                typeSelect.dataset.initialized = "1";
+            }
+
+            const name = (nameInput?.value || "").trim() || "المبدعة المتألقة";
+            const grade = gradeSelect?.value || "الثاني متوسط";
+            const type = typeSelect?.value || "visitor";
+
+            const eligibilityEl = document.getElementById("cert-eligibility-status");
+            const badgeEl = document.getElementById("cert-score-badge");
+
+            if (type === "excellence") {
+                if (quiz.eligible) {
+                    const scoreLabel = quiz.score !== null ? `(${quiz.score} / ${quiz.total})` : "(ممتاز)";
+                    if (eligibilityEl) {
+                        eligibilityEl.className = "p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold leading-relaxed";
+                        eligibilityEl.textContent = `مؤهلة لشهادة التفوق ${scoreLabel} — يمكنكِ اعتماد البطاقة أو تحميلها أو طباعتها.`;
+                    }
+                    if (badgeEl) {
+                        badgeEl.textContent = `ممتاز ${scoreLabel}`;
+                        badgeEl.classList.remove("hidden");
+                    }
+                } else {
+                    if (eligibilityEl) {
+                        eligibilityEl.className = "p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold leading-relaxed";
+                        eligibilityEl.textContent = "تنبيه: شهادة التفوق مخصصة لمن يحقق 46–60 درجة في تحدي الإعراب. يمكنكِ المعاينة أو اختيار بطاقة أخرى.";
+                    }
+                    if (badgeEl) badgeEl.classList.add("hidden");
+                }
+            } else {
+                if (eligibilityEl) {
+                    eligibilityEl.className = "p-3.5 rounded-2xl bg-cream-100 border border-cream-300 text-burgundy-800 text-xs font-medium leading-relaxed";
+                    eligibilityEl.textContent = "تُمنح شهادة التفوق تلقائياً عند تحقيق تقدير (ممتاز: 46 إلى 60 درجة) في تحدي الإعراب.";
+                }
+                if (badgeEl) badgeEl.classList.add("hidden");
+            }
+
+            const tpl = CERTIFICATE_TEMPLATES[type] || CERTIFICATE_TEMPLATES.visitor;
+            const scoreText = quiz.score !== null ? `(${quiz.score} من ${quiz.total})` : "";
+            document.getElementById("cert-title-display").textContent = tpl.title;
+            document.getElementById("cert-name-display").textContent = name;
+            document.getElementById("cert-grade-display").textContent = grade;
+            document.getElementById("cert-body-display").textContent = tpl.body(name, grade, scoreText);
+        }
+
+        if (typeof updateCertificate !== "function") {
+            window.updateCertificate = syncCertificateContent;
+        } else {
+            const prevUpdate = window.updateCertificate;
+            window.updateCertificate = function () {
+                prevUpdate();
+                syncCertificateContent();
+            };
+        }
+
+        function celebrateCertificate() {
+            syncCertificateContent();
+            if (typeof confetti === "function") {
+                confetti({ particleCount: 95, spread: 75, origin: { y: 0.6 } });
+            }
+            showToastMessage("تم اعتماد البطاقة بنجاح!");
+        }
+
+        function printCertificate() {
+            syncCertificateContent();
+            window.print();
+        }
+
+        async function downloadCertificateImage() {
+            syncCertificateContent();
+            const target = document.getElementById("certificate-preview");
+            const btn = document.getElementById("download-cert-btn");
+            if (!target || typeof html2canvas !== "function") {
+                showToastMessage("تعذر تهيئة أداة التصدير؛ يمكنكِ استخدام طباعة الشهادة.");
+                return;
+            }
+
+            const prevText = btn ? btn.textContent : "";
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "جاري التصدير...";
+            }
+
+            document.body.classList.add("capturing");
+            try {
+                const canvas = await html2canvas(target, {
+                    scale: 2,
+                    useCORS: true,
+                    allowTaint: false,
+                    backgroundColor: "#FDFBF7",
+                    logging: false
+                });
+                const url = canvas.toDataURL("image/png");
+                const link = document.createElement("a");
+                const rawName = (document.getElementById("cert-name-input")?.value || "certificate")
+                    .trim()
+                    .replace(/[^\u0600-\u06FF\w\-]+/g, "_");
+                link.download = `ishraqa-${rawName || "card"}.png`;
+                link.href = url;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                showToastMessage("تم تحميل البطاقة بصيغة PNG.");
+            } catch (err) {
+                console.warn("[cert-png]", err);
+                showToastMessage("تعذر تحميل الصورة بسبب قيود الوسائط؛ جرّبي طباعة الشهادة أو حفظها كـ PDF.");
+            } finally {
+                document.body.classList.remove("capturing");
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = prevText || "تحميل (PNG)";
+                }
+            }
+        }
+
         async function loadWorkerMap() {
             if (workerMapCache) return workerMapCache;
             try {
@@ -171,20 +357,11 @@
             return workerMapCache;
         }
 
-        function printCertificate() {
-            if (typeof updateCertificate === "function") updateCertificate();
-            const grade = document.getElementById("cert-grade-input")?.value || "";
-            const gradeDisplay = document.getElementById("cert-grade-display");
-            if (gradeDisplay && grade) gradeDisplay.textContent = grade;
-            window.print();
-        }
-
         async function handleMenuMediaChange() {
-            if (typeof updateCertificate === "function") updateCertificate();
+            syncCertificateContent();
             const grade = document.getElementById("cert-grade-input").value;
             const type = document.getElementById("cert-type-input").value;
             const key = `${grade}__${type}`;
-            document.getElementById("cert-grade-display").textContent = grade;
             document.getElementById("active-menu-badge").textContent = key;
 
             const map = await loadWorkerMap();
@@ -224,6 +401,7 @@
             if (typeof bootPage === "function") {
                 bootPage("certificate");
             }
+            syncCertificateContent();
             await handleMenuMediaChange();
             if (window.lucide) lucide.createIcons();
         });
