@@ -1,0 +1,7 @@
+name = "ishraqa-media-worker"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[[kv_namespaces]]
+binding = "MEDIA_KV"
+id = "ضع_معرف_KV_NAMESPACE_هنا"
