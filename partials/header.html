@@ -1,0 +1,43 @@
+<nav id="site-nav" aria-label="التنقل الرئيسي" class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex justify-between items-center gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 text-burgundy-800 font-serif font-bold text-lg sm:text-xl whitespace-nowrap shrink-0">
+            <span class="w-9 h-9 rounded-xl bg-burgundy-700 text-cream-50 flex items-center justify-center border border-gold-400/60 shadow-xs">ض</span>
+            <span>إشراقة اللغة</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-3 xl:gap-4 text-xs font-bold text-burgundy-800 flex-nowrap overflow-x-auto no-scrollbar">
+            <a href="index.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">الرئيسية</a>
+            <a href="quiz.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">تحدي الإعراب</a>
+            <a href="podcast.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">بودكاست لغتي</a>
+            <a href="initiatives.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">المبادرات</a>
+            <a href="gratitude.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">بصمة امتنان</a>
+            <a href="certificate.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">الشهادات</a>
+            <a href="evaluation.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">مؤشرات التميز</a>
+            <a href="nafis.html" class="hover:text-burgundy-600 transition whitespace-nowrap shrink-0">بنك نافس</a>
+        </div>
+
+        <div class="relative flex items-center gap-2 shrink-0">
+            <button type="button" id="app-menu-toggle" aria-label="فتح القائمة" aria-expanded="false" class="md:hidden inline-flex flex-col items-center justify-center gap-[5px] w-10 h-10 rounded-xl bg-cream-100 border border-cream-300">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div id="app-menu-dropdown" class="hidden absolute left-0 top-12 w-56 bg-white rounded-2xl shadow-xl border border-cream-200 py-2 z-50">
+                <a href="index.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">الرئيسية</a>
+                <a href="nafis.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">بنك أسئلة نافس</a>
+                <a href="quiz.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">تحدي الإعراب</a>
+                <a href="podcast.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">بودكاست لغتي</a>
+                <a href="initiatives.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">المبادرات التربوية</a>
+                <a href="gratitude.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">حائط بصمة امتنان</a>
+                <a href="certificate.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">الشهادات والبطاقات</a>
+                <a href="evaluation.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">مؤشرات التميز</a>
+                <div class="my-1 border-t border-cream-200"></div>
+                <button type="button" id="header-share-link-btn" onclick="openSocialShareModal()" class="w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-700 hover:bg-burgundy-50 flex items-center justify-between gap-2 transition">
+                    <span>مشاركة الرابط</span>
+                    <span>↗</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
