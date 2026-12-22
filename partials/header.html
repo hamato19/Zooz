@@ -18,13 +18,13 @@
 
         <div class="relative flex items-center gap-2 shrink-0">
             <!-- زر مشاركة الموقع (ظاهر في الديسكتوب والموبايل) -->
-            <button type="button" id="header-share-site-btn" onclick="sharePlatformSite()" aria-label="مشاركة رابط المنصة" class="inline-flex items-center gap-1.5 px-3 h-10 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 text-xs font-bold border border-gold-400/50 transition whitespace-nowrap shrink-0">
+            <button type="button" id="header-share-site-btn" data-share-trigger aria-label="مشاركة رابط المنصة" class="inline-flex items-center gap-1.5 px-3 h-10 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 text-xs font-bold border border-gold-400/50 transition whitespace-nowrap shrink-0 cursor-pointer">
                 <span>مشاركة</span>
                 <span aria-hidden="true">↗</span>
             </button>
 
             <!-- زر قائمة الموبايل -->
-            <button type="button" id="app-menu-toggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="app-menu-dropdown" class="md:hidden inline-flex flex-col items-center justify-center gap-[5px] w-10 h-10 rounded-xl bg-cream-100 border border-cream-300 text-burgundy-800">
+            <button type="button" id="app-menu-toggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="app-menu-dropdown" class="md:hidden inline-flex flex-col items-center justify-center gap-[5px] w-10 h-10 rounded-xl bg-cream-100 border border-cream-300 text-burgundy-800 cursor-pointer">
                 <span class="block w-[18px] h-[2px] bg-burgundy-800 rounded-full"></span>
                 <span class="block w-[18px] h-[2px] bg-burgundy-800 rounded-full"></span>
                 <span class="block w-[18px] h-[2px] bg-burgundy-800 rounded-full"></span>
@@ -41,7 +41,7 @@
                 <a href="certificate.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">الشهادات والبطاقات</a>
                 <a href="evaluation.html" class="block w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-800 hover:bg-cream-100 transition">مؤشرات التميز</a>
                 <div class="my-1 border-t border-cream-200"></div>
-                <button type="button" id="header-share-link-btn" onclick="sharePlatformSite()" class="w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-700 hover:bg-burgundy-50 flex items-center justify-between gap-2 transition">
+                <button type="button" id="header-share-link-btn" data-share-trigger class="w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold text-burgundy-700 hover:bg-burgundy-50 flex items-center justify-between gap-2 transition cursor-pointer">
                     <span>مشاركة رابط الموقع</span>
                     <span aria-hidden="true">↗</span>
                 </button>
@@ -50,15 +50,209 @@
     </div>
 </nav>
 
+<!-- نافذة مشاركة الموقع (تعمل على الكمبيوتر والجوال) -->
+<div id="site-share-modal" class="hidden fixed inset-0 z-[100] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="site-share-title">
+    <div class="bg-white rounded-3xl border border-cream-200 shadow-2xl w-full max-w-sm p-5 space-y-4 text-right">
+        <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+            <h2 id="site-share-title" class="font-serif text-lg font-bold text-burgundy-800">مشاركة منصة إشراقة اللغة</h2>
+            <button type="button" id="site-share-close" aria-label="إغلاق" class="w-8 h-8 rounded-lg bg-cream-100 text-burgundy-800 font-bold hover:bg-cream-200 cursor-pointer">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+            <a id="share-wa-link" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                <span>واتساب</span>
+            </a>
+            <a id="share-tg-link" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">
+                <span>تيليجرام</span>
+            </a>
+            <a id="share-x-link" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white transition">
+                <span>منصة X</span>
+            </a>
+            <button type="button" id="share-native-btn" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 transition cursor-pointer">
+                <span>مشاركة الجهاز</span>
+            </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <input type="text" id="share-url-input" readonly class="flex-1 px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-xs text-stone-700 select-all" dir="ltr">
+            <button type="button" id="share-copy-btn" class="px-4 py-2.5 rounded-xl bg-cream-200 hover:bg-cream-300 text-burgundy-800 text-xs font-bold shrink-0 cursor-pointer">نسخ</button>
+        </div>
+        <p id="share-feedback-msg" class="text-xs font-bold text-emerald-700 min-h-[1rem]"></p>
+    </div>
+</div>
+
 <script>
-    (function initHeaderControls() {
+    (function setupPlatformShareAndHeader() {
+        function getSharePayload() {
+            const url = (window.location.origin && window.location.origin !== 'null')
+                ? `${window.location.origin}/`
+                : window.location.href;
+            return {
+                title: 'إشراقة اللغة',
+                text: 'منصة إشراقة اللغة والمبادرات التربوية',
+                url
+            };
+        }
+
+        function notifyShare(msg) {
+            const feedback = document.getElementById('share-feedback-msg');
+            if (feedback) feedback.textContent = msg;
+            if (typeof window.showToast === 'function') {
+                window.showToast(msg);
+            }
+        }
+
+        async function copyShareUrl(url) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(url);
+                    notifyShare('تم نسخ رابط الموقع بنجاح.');
+                    return true;
+                } catch (_) {}
+            }
+            const input = document.getElementById('share-url-input');
+            if (input) {
+                input.focus();
+                input.select();
+                try {
+                    if (document.execCommand('copy')) {
+                        notifyShare('تم نسخ رابط الموقع بنجاح.');
+                        return true;
+                    }
+                } catch (_) {}
+            }
+            notifyShare('انسخ الرابط من الحقل الظاهر.');
+            return false;
+        }
+
+        function openShareModal() {
+            const payload = getSharePayload();
+            const encodedUrl = encodeURIComponent(payload.url);
+            const encodedText = encodeURIComponent(`${payload.title} — ${payload.text}`);
+
+            const modal = document.getElementById('site-share-modal');
+            const input = document.getElementById('share-url-input');
+            const wa = document.getElementById('share-wa-link');
+            const tg = document.getElementById('share-tg-link');
+            const x = document.getElementById('share-x-link');
+            const nativeBtn = document.getElementById('share-native-btn');
+            const feedback = document.getElementById('share-feedback-msg');
+
+            if (input) input.value = payload.url;
+            if (wa) wa.href = `https://wa.me/?text=${encodedText}%20${encodedUrl}`;
+            if (tg) tg.href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`;
+            if (x) x.href = `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
+            if (feedback) feedback.textContent = '';
+
+            if (nativeBtn) {
+                nativeBtn.classList.toggle('hidden', typeof navigator.share !== 'function');
+            }
+
+            if (modal) {
+                modal.classList.remove('hidden');
+            } else {
+                copyShareUrl(payload.url);
+            }
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('site-share-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        window.sharePlatformSite = async function () {
+            const payload = getSharePayload();
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+            if (isMobile && typeof navigator.share === 'function') {
+                try {
+                    await navigator.share(payload);
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            openShareModal();
+        };
+
+        window.openSocialShareModal = openShareModal;
+
+        if (!window.__ishraqaHeaderDelegated) {
+            window.__ishraqaHeaderDelegated = true;
+
+            document.addEventListener('click', async (e) => {
+                const shareBtn = e.target.closest('[data-share-trigger], #header-share-site-btn, #header-share-link-btn');
+                if (shareBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const dropdown = document.getElementById('app-menu-dropdown');
+                    const toggle = document.getElementById('app-menu-toggle');
+                    if (dropdown) dropdown.classList.add('hidden');
+                    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+                    await window.sharePlatformSite();
+                    return;
+                }
+
+                if (e.target.closest('#site-share-close') || e.target.id === 'site-share-modal') {
+                    closeShareModal();
+                    return;
+                }
+
+                if (e.target.closest('#share-copy-btn')) {
+                    const input = document.getElementById('share-url-input');
+                    await copyShareUrl((input && input.value) || getSharePayload().url);
+                    return;
+                }
+
+                if (e.target.closest('#share-native-btn')) {
+                    const payload = getSharePayload();
+                    if (typeof navigator.share === 'function') {
+                        try {
+                            await navigator.share(payload);
+                            closeShareModal();
+                        } catch (err) {
+                            if (!err || err.name !== 'AbortError') {
+                                await copyShareUrl(payload.url);
+                            }
+                        }
+                    } else {
+                        await copyShareUrl(payload.url);
+                    }
+                    return;
+                }
+
+                const toggle = document.getElementById('app-menu-toggle');
+                const dropdown = document.getElementById('app-menu-dropdown');
+                if (toggle && toggle.contains(e.target)) {
+                    e.stopPropagation();
+                    if (typeof window.toggleAppDropdown === 'function') {
+                        window.toggleAppDropdown();
+                    } else if (dropdown) {
+                        const willOpen = dropdown.classList.contains('hidden');
+                        dropdown.classList.toggle('hidden', !willOpen);
+                        toggle.setAttribute('aria-expanded', String(willOpen));
+                    }
+                    return;
+                }
+
+                if (dropdown && !dropdown.classList.contains('hidden') && !dropdown.contains(e.target)) {
+                    dropdown.classList.add('hidden');
+                    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeShareModal();
+                    const dropdown = document.getElementById('app-menu-dropdown');
+                    const toggle = document.getElementById('app-menu-toggle');
+                    if (dropdown) dropdown.classList.add('hidden');
+                    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
         const nav = document.getElementById('site-nav');
-        const toggle = document.getElementById('app-menu-toggle');
-        const dropdown = document.getElementById('app-menu-dropdown');
-
-        if (nav && !nav.dataset.headerBound) {
-            nav.dataset.headerBound = '1';
-
+        if (nav) {
             const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
             nav.querySelectorAll('a[href]').forEach((link) => {
                 const href = (link.getAttribute('href') || '').split('?')[0].toLowerCase();
@@ -66,71 +260,6 @@
                     link.classList.add('text-burgundy-600', 'underline', 'decoration-gold-400', 'decoration-2', 'underline-offset-8');
                 }
             });
-
-            const closeDropdown = () => {
-                if (!dropdown) return;
-                dropdown.classList.add('hidden');
-                if (toggle) toggle.setAttribute('aria-expanded', 'false');
-            };
-
-            if (toggle && dropdown) {
-                toggle.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    if (typeof window.toggleAppDropdown === 'function') {
-                        window.toggleAppDropdown();
-                        return;
-                    }
-                    const willOpen = dropdown.classList.contains('hidden');
-                    dropdown.classList.toggle('hidden', !willOpen);
-                    toggle.setAttribute('aria-expanded', String(willOpen));
-                });
-
-                document.addEventListener('click', (e) => {
-                    if (!dropdown.classList.contains('hidden') && !dropdown.contains(e.target) && !toggle.contains(e.target)) {
-                        closeDropdown();
-                    }
-                });
-
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape') closeDropdown();
-                });
-            }
-        }
-
-        if (typeof window.sharePlatformSite !== 'function') {
-            window.sharePlatformSite = async function () {
-                const shareUrl = window.location.origin ? `${window.location.origin}/` : window.location.href;
-                const shareData = {
-                    title: 'إشراقة اللغة',
-                    text: 'منصة إشراقة اللغة والمبادرات التربوية',
-                    url: shareUrl
-                };
-
-                if (typeof window.openSocialShareModal === 'function') {
-                    window.openSocialShareModal();
-                    return;
-                }
-
-                if (navigator.share) {
-                    try {
-                        await navigator.share(shareData);
-                        return;
-                    } catch (err) {
-                        if (err && err.name === 'AbortError') return;
-                    }
-                }
-
-                try {
-                    await navigator.clipboard.writeText(shareUrl);
-                    if (typeof window.showToast === 'function') {
-                        window.showToast('تم نسخ رابط الموقع بنجاح!');
-                    } else {
-                        alert('تم نسخ رابط الموقع: ' + shareUrl);
-                    }
-                } catch {
-                    prompt('انسخ رابط الموقع:', shareUrl);
-                }
-            };
         }
     })();
 </script>
