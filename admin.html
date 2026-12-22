@@ -60,14 +60,6 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <section class="lg:col-span-6 bg-white border border-cream-200 rounded-3xl p-6 space-y-4 shadow-sm">
                 <div>
-                    <label for="admin-grade" class="block text-xs font-bold text-burgundy-800 mb-1">المرحلة الدراسية</label>
-                    <select id="admin-grade" onchange="loadFormForKey()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
-                        <option value="الثاني متوسط">الثاني متوسط</option>
-                        <option value="الثالث متوسط">الثالث متوسط</option>
-                    </select>
-                </div>
-
-                <div>
                     <label for="admin-type" class="block text-xs font-bold text-burgundy-800 mb-1">نوع البطاقة</label>
                     <select id="admin-type" onchange="loadFormForKey()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
                         <option value="excellence">شهادة تفوق (ممتاز: 46–60 درجة فقط)</option>
@@ -78,21 +70,14 @@
                 </div>
 
                 <div>
-                    <label for="admin-kind" class="block text-xs font-bold text-burgundy-800 mb-1">نوع الوسيط</label>
-                    <select id="admin-kind" onchange="updateAdminPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
-                        <option value="video">فيديو (MP4 / WebM)</option>
-                        <option value="image">صورة (PNG / JPG / WebP)</option>
-                    </select>
-                </div>
-
-                <div>
                     <label for="admin-video-title" class="block text-xs font-bold text-burgundy-800 mb-1">عنوان الفيديو</label>
                     <input type="text" id="admin-video-title" placeholder="مثال: رسالة تهنئة لطالبات التفوق" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
                 </div>
 
                 <div>
-                    <label for="admin-url" class="block text-xs font-bold text-burgundy-800 mb-1">رابط الفيديو أو الصورة المباشر</label>
-                    <input type="url" id="admin-url" oninput="updateAdminPreview()" placeholder="https://cdn.example.com/video.mp4" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
+                    <label for="admin-file" class="block text-xs font-bold text-burgundy-800 mb-1">رفع صورة أو مقطع فيديو من الجهاز</label>
+                    <input type="file" id="admin-file" accept="image/*,video/mp4,video/webm,video/quicktime" onchange="handleDeviceFileChange(event)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm file:ml-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-burgundy-700 file:text-cream-50 file:text-xs file:font-bold hover:file:bg-burgundy-800">
+                    <p id="admin-file-meta" class="text-[11px] text-stone-500 mt-1 min-h-[1rem]"></p>
                 </div>
 
                 <div class="flex gap-2 pt-2">
@@ -127,6 +112,9 @@
         let sessionSecret = "";
         let mediaMapCache = {};
         let lockInterval = null;
+        let selectedFile = null;
+        let selectedKind = "video";
+        let previewObjectUrl = "";
 
         function normalizeBaseUrl(raw) {
             return String(raw || "").trim().replace(/\/+$/, "");
@@ -138,9 +126,14 @@
         }
 
         function getAdminKey() {
-            const g = document.getElementById("admin-grade").value;
-            const t = document.getElementById("admin-type").value;
-            return `${g}__${t}`;
+            return document.getElementById("admin-type").value;
+        }
+
+        function revokePreviewObjectUrl() {
+            if (previewObjectUrl) {
+                URL.revokeObjectURL(previewObjectUrl);
+                previewObjectUrl = "";
+            }
         }
 
         function getRemainingLockSeconds() {
@@ -242,6 +235,8 @@
         function lockAdmin() {
             sessionSecret = "";
             mediaMapCache = {};
+            selectedFile = null;
+            revokePreviewObjectUrl();
             document.getElementById("auth-secret").value = "";
             document.getElementById("admin-json-output").value = "";
             document.getElementById("admin-shell").classList.add("hidden");
@@ -257,19 +252,43 @@
             loadFormForKey();
         }
 
+        function handleDeviceFileChange(event) {
+            const file = event.target.files && event.target.files[0] ? event.target.files[0] : null;
+            const metaEl = document.getElementById("admin-file-meta");
+
+            revokePreviewObjectUrl();
+            selectedFile = file;
+
+            if (!file) {
+                metaEl.textContent = "";
+                loadFormForKey();
+                return;
+            }
+
+            selectedKind = file.type.startsWith("image/") ? "image" : "video";
+            previewObjectUrl = URL.createObjectURL(file);
+            const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+            metaEl.textContent = `الملف المحدد: ${file.name} (${selectedKind === "image" ? "صورة" : "فيديو"} • ${sizeMb} MB)`;
+            updateAdminPreview(previewObjectUrl, selectedKind);
+        }
+
         function loadFormForKey() {
             const key = getAdminKey();
             document.getElementById("admin-key-label").textContent = key;
+
+            selectedFile = null;
+            revokePreviewObjectUrl();
+            const fileInput = document.getElementById("admin-file");
+            if (fileInput) fileInput.value = "";
+            document.getElementById("admin-file-meta").textContent = "";
+
             const item = mediaMapCache[key];
-            document.getElementById("admin-kind").value = item?.kind || "video";
+            selectedKind = item?.kind === "image" ? "image" : "video";
             document.getElementById("admin-video-title").value = item?.videoTitle || item?.title || "";
-            document.getElementById("admin-url").value = item?.url || "";
-            updateAdminPreview();
+            updateAdminPreview(item?.url || "", selectedKind);
         }
 
-        function updateAdminPreview() {
-            const kind = document.getElementById("admin-kind").value;
-            const url = document.getElementById("admin-url").value.trim();
+        function updateAdminPreview(url = "", kind = selectedKind) {
             const video = document.getElementById("admin-preview-video");
             const img = document.getElementById("admin-preview-image");
             const empty = document.getElementById("admin-preview-empty");
@@ -281,30 +300,78 @@
             img.classList.add("hidden");
             empty.classList.add("hidden");
 
-            if (!url) {
+            const cleanUrl = String(url || "").trim();
+            if (!cleanUrl) {
                 empty.classList.remove("hidden");
                 return;
             }
-            if (kind === "video") {
-                video.src = url;
+            if (kind === "image") {
+                img.src = cleanUrl;
+                img.classList.remove("hidden");
+            } else {
+                video.src = cleanUrl;
                 video.classList.remove("hidden");
                 video.load();
-            } else {
-                img.src = url;
-                img.classList.remove("hidden");
             }
+        }
+
+        async function uploadSelectedFileToWorker(workerUrl, key, file) {
+            const formData = new FormData();
+            formData.append("file", file);
+            formData.append("key", key);
+            formData.append("kind", selectedKind);
+
+            const uploadRes = await fetch(`${workerUrl}/upload`, {
+                method: "POST",
+                headers: { Authorization: `Bearer ${sessionSecret}` },
+                body: formData
+            });
+
+            if (uploadRes.ok) {
+                const uploaded = await uploadRes.json();
+                return uploaded.url || uploaded.fileUrl || "";
+            }
+
+            // بديل في حال كان الـ Worker يقبل الرفع عبر PUT /media أو /files
+            const fallbackRes = await fetch(`${workerUrl}/media/upload?key=${encodeURIComponent(key)}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": file.type || "application/octet-stream",
+                    Authorization: `Bearer ${sessionSecret}`
+                },
+                body: file
+            });
+
+            if (!fallbackRes.ok) {
+                throw new Error("upload_failed");
+            }
+            const fallbackData = await fallbackRes.json();
+            return fallbackData.url || fallbackData.fileUrl || "";
         }
 
         async function saveMapping() {
             const workerUrl = getWorkerBaseUrl();
             const key = getAdminKey();
-            const kind = document.getElementById("admin-kind").value;
             const videoTitle = document.getElementById("admin-video-title").value.trim();
-            const url = document.getElementById("admin-url").value.trim();
             const statusEl = document.getElementById("admin-status");
+            const existingItem = mediaMapCache[key];
 
-            if (!url) {
-                statusEl.textContent = "أدخل رابطاً مباشراً أولاً.";
+            let finalUrl = existingItem?.url || "";
+            let finalKind = existingItem?.kind || selectedKind;
+
+            if (selectedFile) {
+                statusEl.textContent = "جاري رفع الملف من الجهاز إلى Worker...";
+                try {
+                    finalUrl = await uploadSelectedFileToWorker(workerUrl, key, selectedFile);
+                    finalKind = selectedKind;
+                } catch {
+                    statusEl.textContent = "فشل رفع الملف من الجهاز (تأكد من مسار الرفع في Worker).";
+                    return;
+                }
+            }
+
+            if (!finalUrl) {
+                statusEl.textContent = "اختر صورة أو مقطع فيديو من الجهاز أولاً.";
                 return;
             }
 
@@ -314,7 +381,7 @@
                     "Content-Type": "application/json",
                     Authorization: `Bearer ${sessionSecret}`
                 },
-                body: JSON.stringify({ key, kind, videoTitle, title: videoTitle, url })
+                body: JSON.stringify({ key, kind: finalKind, videoTitle, title: videoTitle, url: finalUrl })
             });
 
             if (!res.ok) {
@@ -324,6 +391,11 @@
             const data = await res.json();
             mediaMapCache = data.map || mediaMapCache;
             document.getElementById("admin-json-output").value = JSON.stringify(mediaMapCache, null, 2);
+            selectedFile = null;
+            revokePreviewObjectUrl();
+            document.getElementById("admin-file").value = "";
+            document.getElementById("admin-file-meta").textContent = "";
+            updateAdminPreview(finalUrl, finalKind);
             statusEl.textContent = `تم الحفظ في Worker للمفتاح: ${key}`;
         }
 
