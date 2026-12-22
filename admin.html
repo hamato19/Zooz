@@ -28,21 +28,18 @@
             <div class="text-center space-y-1">
                 <span class="inline-block text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">Cloudflare Worker Auth</span>
                 <h1 class="font-serif text-2xl font-bold text-burgundy-800">تسجيل دخول الأدمن</h1>
-                <p class="text-xs text-stone-600">يتم التحقق من كلمة السر على الخادم دون تخزينها في الكود.</p>
+                <p class="text-xs text-stone-600">أدخل كلمة المرور فقط. بعد 3 محاولات خاطئة يُغلق الحقل مؤقتاً.</p>
             </div>
 
             <form onsubmit="unlockWithWorker(event)" class="space-y-4">
                 <div>
-                    <label for="auth-worker-url" class="block text-xs font-bold text-burgundy-800 mb-1">رابط Worker</label>
-                    <input type="url" id="auth-worker-url" required placeholder="https://ishraqa-media-worker.xxx.workers.dev" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm" dir="ltr">
+                    <label for="auth-secret" class="block text-xs font-bold text-burgundy-800 mb-1">كلمة المرور</label>
+                    <input type="password" id="auth-secret" required autocomplete="current-password" placeholder="أدخل كلمة المرور..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed">
                 </div>
-                <div>
-                    <label for="auth-secret" class="block text-xs font-bold text-burgundy-800 mb-1">كلمة السر (ADMIN_SECRET)</label>
-                    <input type="password" id="auth-secret" required autocomplete="current-password" placeholder="أدخل كلمة السر..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm">
-                </div>
-                <button type="submit" class="w-full bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl text-sm font-bold">دخول</button>
+                <button type="submit" id="auth-submit-btn" class="w-full bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 py-3 rounded-xl text-sm font-bold disabled:bg-stone-400 disabled:cursor-not-allowed">دخول</button>
             </form>
 
+            <p id="auth-lock-timer" class="text-xs font-bold text-amber-800 text-center min-h-[1.25rem]"></p>
             <p id="auth-error" class="text-xs font-bold text-rose-700 text-center min-h-[1.25rem]"></p>
         </div>
     </div>
@@ -118,12 +115,26 @@
     </div>
 
     <script>
+        // ضع رابط الـ Worker الخاص بك هنا مرة واحدة
+        const DEFAULT_WORKER_URL = "https://ishraqa-media-worker.YOUR-SUBDOMAIN.workers.dev";
         const WORKER_URL_KEY = "ishraqa_worker_url_v1";
+
+        const MAX_ATTEMPTS = 3;
+        const LOCK_DURATION_MS = 60 * 1000; // 60 ثانية
+        const FAIL_COUNT_KEY = "ishraqa_admin_fail_count_v1";
+        const LOCK_UNTIL_KEY = "ishraqa_admin_lock_until_v1";
+
         let sessionSecret = "";
         let mediaMapCache = {};
+        let lockInterval = null;
 
         function normalizeBaseUrl(raw) {
             return String(raw || "").trim().replace(/\/+$/, "");
+        }
+
+        function getWorkerBaseUrl() {
+            const saved = normalizeBaseUrl(localStorage.getItem(WORKER_URL_KEY));
+            return saved || normalizeBaseUrl(DEFAULT_WORKER_URL);
         }
 
         function getAdminKey() {
@@ -132,34 +143,99 @@
             return `${g}__${t}`;
         }
 
+        function getRemainingLockSeconds() {
+            const until = Number(localStorage.getItem(LOCK_UNTIL_KEY) || 0);
+            const diff = until - Date.now();
+            return diff > 0 ? Math.ceil(diff / 1000) : 0;
+        }
+
+        function updateLockStateUI() {
+            const input = document.getElementById("auth-secret");
+            const btn = document.getElementById("auth-submit-btn");
+            const timerEl = document.getElementById("auth-lock-timer");
+            const remaining = getRemainingLockSeconds();
+
+            if (remaining > 0) {
+                input.disabled = true;
+                input.value = "";
+                btn.disabled = true;
+                timerEl.textContent = `تم إغلاق حقل كلمة المرور بعد 3 محاولات خاطئة. أعد المحاولة بعد ${remaining} ثانية.`;
+                if (!lockInterval) {
+                    lockInterval = setInterval(() => {
+                        const sec = getRemainingLockSeconds();
+                        if (sec <= 0) {
+                            clearInterval(lockInterval);
+                            lockInterval = null;
+                            updateLockStateUI();
+                        } else {
+                            timerEl.textContent = `تم إغلاق حقل كلمة المرور بعد 3 محاولات خاطئة. أعد المحاولة بعد ${sec} ثانية.`;
+                        }
+                    }, 1000);
+                }
+            } else {
+                input.disabled = false;
+                btn.disabled = false;
+                timerEl.textContent = "";
+            }
+        }
+
+        function recordFailedAttempt() {
+            const count = Number(localStorage.getItem(FAIL_COUNT_KEY) || 0) + 1;
+            if (count >= MAX_ATTEMPTS) {
+                localStorage.setItem(FAIL_COUNT_KEY, "0");
+                localStorage.setItem(LOCK_UNTIL_KEY, String(Date.now() + LOCK_DURATION_MS));
+                updateLockStateUI();
+                return true;
+            }
+            localStorage.setItem(FAIL_COUNT_KEY, String(count));
+            return false;
+        }
+
+        function clearFailedAttempts() {
+            localStorage.removeItem(FAIL_COUNT_KEY);
+            localStorage.removeItem(LOCK_UNTIL_KEY);
+            updateLockStateUI();
+        }
+
         async function unlockWithWorker(event) {
             event.preventDefault();
-            const workerUrl = normalizeBaseUrl(document.getElementById("auth-worker-url").value);
+            if (getRemainingLockSeconds() > 0) {
+                updateLockStateUI();
+                return;
+            }
+
+            const workerUrl = getWorkerBaseUrl();
             const secret = document.getElementById("auth-secret").value.trim();
             const errEl = document.getElementById("auth-error");
             errEl.textContent = "";
 
             try {
-                // اختبار الاعتماد عبر طلب DELETE لمفتاح غير موجود أو GET ثم تحقق فعلي
                 const checkRes = await fetch(`${workerUrl}/media?key=__auth_check__`, {
                     method: "DELETE",
                     headers: { Authorization: `Bearer ${secret}` }
                 });
+
                 if (checkRes.status === 401) {
-                    errEl.textContent = "كلمة السر غير صحيحة.";
+                    const lockedNow = recordFailedAttempt();
+                    const left = Math.max(0, MAX_ATTEMPTS - Number(localStorage.getItem(FAIL_COUNT_KEY) || 0));
+                    errEl.textContent = lockedNow
+                        ? "تم إغلاق حقل كلمة المرور."
+                        : `كلمة المرور غير صحيحة (المحاولات المتبقية: ${left}).`;
                     return;
                 }
+
                 if (!checkRes.ok) {
-                    errEl.textContent = "تعذر الاتصال بالـ Worker.";
+                    errEl.textContent = "تعذر التحقق من الخادم.";
                     return;
                 }
+
+                clearFailedAttempts();
                 sessionSecret = secret;
-                localStorage.setItem(WORKER_URL_KEY, workerUrl);
                 document.getElementById("admin-auth-gate").classList.add("hidden");
                 document.getElementById("admin-shell").classList.remove("hidden");
                 await refreshFromWorker();
             } catch {
-                errEl.textContent = "تحقق من رابط الـ Worker وإعدادات CORS.";
+                errEl.textContent = "تعذر الاتصال بالخادم.";
             }
         }
 
@@ -170,10 +246,11 @@
             document.getElementById("admin-json-output").value = "";
             document.getElementById("admin-shell").classList.add("hidden");
             document.getElementById("admin-auth-gate").classList.remove("hidden");
+            updateLockStateUI();
         }
 
         async function refreshFromWorker() {
-            const workerUrl = normalizeBaseUrl(localStorage.getItem(WORKER_URL_KEY));
+            const workerUrl = getWorkerBaseUrl();
             const res = await fetch(`${workerUrl}/media`, { cache: "no-store" });
             mediaMapCache = res.ok ? await res.json() : {};
             document.getElementById("admin-json-output").value = JSON.stringify(mediaMapCache, null, 2);
@@ -219,7 +296,7 @@
         }
 
         async function saveMapping() {
-            const workerUrl = normalizeBaseUrl(localStorage.getItem(WORKER_URL_KEY));
+            const workerUrl = getWorkerBaseUrl();
             const key = getAdminKey();
             const kind = document.getElementById("admin-kind").value;
             const videoTitle = document.getElementById("admin-video-title").value.trim();
@@ -251,7 +328,7 @@
         }
 
         async function deleteMapping() {
-            const workerUrl = normalizeBaseUrl(localStorage.getItem(WORKER_URL_KEY));
+            const workerUrl = getWorkerBaseUrl();
             const key = getAdminKey();
             const res = await fetch(`${workerUrl}/media?key=${encodeURIComponent(key)}`, {
                 method: "DELETE",
@@ -267,7 +344,7 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            document.getElementById("auth-worker-url").value = localStorage.getItem(WORKER_URL_KEY) || "";
+            updateLockStateUI();
         });
     </script>
 </body>
