@@ -7,6 +7,8 @@ const STORAGE_KEYS = {
 
 const QUESTION_POINTS = 5;
 
+const BRAND_DAD_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><defs><linearGradient id="dadBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#88293D"/><stop offset="100%" stop-color="#541423"/></linearGradient><linearGradient id="dadGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E6C65C"/><stop offset="100%" stop-color="#C59B27"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#dadBg)" stroke="#D4AF37" stroke-width="2.5"/><text x="32" y="44" text-anchor="middle" fill="#FDFBF7" font-family="Amiri, Georgia, serif" font-size="35" font-weight="700">ض</text><circle cx="46" cy="17" r="4" fill="url(#dadGold)"/></svg>`;
+
 const QUIZ_QUESTIONS = [
     {
         category: 'المهارة: الفاعل وعلامة رفعه',
@@ -395,8 +397,8 @@ function renderSharedShell(activePage) {
             <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex justify-between items-center h-16 gap-2">
                     <a href="index.html" class="flex items-center gap-3 group shrink-0">
-                        <div class="w-10 h-10 rounded-xl bg-burgundy-700 text-cream-50 flex items-center justify-center font-serif text-xl font-bold shadow-sm group-hover:bg-burgundy-800 transition">
-                            ض
+                        <div class="w-10 h-10 rounded-xl overflow-hidden shadow-sm group-hover:scale-105 transition">
+                            ${BRAND_DAD_ICON_SVG}
                         </div>
                         <div>
                             <span class="block font-bold text-burgundy-800 text-base sm:text-lg leading-tight">إشراقة اللغة</span>
@@ -444,8 +446,8 @@ function renderSharedShell(activePage) {
     if (footerEl) {
         footerEl.innerHTML = `
             <div class="max-w-4xl mx-auto">
-                <div class="w-12 h-12 rounded-2xl bg-cream-50 text-burgundy-800 flex items-center justify-center font-serif text-2xl font-bold mx-auto mb-4">
-                    ض
+                <div class="w-12 h-12 rounded-2xl overflow-hidden mx-auto mb-4 shadow-md">
+                    ${BRAND_DAD_ICON_SVG}
                 </div>
                 <h2 class="font-serif text-xl sm:text-2xl font-bold text-cream-50 mb-2">إشراقة اللغة والمبادرات التربوية</h2>
                 <p class="text-cream-200 text-sm mb-6">إعداد وتصميم: المعلمة زهراء الحسني — معلمة اللغة العربية للمرحلة المتوسطة</p>
