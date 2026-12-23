@@ -123,6 +123,32 @@
                 display: block !important;
             }
         }
+
+        /* ===== تصغير بطاقات الحلقات وزاوية الطالبات ===== */
+        #podcast-episodes-grid article { padding: 12px; gap: 8px; }
+        #podcast-episodes-grid article h2 { font-size: 1.1rem; line-height: 1.6; }
+        #podcast-episodes-grid article h2 + p { font-size: .75rem; margin-top: 2px; }
+        #podcast-episodes-grid audio { height: 36px; }
+        #podcast-episodes-grid details { padding: 6px 10px; font-size: .75rem; }
+        .studio { padding: 20px 12px 22px; border-radius: 22px; }
+        .studio-mic { width: 46px; height: 46px; font-size: 1.3rem; margin-bottom: 0; box-shadow: 0 0 0 6px rgba(212,175,55,.18); }
+        .studio h2 { font-size: 1.45rem; margin-top: 10px; }
+        .studio-sub { margin-bottom: 16px; font-size: .78rem; }
+        #student-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+        .episode { padding: 12px; border-radius: 16px; }
+        .episode-title { font-size: 1.1rem; line-height: 1.6; }
+        .player { margin-top: 8px; gap: 8px; }
+        .player button { width: 36px; height: 36px; font-size: .8rem; }
+        .wave { height: 18px; padding-top: 8px; }
+        .wave i { max-height: 18px; }
+        .upload-box { margin-top: 18px; padding: 14px; }
+        .upload-box label { margin-bottom: 8px; }
+        .upload-box input:not([type=checkbox]), .upload-box select { padding: 7px 10px; }
+        .upload-box button { min-height: 40px; }
+        @media (min-width: 640px) {
+            .upload-box { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; align-items: end; }
+            .upload-box h3, .upload-box .consent, .upload-box button, #upload-status { grid-column: 1 / -1; }
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-800 bg-cream-50">
@@ -144,7 +170,7 @@
                 <p class="text-stone-600 text-xs sm:text-base mt-2 max-w-2xl mx-auto leading-relaxed">استمعي إلى الحلقات الصوتية مباشرة داخل الصفحة بإشراف الأستاذة زهراء الحسني</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-8" id="podcast-episodes-grid"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8 items-start" id="podcast-episodes-grid"></div>
 
             <div class="studio">
                 <div class="studio-mic" aria-hidden="true">🎙️</div>
