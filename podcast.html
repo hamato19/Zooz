@@ -55,6 +55,39 @@
             word-break: break-word;
         }
 
+        /* ===== زاوية الطالبات ===== */
+        .studio { position: relative; overflow: hidden; border-radius: 30px; padding: 34px 16px 40px; color: #F9F5EE; border: 2px solid #C59B27;
+            background: radial-gradient(ellipse 80% 55% at 50% 0%, #8a2a40 0%, #541423 55%, #2c0810 100%);
+            box-shadow: 0 26px 50px -24px rgba(44,8,16,.75); }
+        .studio-mic { width: 74px; height: 74px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; font-size: 2rem;
+            background: linear-gradient(160deg, #f7e7a8, #d4af37 55%, #8a6a12); box-shadow: 0 0 0 8px rgba(212,175,55,.18), 0 0 0 18px rgba(212,175,55,.08); }
+        .studio h2 { font-family: 'Amiri', serif; font-size: 2rem; font-weight: 700; text-align: center; margin-top: 18px; line-height: 1.6; }
+        .studio-sub { text-align: center; font-size: .85rem; color: #E5D5BC; margin-bottom: 26px; }
+        #student-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+        .episode { width: 100%; max-width: 330px; min-width: 0; background: #FDFBF7; color: #3D0D18; border-radius: 20px; padding: 18px; overflow-wrap: anywhere;
+            box-shadow: 0 14px 28px -14px rgba(0,0,0,.7); border-top: 5px solid #D4AF37; }
+        .episode-grade { display: inline-block; font-size: .7rem; font-weight: 800; background: #FCE7EB; color: #6D1D2F; border-radius: 999px; padding: 2px 10px; }
+        .episode-title { font-family: 'Amiri', serif; font-size: 1.35rem; font-weight: 700; line-height: 1.7; margin-top: 6px; }
+        .episode-name { font-size: .8rem; color: #57534e; }
+        .player { display: flex; align-items: center; gap: 10px; margin-top: 14px; direction: ltr; }
+        .player button { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; background: #6D1D2F; color: #FDFBF7; font-size: 1rem; }
+        .player input[type=range] { flex: 1; min-width: 0; accent-color: #C59B27; }
+        .player span { flex: none; font-size: .72rem; color: #57534e; min-width: 34px; text-align: center; }
+        .wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 26px; margin-top: 12px; }
+        .wave i { width: 4px; height: var(--h); border-radius: 4px; background: #D4AF37; opacity: .55; }
+        .episode.playing .wave i { opacity: 1; animation: beat .9s ease-in-out infinite alternate; animation-delay: var(--d); }
+        @keyframes beat { from { transform: scaleY(.35); } to { transform: scaleY(1.15); } }
+        @media (prefers-reduced-motion: reduce) { .episode.playing .wave i { animation: none; } }
+        .studio-note { width: 100%; text-align: center; color: #F1E8D9; font-size: .95rem; padding: 14px 0; }
+        .upload-box { max-width: 640px; margin: 30px auto 0; background: #FDFBF7; color: #3D0D18; border-radius: 22px; padding: 20px; }
+        .upload-box h3 { font-weight: 800; color: #541423; margin-bottom: 12px; }
+        .upload-box label { display: block; font-size: .75rem; font-weight: 800; color: #541423; margin-bottom: 10px; }
+        .upload-box input:not([type=checkbox]), .upload-box select { display: block; width: 100%; margin-top: 5px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E5D5BC; background: #fff; font-weight: 400; }
+        .upload-box .consent { display: flex; gap: 8px; align-items: flex-start; font-weight: 700; }
+        .upload-box button { width: 100%; min-height: 46px; border: 0; border-radius: 12px; background: #6D1D2F; color: #FDFBF7; font-weight: 800; cursor: pointer; }
+        .upload-box button:disabled { background: #a8a29e; cursor: wait; }
+        #upload-status { text-align: center; font-weight: 800; font-size: .85rem; min-height: 1.25rem; margin-top: 10px; }
+
         @media (max-width: 767.98px) {
             #app-menu-toggle {
                 display: inline-flex !important;
@@ -100,7 +133,40 @@
                 <p class="text-stone-600 text-xs sm:text-base mt-2 max-w-2xl mx-auto leading-relaxed">استمعي إلى الحلقات الصوتية مباشرة داخل الصفحة بإشراف الأستاذة زهراء الحسني</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6" id="podcast-episodes-grid"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-8" id="podcast-episodes-grid"></div>
+
+            <div class="studio">
+                <div class="studio-mic" aria-hidden="true">🎙️</div>
+                <h2>زاوية الطالبات</h2>
+                <p class="studio-sub">بودكاست من صنعكنّ… أصواتكنّ تستحق أن تُسمع</p>
+                <div id="student-list"></div>
+
+                <form class="upload-box" id="upload-form" onsubmit="sendPodcast(event)">
+                    <h3>شاركي بحلقتكِ</h3>
+                    <label>عنوان الحلقة
+                        <input type="text" id="pod-title" maxlength="100" required placeholder="مثال: جمال لغتنا">
+                    </label>
+                    <label>اسم الطالبة
+                        <input type="text" id="pod-name" maxlength="60" required placeholder="الاسم الأول يكفي">
+                    </label>
+                    <label>الصف
+                        <select id="pod-grade">
+                            <option>الأول متوسط</option>
+                            <option>الثاني متوسط</option>
+                            <option>الثالث متوسط</option>
+                        </select>
+                    </label>
+                    <label>الملف الصوتي (mp3 أو m4a أو wav أو ogg، حتى 15MB)
+                        <input type="file" id="pod-file" accept="audio/*,.m4a,.mp3,.ogg,.opus,.wav,.aac" required>
+                    </label>
+                    <label class="consent">
+                        <input type="checkbox" id="pod-consent" required>
+                        <span>ولي أمري موافق على نشر صوتي واسمي في المنصة</span>
+                    </label>
+                    <button type="submit" id="pod-submit">إرسال للمراجعة</button>
+                    <p id="upload-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
         </div>
     </section>
 
@@ -110,7 +176,112 @@
     <script src="assets/layout-loader.js"></script>
     <script src="assets/app.js"></script>
     <script>
+        const WORKER = "https://super-firefly-4f9b.m0508928219.workers.dev";
+        const MAX_BYTES = 15 * 1024 * 1024;
+
+        function node(tag, className, text) {
+            const n = document.createElement(tag);
+            if (className) n.className = className;
+            if (text !== undefined) n.textContent = text;
+            return n;
+        }
+
+        const clock = (s) => Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '--:--';
+
+        function episodeCard(item) {
+            const card = node('article', 'episode');
+            const audio = new Audio();
+            audio.preload = 'none';
+            audio.src = item.url;
+            audio.className = 'student-audio';
+
+            const wave = node('div', 'wave');
+            wave.setAttribute('aria-hidden', 'true');
+            for (let i = 0; i < 28; i++) {
+                const bar = node('i');
+                bar.style.setProperty('--h', `${6 + ((i * 7 + item.id * 5) % 19)}px`);
+                bar.style.setProperty('--d', `${(i % 7) * -0.13}s`);
+                wave.append(bar);
+            }
+
+            const player = node('div', 'player');
+            const play = node('button', '', '▶');
+            play.type = 'button';
+            play.setAttribute('aria-label', `تشغيل ${item.title}`);
+            const seek = node('input');
+            seek.type = 'range'; seek.min = 0; seek.max = 100; seek.value = 0;
+            seek.setAttribute('aria-label', 'موضع التشغيل');
+            const time = node('span', '', '0:00');
+
+            play.onclick = () => audio.paused ? audio.play().catch(() => { time.textContent = 'تعذر'; }) : audio.pause();
+            audio.onplay = () => {
+                document.querySelectorAll('.student-audio').forEach((other) => { if (other !== audio) other.pause(); });
+                card.classList.add('playing'); play.textContent = '❚❚';
+            };
+            audio.onpause = () => { card.classList.remove('playing'); play.textContent = '▶'; };
+            audio.ontimeupdate = () => {
+                time.textContent = clock(audio.currentTime);
+                if (Number.isFinite(audio.duration) && audio.duration) seek.value = audio.currentTime / audio.duration * 100;
+            };
+            seek.oninput = () => { if (Number.isFinite(audio.duration)) audio.currentTime = seek.value / 100 * audio.duration; };
+
+            player.append(play, seek, time);
+            card.append(
+                node('span', 'episode-grade', item.grade),
+                node('p', 'episode-title', item.title),
+                node('p', 'episode-name', `بصوت: ${item.name}`),
+                wave, player, audio
+            );
+            return card;
+        }
+
+        async function loadStudentEpisodes() {
+            const box = document.getElementById('student-list');
+            try {
+                const res = await fetch(`${WORKER}/podcasts`, { cache: 'no-store' });
+                if (!res.ok) throw new Error();
+                const items = await res.json();
+                box.replaceChildren(...(items.length ? items.map(episodeCard) : [node('p', 'studio-note', 'كوني صاحبة أول حلقة 🎧')]));
+            } catch {
+                box.replaceChildren(node('p', 'studio-note', 'تعذر تحميل الحلقات حالياً.'));
+            }
+        }
+
+        async function sendPodcast(event) {
+            event.preventDefault();
+            const status = document.getElementById('upload-status');
+            const say = (text, color) => { status.textContent = text; status.style.color = color || '#047857'; };
+            const file = document.getElementById('pod-file').files[0];
+            if (!file) return say('اختاري الملف الصوتي.', '#be123c');
+            if (file.size > MAX_BYTES) return say('الملف أكبر من 15MB.', '#be123c');
+            const query = new URLSearchParams({
+                title: document.getElementById('pod-title').value.trim(),
+                name: document.getElementById('pod-name').value.trim(),
+                grade: document.getElementById('pod-grade').value,
+                consent: document.getElementById('pod-consent').checked ? '1' : '0'
+            });
+            const button = document.getElementById('pod-submit');
+            button.disabled = true;
+            say('جاري الرفع، لا تغلقي الصفحة...', '#541423');
+            try {
+                const res = await fetch(`${WORKER}/podcasts?${query}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/octet-stream' },
+                    body: file
+                });
+                const data = await res.json();
+                if (!res.ok) return say(data.error || 'تعذر الرفع.', '#be123c');
+                document.getElementById('upload-form').reset();
+                say('وصلت حلقتكِ 🌸 ستُنشر بعد أن تستمع إليها المعلمة.');
+            } catch {
+                say('تعذر الاتصال، حاولي مرة أخرى.', '#be123c');
+            } finally {
+                button.disabled = false;
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', async () => {
+            loadStudentEpisodes();
             if (typeof loadPlatformLayout === 'function') {
                 await loadPlatformLayout();
             }
