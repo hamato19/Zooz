@@ -1,324 +1,231 @@
-const LAYOUT_PARTIALS = {
-    header: 'partials/header.html',
-    footer: 'partials/footer.html'
+/* assets/app.js — منصة إشراقة اللغة */
+
+const STORAGE_KEYS = {
+    gratitudeCount: 'ishraqa_gratitude_count_v1',
+    gratitudeItems: 'ishraqa_gratitude_items_v1'
 };
 
-async function fetchPartialHtml(url) {
-    const cacheBustUrl = `${url}${url.includes('?') ? '&' : '?'}v=${Date.now()}`;
-    const res = await fetch(cacheBustUrl, { cache: 'no-store' });
-    if (!res.ok) {
-        throw new Error(`HTTP ${res.status} while loading ${url}`);
+const PODCAST_EPISODES = [
+    {
+        id: 'ep1',
+        number: 'الحلقة 1',
+        category: 'بلاغة',
+        title: 'إشراقة البداية في لغتنا الجميلة',
+        duration: '08:15',
+        audioSrc: 'audio/audio-ep1.mp3',
+        summary: 'مدخل صوتي حول جماليات العربية وأثرها في بناء التعبير الواضح.',
+        transcript: 'نستهل رحلتنا في إذاعة لغتي بالحديث عن قيمة الكلمة ودقة اختيارها في الكتابة والإلقاء.'
+    },
+    {
+        id: 'ep2',
+        number: 'الحلقة 2',
+        category: 'نحو',
+        title: 'جماليات النحو والإعراب بلا تعقيد',
+        duration: '10:05',
+        audioSrc: 'audio/audio-ep2.mp3',
+        summary: 'قراءة تطبيقية مبسطة لفهم المعنى عبر العلامات الإعرابية.',
+        transcript: 'الإعراب ليس غاية جافة، بل أداة تكشف المعنى وتضبط العلاقة بين أجزاء الجملة.'
+    },
+    {
+        id: 'ep3',
+        number: 'الحلقة 3',
+        category: 'بلاغة',
+        title: 'أسرار البيان والصور الشعرية',
+        duration: '09:40',
+        audioSrc: 'audio/audio-ep3.mp3',
+        summary: 'توقف سريع عند التشبيه والاستعارة في النصوص المدرسية.',
+        transcript: 'الصورة البلاغية تقرّب الفكرة المجردة إلى الذهن وتمنح النص إيقاعاً مؤثراً.'
+    },
+    {
+        id: 'ep4',
+        number: 'الحلقة 4',
+        category: 'أدب',
+        title: 'أثر القراءة والإلقاء في الثقة اللغوية',
+        duration: '11:20',
+        audioSrc: 'audio/audio-ep4.mp3',
+        summary: 'إرشادات عملية للتدريب على مخارج الحروف والوقف الصحيح.',
+        transcript: 'الوقفة المناسبة ونبرة الصوت الهادئة تحوّلان النص المكتوب إلى تجربة مسموعة حية.'
     }
-    return res.text();
+];
+
+function showToast(message) {
+    const box = document.getElementById('toast-notification');
+    const text = document.getElementById('toast-message');
+    if (!box || !text) return;
+
+    text.textContent = message;
+    box.classList.remove('translate-y-24', 'opacity-0');
+    clearTimeout(window.__ishraqaToastTimer);
+    window.__ishraqaToastTimer = setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+    }, 2600);
 }
 
-function executeSlotScripts(container) {
-    if (!container) return;
-    container.querySelectorAll('script').forEach((oldScript) => {
-        const newScript = document.createElement('script');
-        Array.from(oldScript.attributes).forEach((attr) => {
-            newScript.setAttribute(attr.name, attr.value);
-        });
-        newScript.textContent = oldScript.textContent;
-        oldScript.parentNode.replaceChild(newScript, oldScript);
+function getCounterValue() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEYS.gratitudeCount);
+        const parsed = Number.parseInt(raw || '142', 10);
+        return Number.isFinite(parsed) && parsed >= 142 ? parsed : 142;
+    } catch (_) {
+        return 142;
+    }
+}
+
+function updateCounterDisplay(value) {
+    const safeVal = Number.isFinite(value) ? value : getCounterValue();
+    try {
+        localStorage.setItem(STORAGE_KEYS.gratitudeCount, String(safeVal));
+    } catch (_) {}
+
+    document.querySelectorAll('[data-gratitude-counter], #gratitude-counter').forEach((el) => {
+        el.textContent = String(safeVal);
     });
 }
 
-function getPlatformShareData() {
-    const url = (window.location.origin && window.location.origin !== 'null')
-        ? `${window.location.origin}/`
-        : window.location.href;
-    return {
-        title: 'إشراقة اللغة',
-        text: 'منصة إشراقة اللغة والمبادرات التربوية',
-        url
-    };
+function setDynamicDates() {
+    const now = new Date();
+    const formatted = now.toLocaleDateString('ar-SA', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+    document.querySelectorAll('[data-dynamic-date]').forEach((el) => {
+        el.textContent = formatted;
+    });
 }
 
-function ensureShareModal() {
-    let modal = document.getElementById('site-share-modal');
-    if (modal) return modal;
+function toggleAppDropdown(forceClose = false) {
+    const dropdown = document.getElementById('app-menu-dropdown');
+    const toggle = document.getElementById('app-menu-toggle');
+    if (!dropdown) return;
 
-    modal = document.createElement('div');
-    modal.id = 'site-share-modal';
-    modal.className = 'hidden fixed inset-0 z-[9999] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.innerHTML = `
-        <div class="bg-white rounded-3xl border border-cream-200 shadow-2xl w-full max-w-sm p-5 space-y-4 text-right" dir="rtl">
-            <div class="flex items-center justify-between border-b border-cream-200 pb-3">
-                <h2 class="font-serif text-lg font-bold text-burgundy-800">مشاركة منصة إشراقة اللغة</h2>
-                <button type="button" id="site-share-close" aria-label="إغلاق" class="w-8 h-8 rounded-lg bg-cream-100 text-burgundy-800 font-bold hover:bg-cream-200 cursor-pointer">✕</button>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
-                <a id="share-wa-link" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition">واتساب</a>
-                <a id="share-tg-link" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">تيليجرام</a>
-                <a id="share-x-link" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white transition">منصة X</a>
-                <button type="button" id="share-native-btn" class="flex items-center justify-center py-3 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-cream-50 transition cursor-pointer">مشاركة الجهاز</button>
-            </div>
-            <div class="flex items-center gap-2">
-                <input type="text" id="share-url-input" readonly class="flex-1 px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-xs text-stone-700 select-all" dir="ltr">
-                <button type="button" id="share-copy-btn" class="px-4 py-2.5 rounded-xl bg-cream-200 hover:bg-cream-300 text-burgundy-800 text-xs font-bold shrink-0 cursor-pointer">نسخ</button>
-            </div>
-            <p id="share-feedback-msg" class="text-xs font-bold text-emerald-700 min-h-[1rem]"></p>
-        </div>
-    `;
-    document.body.appendChild(modal);
-    return modal;
-}
-
-async function copyShareLink(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-        try {
-            await navigator.clipboard.writeText(text);
-            return true;
-        } catch (_) {}
+    const shouldClose = forceClose === true || !dropdown.classList.contains('hidden');
+    dropdown.classList.toggle('hidden', shouldClose);
+    if (toggle) {
+        toggle.setAttribute('aria-expanded', String(!shouldClose));
     }
-    const input = document.getElementById('share-url-input');
-    if (input) {
-        input.focus();
-        input.select();
-        try {
-            return document.execCommand('copy');
-        } catch (_) {}
-    }
-    return false;
 }
 
-function openShareModal() {
-    const data = getPlatformShareData();
-    const encodedUrl = encodeURIComponent(data.url);
-    const encodedText = encodeURIComponent(`${data.title} — ${data.text}`);
-    const modal = ensureShareModal();
-
-    const input = modal.querySelector('#share-url-input');
-    const wa = modal.querySelector('#share-wa-link');
-    const tg = modal.querySelector('#share-tg-link');
-    const x = modal.querySelector('#share-x-link');
-    const nativeBtn = modal.querySelector('#share-native-btn');
-    const feedback = modal.querySelector('#share-feedback-msg');
-
-    if (input) input.value = data.url;
-    if (wa) wa.href = `https://wa.me/?text=${encodedText}%20${encodedUrl}`;
-    if (tg) tg.href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`;
-    if (x) x.href = `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
-    if (feedback) feedback.textContent = '';
-    if (nativeBtn) nativeBtn.classList.toggle('hidden', typeof navigator.share !== 'function');
-
-    modal.classList.remove('hidden');
-}
-
-function closeShareModal() {
-    const modal = document.getElementById('site-share-modal');
-    if (modal) modal.classList.add('hidden');
-}
-
-async function sharePlatformSite() {
-    const data = getPlatformShareData();
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-
-    if (isMobile && typeof navigator.share === 'function') {
-        try {
-            await navigator.share(data);
-            return;
-        } catch (err) {
-            if (err && err.name === 'AbortError') return;
-        }
+function renderSharedShell(activePage = null) {
+    const nav = document.getElementById('site-nav');
+    if (nav && !nav.dataset.shellRendered) {
+        nav.dataset.shellRendered = '1';
+        nav.innerHTML = `
+            <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+                <a href="index.html" class="flex items-center gap-2.5 font-serif text-lg sm:text-xl font-bold text-burgundy-800">
+                    <span class="w-9 h-9 rounded-xl bg-burgundy-700 text-cream-50 flex items-center justify-center border border-gold-400">ض</span>
+                    <span>إشراقة اللغة</span>
+                </a>
+                <div class="flex items-center gap-2">
+                    <a href="podcast.html" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold ${activePage === 'podcast' ? 'bg-burgundy-700 text-cream-50' : 'text-burgundy-800 hover:bg-cream-200'}">البودكاست</a>
+                    <button type="button" data-share-trigger class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-cream-200 text-burgundy-800 hover:bg-cream-300 cursor-pointer">مشاركة</button>
+                </div>
+            </div>
+        `;
     }
 
-    openShareModal();
+    const footer = document.getElementById('site-footer');
+    if (footer && !footer.dataset.shellRendered) {
+        footer.dataset.shellRendered = '1';
+        const year = new Date().getFullYear();
+        footer.innerHTML = `
+            <div class="max-w-6xl mx-auto space-y-2 text-xs sm:text-sm">
+                <p class="font-serif text-base font-bold text-gold-400">منصة إشراقة اللغة — بإشراف الأستاذة زهراء الحسني</p>
+                <p class="text-cream-200/80">© <span id="footer-year">${year}</span> جميع الحقوق محفوظة</p>
+            </div>
+        `;
+    }
 }
 
-function bindHeaderShareEvents() {
-    window.sharePlatformSite = sharePlatformSite;
-    window.openSocialShareModal = openShareModal;
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 
-    if (window.__layoutShareBound === '1') return;
-    window.__layoutShareBound = '1';
+function renderPodcastEpisodes() {
+    const grid = document.getElementById('podcast-episodes-grid');
+    if (!grid) return;
 
-    document.addEventListener('click', async (e) => {
-        const trigger = e.target.closest('#header-share-site-btn, #header-share-link-btn, [data-share-trigger]');
-        if (trigger) {
-            e.preventDefault();
-            e.stopPropagation();
+    grid.innerHTML = PODCAST_EPISODES.map((ep) => `
+        <article class="bg-cream-100 border border-cream-300 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col gap-4" data-category="${escapeHtml(ep.category)}">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-burgundy-700 bg-burgundy-100 px-3 py-1 rounded-full">${escapeHtml(ep.number)} · ${escapeHtml(ep.category)}</span>
+                <span class="text-xs font-medium text-stone-500">${escapeHtml(ep.duration)}</span>
+            </div>
 
-            const dropdown = document.getElementById('app-menu-dropdown');
-            const toggle = document.getElementById('app-menu-toggle');
-            if (dropdown) dropdown.classList.add('hidden');
-            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+            <div>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 leading-snug">${escapeHtml(ep.title)}</h2>
+                <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">${escapeHtml(ep.summary)}</p>
+            </div>
 
-            await sharePlatformSite();
-            return;
-        }
+            <audio controls preload="metadata" src="${escapeHtml(ep.audioSrc)}" class="w-full rounded-xl">
+                متصفحك لا يدعم تشغيل الملفات الصوتية.
+            </audio>
 
-        const modal = document.getElementById('site-share-modal');
-        if (!modal || modal.classList.contains('hidden')) return;
+            <details class="bg-cream-50 border border-cream-200 rounded-xl p-3 text-xs sm:text-sm text-stone-700">
+                <summary class="font-bold text-burgundy-700 cursor-pointer select-none">نص الحلقة المختصر</summary>
+                <p class="mt-2 leading-relaxed">${escapeHtml(ep.transcript)}</p>
+            </details>
 
-        if (e.target.closest('#site-share-close') || e.target === modal) {
-            closeShareModal();
-            return;
-        }
+            <div class="flex items-center justify-between gap-2 pt-1">
+                <a href="${escapeHtml(ep.audioSrc)}" download class="text-xs font-bold text-burgundy-700 hover:text-burgundy-800 underline underline-offset-4">
+                    تحميل الحلقة
+                </a>
+                <button type="button" data-copy-ep="${escapeHtml(ep.audioSrc)}" class="text-xs font-bold bg-cream-200 hover:bg-cream-300 text-burgundy-800 px-3 py-1.5 rounded-xl transition cursor-pointer">
+                    نسخ رابط الصوت
+                </button>
+            </div>
+        </article>
+    `).join('');
 
-        if (e.target.closest('#share-copy-btn')) {
-            const url = modal.querySelector('#share-url-input')?.value || getPlatformShareData().url;
-            const ok = await copyShareLink(url);
-            const msg = ok ? 'تم نسخ رابط الموقع بنجاح.' : 'انسخ الرابط من الحقل أعلاه.';
-            const feedback = modal.querySelector('#share-feedback-msg');
-            if (feedback) feedback.textContent = msg;
-            if (typeof window.showToast === 'function') window.showToast(msg);
-            return;
-        }
+    if (grid.dataset.podcastBound === '1') return;
+    grid.dataset.podcastBound = '1';
 
-        if (e.target.closest('#share-native-btn')) {
-            const data = getPlatformShareData();
-            if (typeof navigator.share === 'function') {
-                try {
-                    await navigator.share(data);
-                    closeShareModal();
-                } catch (err) {
-                    if (!err || err.name !== 'AbortError') {
-                        const ok = await copyShareLink(data.url);
-                        const feedback = modal.querySelector('#share-feedback-msg');
-                        if (feedback) feedback.textContent = ok ? 'تم نسخ رابط الموقع بنجاح.' : 'انسخ الرابط من الحقل أعلاه.';
-                    }
-                }
+    grid.addEventListener('play', (e) => {
+        const currentAudio = e.target;
+        if (!(currentAudio instanceof HTMLAudioElement)) return;
+        grid.querySelectorAll('audio').forEach((audio) => {
+            if (audio !== currentAudio && !audio.paused) {
+                audio.pause();
             }
-        }
+        });
     }, true);
 
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeShareModal();
-    });
-}
-
-function bindHeaderMenuEvents() {
-    const toggle = document.getElementById('app-menu-toggle');
-    const dropdown = document.getElementById('app-menu-dropdown');
-    if (!toggle || !dropdown || toggle.dataset.layoutBound === '1') return;
-
-    toggle.dataset.layoutBound = '1';
-
-    toggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (typeof toggleAppDropdown === 'function') {
-            toggleAppDropdown();
-            return;
-        }
-        const isOpen = !dropdown.classList.contains('hidden');
-        dropdown.classList.toggle('hidden', isOpen);
-        toggle.setAttribute('aria-expanded', String(!isOpen));
-    });
-
-    document.addEventListener('click', (e) => {
-        if (!dropdown.classList.contains('hidden') && !dropdown.contains(e.target) && !toggle.contains(e.target)) {
-            if (typeof toggleAppDropdown === 'function') {
-                toggleAppDropdown(true);
-            } else {
-                dropdown.classList.add('hidden');
-                toggle.setAttribute('aria-expanded', 'false');
-            }
-        }
-    });
-}
-
-function highlightActiveNavLink() {
-    const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    document.querySelectorAll('#site-nav a[href]').forEach((link) => {
-        const href = (link.getAttribute('href') || '').split('?')[0].toLowerCase();
-        const isActive = href === currentFile;
-        link.classList.toggle('text-burgundy-500', isActive);
-        link.classList.toggle('underline', isActive);
-        link.classList.toggle('decoration-gold-400', isActive);
-        link.classList.toggle('decoration-2', isActive);
-        link.classList.toggle('underline-offset-8', isActive);
-    });
-}
-
-function ensureFallbackSlots(slotId, fallbackId, tagName, classes) {
-    const slot = document.getElementById(slotId);
-    if (!slot) return null;
-    let fallback = document.getElementById(fallbackId);
-    if (!fallback) {
-        fallback = document.createElement(tagName);
-        fallback.id = fallbackId;
-        if (classes) fallback.className = classes;
-        slot.appendChild(fallback);
-    }
-    return fallback;
-}
-
-async function loadPlatformLayout(options = {}) {
-    const activePage = options.activePage || null;
-    const headerSlot = document.getElementById('header-slot');
-    const footerSlot = document.getElementById('footer-slot');
-
-    let headerLoaded = false;
-    let footerLoaded = false;
-
-    if (headerSlot) {
+    grid.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-copy-ep]');
+        if (!btn) return;
+        const relSrc = btn.getAttribute('data-copy-ep') || '';
+        const fullUrl = new URL(relSrc, window.location.href).href;
         try {
-            const html = await fetchPartialHtml(LAYOUT_PARTIALS.header);
-            headerSlot.innerHTML = html;
-            executeSlotScripts(headerSlot);
-            headerSlot.dataset.loaded = 'true';
-            headerLoaded = true;
-        } catch (err) {
-            headerSlot.dataset.loaded = 'false';
-            ensureFallbackSlots(
-                'header-slot',
-                'site-nav',
-                'nav',
-                'sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200'
-            );
-            console.warn('[layout-loader]', err);
+            await navigator.clipboard.writeText(fullUrl);
+            showToast('تم نسخ رابط الحلقة الصوتية.');
+        } catch (_) {
+            showToast(fullUrl);
         }
-    }
+    });
+}
 
-    if (footerSlot) {
-        try {
-            const html = await fetchPartialHtml(LAYOUT_PARTIALS.footer);
-            footerSlot.innerHTML = html;
-            executeSlotScripts(footerSlot);
-            footerSlot.dataset.loaded = 'true';
-            footerLoaded = true;
-        } catch (err) {
-            footerSlot.dataset.loaded = 'false';
-            ensureFallbackSlots(
-                'footer-slot',
-                'site-footer',
-                'footer',
-                'bg-burgundy-800 text-cream-100 py-10 px-4 text-center'
-            );
-            console.warn('[layout-loader]', err);
-        }
-    }
+function bootPage(pageName) {
+    setDynamicDates();
+    updateCounterDisplay(getCounterValue());
 
-    if ((!headerLoaded || !footerLoaded) && typeof renderSharedShell === 'function') {
-        renderSharedShell(activePage);
+    if (pageName === 'podcast') {
+        renderPodcastEpisodes();
     }
-
-    const yearEl = document.getElementById('services-footer-year') || document.getElementById('footer-year');
-    if (yearEl) {
-        yearEl.textContent = String(new Date().getFullYear());
-    }
-
-    if (typeof setDynamicDates === 'function') {
-        setDynamicDates();
-    }
-
-    if (typeof getCounterValue === 'function' && typeof updateCounterDisplay === 'function') {
-        updateCounterDisplay(getCounterValue());
-    }
-
-    bindHeaderMenuEvents();
-    bindHeaderShareEvents();
-    highlightActiveNavLink();
 
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
     }
-
-    return { headerLoaded, footerLoaded };
 }
 
-window.loadPlatformLayout = loadPlatformLayout;
+window.bootPage = bootPage;
+window.showToast = showToast;
+window.toggleAppDropdown = toggleAppDropdown;
+window.renderSharedShell = renderSharedShell;
+window.setDynamicDates = setDynamicDates;
+window.getCounterValue = getCounterValue;
+window.updateCounterDisplay = updateCounterDisplay;
