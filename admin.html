@@ -48,13 +48,23 @@
         <header class="bg-white border border-cream-200 rounded-3xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <span class="inline-block text-xs font-bold bg-burgundy-100 text-burgundy-700 px-3 py-1 rounded-full">قاعدة بيانات سحابية</span>
-                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mt-2">وسائط صفحة «أثرٌ يبقى»</h1>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mt-2">لوحة تحكم إشراقة اللغة</h1>
             </div>
             <div class="flex gap-2">
-                <button type="button" onclick="refreshList()" class="px-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold">تحديث</button>
+                <button type="button" onclick="refreshList(); refreshMessages()" class="px-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold">تحديث</button>
                 <button type="button" onclick="lockAdmin()" class="px-4 py-2.5 rounded-xl bg-stone-100 border border-stone-300 text-xs font-bold">قفل اللوحة</button>
             </div>
         </header>
+
+        <section class="bg-white border border-cream-200 rounded-3xl p-6 shadow-sm space-y-3">
+            <h2 class="font-bold text-burgundy-800">رسائل «بصمة امتنان» بانتظار المراجعة <span id="pending-count" class="inline-block text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">0</span></h2>
+            <p id="msg-status" class="text-xs font-bold text-burgundy-700 min-h-[1.25rem]"></p>
+            <div id="pending-list" class="grid sm:grid-cols-2 gap-3"></div>
+            <details class="border-t border-cream-200 pt-3">
+                <summary class="cursor-pointer text-sm font-bold text-burgundy-800">المنشورة على الحائط (<span id="approved-count">0</span>)</summary>
+                <div id="approved-list" class="grid sm:grid-cols-2 gap-3 mt-3"></div>
+            </details>
+        </section>
 
         <section class="bg-white border border-cream-200 rounded-3xl p-6 shadow-sm space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
@@ -111,7 +121,7 @@
                 $("auth-secret").value = "";
                 $("admin-auth-gate").classList.add("hidden");
                 $("admin-shell").classList.remove("hidden");
-                await refreshList();
+                await Promise.all([refreshList(), refreshMessages()]);
             } catch {
                 err.textContent = "تعذر الاتصال بالخادم.";
             }
@@ -120,6 +130,8 @@
         function lockAdmin() {
             secret = "";
             $("media-list").replaceChildren();
+            $("pending-list").replaceChildren();
+            $("approved-list").replaceChildren();
             $("admin-shell").classList.add("hidden");
             $("admin-auth-gate").classList.remove("hidden");
         }
@@ -160,6 +172,58 @@
             } catch {
                 list.replaceChildren(el("p", "text-xs text-rose-700", "تعذر تحميل القائمة."));
             }
+        }
+
+        async function refreshMessages() {
+            if (!secret) return;
+            try {
+                const res = await fetch(`${WORKER}/gratitude/admin`, { headers: authHeader(), cache: "no-store" });
+                if (!res.ok) throw new Error();
+                const items = await res.json();
+                for (const [status, listId, countId, empty] of [
+                    ["pending", "pending-list", "pending-count", "لا توجد رسائل بانتظار المراجعة."],
+                    ["approved", "approved-list", "approved-count", "لا توجد رسائل منشورة."]
+                ]) {
+                    const rows = items.filter((m) => m.status === status);
+                    $(countId).textContent = rows.length;
+                    $(listId).replaceChildren(...(rows.length ? rows.map(messageCard) : [el("p", "text-xs text-stone-500", empty)]));
+                }
+            } catch {
+                $("msg-status").textContent = "تعذر تحميل الرسائل.";
+            }
+        }
+
+        function messageCard(item) {
+            const card = el("article", "rounded-2xl border border-cream-300 bg-cream-50 p-3 space-y-2 break-words");
+            const actions = el("div", "flex gap-2");
+            const button = (label, style, run) => {
+                const b = el("button", `flex-1 py-2 rounded-xl border text-xs font-bold ${style}`, label);
+                b.type = "button";
+                b.onclick = run;
+                actions.append(b);
+            };
+            if (item.status === "pending") {
+                button("اعتماد ونشر", "bg-emerald-50 text-emerald-800 border-emerald-200", () => moderate(item, "approve"));
+            }
+            button("حذف", "bg-rose-50 text-rose-700 border-rose-200", () => moderate(item, "delete"));
+            card.append(
+                el("p", "text-sm text-burgundy-900 leading-relaxed whitespace-pre-line", item.message),
+                el("p", "text-[11px] text-stone-500", `${item.name || "بدون اسم"} • ${item.role} • ${new Date(item.created_at).toLocaleString("ar-SA")}`),
+                actions
+            );
+            return card;
+        }
+
+        async function moderate(item, action) {
+            if (action === "delete" && !confirm("حذف الرسالة نهائياً؟")) return;
+            const path = action === "approve" ? "gratitude/approve" : "gratitude";
+            try {
+                const res = await fetch(`${WORKER}/${path}?id=${item.id}`, { method: action === "approve" ? "POST" : "DELETE", headers: authHeader() });
+                $("msg-status").textContent = res.ok ? (action === "approve" ? "تم النشر على الحائط." : "تم الحذف.") : "تعذر تنفيذ الطلب.";
+            } catch {
+                $("msg-status").textContent = "تعذر الاتصال بالخادم.";
+            }
+            await refreshMessages();
         }
 
         async function uploadFiles() {
