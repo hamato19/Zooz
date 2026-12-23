@@ -55,7 +55,8 @@
             isolation: isolate;
             position: relative;
             border-radius: 14px;
-            padding: 30px 14px 46px;
+            padding: 30px 14px 90px;
+            min-height: 460px;
             /* إضاءة علوية وأطراف معتمة فوق نسيج الطوب */
             background:
                 radial-gradient(ellipse 75% 55% at 50% 0%, rgba(255,236,196,.38), transparent 70%),
@@ -84,7 +85,7 @@
         .wall-title::before { right: 14px; }
         .wall-title::after { left: 14px; }
 
-        #gratitude-cards-container { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 48px 26px; padding: 4px 6px 0; }
+        #gratitude-cards-container { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 46px 34px; padding: 4px 6px 0; }
         #gratitude-cards-container article {
             position: relative;
             width: 100%;
@@ -92,7 +93,7 @@
             min-width: 0;
             padding: 34px 22px 18px;
             text-align: center;
-            background: radial-gradient(ellipse 85% 60% at 50% 0%, #fffef8 0%, transparent 75%), var(--paper, #F6EEDD);
+            background: var(--paper, #FDFBF7);
             color: #3D0D18;
             border-radius: 6px 6px 18px 18px;
             box-shadow: 0 2px 3px rgba(0,0,0,.35), 6px 16px 22px -6px rgba(0,0,0,.6);
@@ -102,36 +103,26 @@
             transition: transform .25s ease, box-shadow .25s ease;
         }
         #gratitude-cards-container article:nth-child(4n+1) { --tilt: -1.4deg; }
-        #gratitude-cards-container article:nth-child(4n+2) { --tilt: 1deg; --paper: #F7E6E6; }
-        #gratitude-cards-container article:nth-child(4n+3) { --tilt: -0.6deg; --paper: #F1E3C2; }
+        #gratitude-cards-container article:nth-child(4n+2) { --tilt: 1deg; --paper: #FDF2F4; }
+        #gratitude-cards-container article:nth-child(4n+3) { --tilt: -0.6deg; --paper: #F9F1DD; }
         #gratitude-cards-container article:nth-child(4n)   { --tilt: 1.5deg; }
         #gratitude-cards-container article:hover { transform: rotate(0deg) translateY(-6px); box-shadow: 0 22px 34px -12px rgba(0,0,0,.6); }
-        /* مصباح نحاسي فوق كل ورقة */
-        .note-lamp {
-            position: absolute; top: -24px; left: 50%; transform: translateX(-50%);
-            width: 74px; height: 11px; border-radius: 12px 12px 3px 3px; z-index: 2;
-            background: linear-gradient(180deg, #fff1b8 0%, #d4af37 40%, #6f5310 100%);
-            box-shadow: 0 6px 10px rgba(0,0,0,.45), 0 5px 14px 2px rgba(255,226,150,.85);
-        }
-        .note-lamp::before { /* ذراع المصباح */
-            content: ''; position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%);
-            width: 4px; height: 9px; background: #8a6a12; border-radius: 2px;
-        }
-        /* انتشار الضوء على الجدار */
+        /* الدبوس الذهبي */
         #gratitude-cards-container article::before {
-            content: ''; position: absolute; z-index: -1; pointer-events: none;
-            left: -34px; right: -34px; top: -16px; bottom: -14px;
-            background: linear-gradient(180deg, rgba(255,222,150,.55), rgba(255,214,130,.18) 60%, transparent);
-            clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
-            filter: blur(3px);
+            content: '';
+            position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+            width: 18px; height: 18px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fff3c4, #D4AF37 45%, #8a6a12);
+            box-shadow: 0 4px 6px rgba(0,0,0,.35);
         }
-        /* مخروط الضوء المتجه للأسفل على الورقة */
-        #gratitude-cards-container article::after {
-            content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-            background:
-                radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255,214,110,.42), transparent 72%),
-                linear-gradient(180deg, transparent 40%, rgba(92,52,16,.2) 100%);
-            mix-blend-mode: multiply;
+
+        /* حروف الهجاء المبعثرة على الجدار (خلف الأوراق) */
+        .wall-letters { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; user-select: none; }
+        .wall-letters span {
+            position: absolute; transform: translate(-50%, -50%) rotate(var(--r));
+            font-family: 'Amiri', serif; font-weight: 700; line-height: 1;
+            color: #FFF4D6; opacity: .62;
+            text-shadow: 0 2px 4px rgba(30,8,2,.7);
         }
 
         .note-quote { display: block; font-family: 'Amiri', serif; font-size: 3.2rem; line-height: .7; height: 26px; color: #C59B27; }
@@ -189,6 +180,7 @@
 
 
             <div class="wall">
+                <div class="wall-letters" aria-hidden="true"></div>
                 <h2 class="wall-title">جدارية الامتنان</h2>
                 <div id="gratitude-cards-container"></div>
             </div>
@@ -290,9 +282,7 @@
                         textNode('p', 'note-name', item.name || 'بدون اسم'),
                         textNode('p', 'note-role', item.role)
                     );
-                    const lamp = textNode('span', 'note-lamp', '');
-                    lamp.setAttribute('aria-hidden', 'true');
-                    card.append(lamp, quote, textNode('p', 'note-message', item.message), sign);
+                    card.append(quote, textNode('p', 'note-message', item.message), sign);
                     return card;
                 }));
             } catch {
@@ -300,7 +290,29 @@
             }
         }
 
+        // بعثرة الحروف على شبكة غير منتظمة، بنفس المواضع في كل زيارة
+        function scatterLetters() {
+            const wall = document.querySelector('.wall');
+            const layer = wall.querySelector('.wall-letters');
+            const letters = [...'أبتثجحخدذرزسشصضطظعغفقكلمنهوي'];
+            const cols = wall.clientWidth < 600 ? 4 : 7;
+            const rows = Math.max(4, Math.round(wall.clientHeight / 130));
+            const rand = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+            const nodes = [];
+            for (let i = 0; i < cols * rows; i++) {
+                const span = textNode('span', '', letters[(i * 11) % letters.length]);
+                const shift = (Math.floor(i / cols) % 2) * 0.3 - 0.15;
+                span.style.left = `${((i % cols) + 0.5 + shift + (rand(i, 1) - 0.5) * 0.5) / cols * 100}%`;
+                span.style.top = `${(Math.floor(i / cols) + 0.5 + (rand(i, 2) - 0.5) * 0.6) / rows * 100}%`;
+                span.style.fontSize = `${1.8 + rand(i, 3) * 1.9}rem`;
+                span.style.setProperty('--r', `${Math.round(rand(i, 4) * 60 - 30)}deg`);
+                nodes.push(span);
+            }
+            layer.replaceChildren(...nodes);
+        }
+
         window.addEventListener('DOMContentLoaded', async () => {
+            new ResizeObserver(scatterLetters).observe(document.querySelector('.wall'));
             loadGratitudeCards();
             if (typeof loadPlatformLayout === 'function') {
                 await loadPlatformLayout({ activePage: 'gratitude' });
