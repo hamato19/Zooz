@@ -51,10 +51,20 @@
                 <h1 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 mt-2">لوحة تحكم إشراقة اللغة</h1>
             </div>
             <div class="flex gap-2">
-                <button type="button" onclick="refreshList(); refreshMessages()" class="px-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold">تحديث</button>
+                <button type="button" onclick="refreshList(); refreshMessages(); refreshPodcasts()" class="px-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold">تحديث</button>
                 <button type="button" onclick="lockAdmin()" class="px-4 py-2.5 rounded-xl bg-stone-100 border border-stone-300 text-xs font-bold">قفل اللوحة</button>
             </div>
         </header>
+
+        <section class="bg-white border border-cream-200 rounded-3xl p-6 shadow-sm space-y-3">
+            <h2 class="font-bold text-burgundy-800">بودكاست الطالبات بانتظار الموافقة <span id="pod-pending-count" class="inline-block text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">0</span></h2>
+            <p id="pod-status" class="text-xs font-bold text-burgundy-700 min-h-[1.25rem]"></p>
+            <div id="pod-pending-list" class="grid sm:grid-cols-2 gap-3"></div>
+            <details class="border-t border-cream-200 pt-3">
+                <summary class="cursor-pointer text-sm font-bold text-burgundy-800">الحلقات المنشورة (<span id="pod-approved-count">0</span>)</summary>
+                <div id="pod-approved-list" class="grid sm:grid-cols-2 gap-3 mt-3"></div>
+            </details>
+        </section>
 
         <section class="bg-white border border-cream-200 rounded-3xl p-6 shadow-sm space-y-3">
             <h2 class="font-bold text-burgundy-800">رسائل «بصمة امتنان» بانتظار المراجعة <span id="pending-count" class="inline-block text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">0</span></h2>
@@ -121,7 +131,7 @@
                 $("auth-secret").value = "";
                 $("admin-auth-gate").classList.add("hidden");
                 $("admin-shell").classList.remove("hidden");
-                await Promise.all([refreshList(), refreshMessages()]);
+                await Promise.all([refreshList(), refreshMessages(), refreshPodcasts()]);
             } catch {
                 err.textContent = "تعذر الاتصال بالخادم.";
             }
@@ -132,6 +142,8 @@
             $("media-list").replaceChildren();
             $("pending-list").replaceChildren();
             $("approved-list").replaceChildren();
+            $("pod-pending-list").replaceChildren();
+            $("pod-approved-list").replaceChildren();
             $("admin-shell").classList.add("hidden");
             $("admin-auth-gate").classList.remove("hidden");
         }
@@ -224,6 +236,78 @@
                 $("msg-status").textContent = "تعذر الاتصال بالخادم.";
             }
             await refreshMessages();
+        }
+
+        async function refreshPodcasts() {
+            if (!secret) return;
+            try {
+                const res = await fetch(`${WORKER}/podcasts/admin`, { headers: authHeader(), cache: "no-store" });
+                if (!res.ok) throw new Error();
+                const items = await res.json();
+                for (const [status, listId, countId, empty] of [
+                    ["pending", "pod-pending-list", "pod-pending-count", "لا توجد تسجيلات بانتظار الموافقة."],
+                    ["approved", "pod-approved-list", "pod-approved-count", "لا توجد حلقات منشورة."]
+                ]) {
+                    const rows = items.filter((p) => p.status === status);
+                    $(countId).textContent = rows.length;
+                    $(listId).replaceChildren(...(rows.length ? rows.map(podcastCard) : [el("p", "text-xs text-stone-500", empty)]));
+                }
+            } catch {
+                $("pod-status").textContent = "تعذر تحميل التسجيلات.";
+            }
+        }
+
+        function podcastCard(item) {
+            const card = el("article", "rounded-2xl border border-cream-300 bg-cream-50 p-3 space-y-2 break-words");
+            // التسجيل المعلّق لا رابط عاماً له: يُجلب بكلمة المرور ثم يُشغّل محلياً
+            const listen = el("button", "w-full py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold", "▶ استماع");
+            listen.type = "button";
+            listen.onclick = async () => {
+                listen.disabled = true;
+                listen.textContent = "جاري التحميل...";
+                try {
+                    const res = await fetch(`${WORKER}/podcasts/admin/file/${item.id}`, { headers: authHeader() });
+                    if (!res.ok) throw new Error();
+                    const audio = el("audio", "w-full");
+                    audio.controls = true;
+                    audio.src = URL.createObjectURL(await res.blob());
+                    listen.replaceWith(audio);
+                    audio.play().catch(() => {});
+                } catch {
+                    listen.disabled = false;
+                    listen.textContent = "تعذر التحميل، أعد المحاولة";
+                }
+            };
+            const actions = el("div", "flex gap-2");
+            const button = (label, style, run) => {
+                const b = el("button", `flex-1 py-2 rounded-xl border text-xs font-bold ${style}`, label);
+                b.type = "button";
+                b.onclick = run;
+                actions.append(b);
+            };
+            if (item.status === "pending") {
+                button("موافقة ونشر", "bg-emerald-50 text-emerald-800 border-emerald-200", () => moderatePodcast(item, "approve"));
+            }
+            button(item.status === "pending" ? "رفض وحذف" : "حذف", "bg-rose-50 text-rose-700 border-rose-200", () => moderatePodcast(item, "delete"));
+            card.append(
+                el("p", "text-sm font-bold text-burgundy-800", item.title),
+                el("p", "text-[11px] text-stone-500", `${item.name} • ${item.grade} • ${(item.size / 1048576).toFixed(2)} MB • ${new Date(item.created_at).toLocaleString("ar-SA")}`),
+                listen,
+                actions
+            );
+            return card;
+        }
+
+        async function moderatePodcast(item, action) {
+            if (action === "delete" && !confirm(`حذف «${item.title}» نهائياً؟`)) return;
+            const path = action === "approve" ? "podcasts/approve" : "podcasts";
+            try {
+                const res = await fetch(`${WORKER}/${path}?id=${item.id}`, { method: action === "approve" ? "POST" : "DELETE", headers: authHeader() });
+                $("pod-status").textContent = res.ok ? (action === "approve" ? "تم النشر في زاوية الطالبات." : "تم الحذف.") : "تعذر تنفيذ الطلب.";
+            } catch {
+                $("pod-status").textContent = "تعذر الاتصال بالخادم.";
+            }
+            await refreshPodcasts();
         }
 
         async function uploadFiles() {
