@@ -156,8 +156,8 @@
                             <option>الثالث متوسط</option>
                         </select>
                     </label>
-                    <label>الملف الصوتي (mp3 أو m4a أو wav أو ogg، حتى 15MB)
-                        <input type="file" id="pod-file" accept="audio/*,.m4a,.mp3,.ogg,.opus,.wav,.aac" required>
+                    <label>الملف الصوتي (الملفات الكبيرة تُضغط تلقائياً)
+                        <input type="file" id="pod-file" accept="audio/*,video/mp4,video/quicktime,.m4a,.mp3,.ogg,.opus,.wav,.aac" required>
                     </label>
                     <label class="consent">
                         <input type="checkbox" id="pod-consent" required>
@@ -177,7 +177,49 @@
     <script src="assets/app.js"></script>
     <script>
         const WORKER = "https://super-firefly-4f9b.m0508928219.workers.dev";
-        const MAX_BYTES = 15 * 1024 * 1024;
+        const MAX_BYTES = 25 * 1024 * 1024;       // حد الخادم
+        const COMPRESS_OVER = 8 * 1024 * 1024;    // ما فوقه يُضغط قبل الرفع
+        const MAX_SOURCE = 200 * 1024 * 1024;     // أكبر ملف أصلي يتحمله الجوال
+
+        function loadEncoder() {
+            if (window.lamejs) return Promise.resolve();
+            return new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js';
+                s.onload = resolve;
+                s.onerror = () => { s.remove(); reject(new Error('encoder')); };
+                document.head.append(s);
+            });
+        }
+
+        // يحوّل التسجيل إلى MP3 أحادي 48kbps (نحو ثلث ميجا للدقيقة)
+        async function compressAudio(file, progress) {
+            await loadEncoder();
+            const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+            const ctx = new Ctx(1, 1, 22050);
+            const data = await file.arrayBuffer();
+            const audio = await new Promise((ok, fail) => ctx.decodeAudioData(data, ok, fail));
+            const left = audio.getChannelData(0);
+            const right = audio.numberOfChannels > 1 ? audio.getChannelData(1) : left;
+            const encoder = new lamejs.Mp3Encoder(1, audio.sampleRate, 48);
+            const parts = [], block = 1152, pcm = new Int16Array(block);
+            for (let i = 0, n = 0; i < left.length; i += block, n++) {
+                const size = Math.min(block, left.length - i);
+                for (let j = 0; j < size; j++) {
+                    const v = Math.max(-1, Math.min(1, (left[i + j] + right[i + j]) / 2));
+                    pcm[j] = v * 32767;
+                }
+                const out = encoder.encodeBuffer(pcm.subarray(0, size));
+                if (out.length) parts.push(new Uint8Array(out));
+                if (n % 300 === 0) {
+                    progress(Math.round(i / left.length * 100));
+                    await new Promise((r) => setTimeout(r));
+                }
+            }
+            const tail = encoder.flush();
+            if (tail.length) parts.push(new Uint8Array(tail));
+            return new Blob(parts, { type: 'audio/mpeg' });
+        }
 
         function node(tag, className, text) {
             const n = document.createElement(tag);
@@ -253,7 +295,7 @@
             const say = (text, color) => { status.textContent = text; status.style.color = color || '#047857'; };
             const file = document.getElementById('pod-file').files[0];
             if (!file) return say('اختاري الملف الصوتي.', '#be123c');
-            if (file.size > MAX_BYTES) return say('الملف أكبر من 15MB.', '#be123c');
+            if (file.size > MAX_SOURCE) return say('الملف كبير جداً، قسّميه إلى حلقتين.', '#be123c');
             const query = new URLSearchParams({
                 title: document.getElementById('pod-title').value.trim(),
                 name: document.getElementById('pod-name').value.trim(),
@@ -262,12 +304,26 @@
             });
             const button = document.getElementById('pod-submit');
             button.disabled = true;
+            let body = file;
+            if (file.size > COMPRESS_OVER || file.type.startsWith('video/')) {
+                try {
+                    say('جاري ضغط الصوت، لا تغلقي الصفحة...', '#541423');
+                    const small = await compressAudio(file, (p) => say(`جاري ضغط الصوت ${p}%`, '#541423'));
+                    if (small.size < file.size) body = small;
+                } catch {
+                    // يُرفع الأصلي إن كان ضمن الحد
+                }
+            }
+            if (body.size > MAX_BYTES) {
+                button.disabled = false;
+                return say('تعذر تصغير الملف بما يكفي. سجّلي بمسجل الصوت في الجوال أو قسّمي الحلقة.', '#be123c');
+            }
             say('جاري الرفع، لا تغلقي الصفحة...', '#541423');
             try {
                 const res = await fetch(`${WORKER}/podcasts?${query}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/octet-stream' },
-                    body: file
+                    body
                 });
                 const data = await res.json();
                 if (!res.ok) return say(data.error || 'تعذر الرفع.', '#be123c');
