@@ -63,22 +63,33 @@
             background: linear-gradient(160deg, #f7e7a8, #d4af37 55%, #8a6a12); box-shadow: 0 0 0 8px rgba(212,175,55,.18), 0 0 0 18px rgba(212,175,55,.08); }
         .studio h2 { font-family: 'Amiri', serif; font-size: 2rem; font-weight: 700; text-align: center; margin-top: 18px; line-height: 1.6; }
         .studio-sub { text-align: center; font-size: .85rem; color: #E5D5BC; margin-bottom: 26px; }
-        #student-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
-        .episode { width: 100%; max-width: 330px; min-width: 0; background: #FDFBF7; color: #3D0D18; border-radius: 20px; padding: 18px; overflow-wrap: anywhere;
+        #student-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+        #student-list:has(> :nth-child(1):last-child) { grid-template-columns: minmax(0, 380px); justify-content: center; }
+        #student-list:has(> :nth-child(2):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 380px)); justify-content: center; }
+        .episode { display: flex; flex-direction: column; min-width: 0; background: #FDFBF7; color: #3D0D18; border-radius: 20px; padding: 18px; overflow-wrap: anywhere;
             box-shadow: 0 14px 28px -14px rgba(0,0,0,.7); border-top: 5px solid #D4AF37; }
-        .episode-grade { display: inline-block; font-size: .7rem; font-weight: 800; background: #FCE7EB; color: #6D1D2F; border-radius: 999px; padding: 2px 10px; }
+        .episode-grade { align-self: flex-start; font-size: .7rem; font-weight: 800; background: #FCE7EB; color: #6D1D2F; border-radius: 999px; padding: 2px 10px; }
         .episode-title { font-family: 'Amiri', serif; font-size: 1.35rem; font-weight: 700; line-height: 1.7; margin-top: 6px; }
         .episode-name { font-size: .8rem; color: #57534e; }
         .player { display: flex; align-items: center; gap: 10px; margin-top: 14px; direction: ltr; }
+        .player input[type=range] { width: 0; }
         .player button { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; background: #6D1D2F; color: #FDFBF7; font-size: 1rem; }
         .player input[type=range] { flex: 1; min-width: 0; accent-color: #C59B27; }
         .player span { flex: none; font-size: .72rem; color: #57534e; min-width: 34px; text-align: center; }
-        .wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 26px; margin-top: 12px; }
-        .wave i { width: 4px; height: var(--h); border-radius: 4px; background: #D4AF37; opacity: .55; }
+        .wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 26px; margin-top: auto; padding-top: 12px; box-sizing: content-box; overflow: hidden; }
+        .wave i { flex: 0 1 4px; height: var(--h); border-radius: 4px; background: #D4AF37; opacity: .55; }
         .episode.playing .wave i { opacity: 1; animation: beat .9s ease-in-out infinite alternate; animation-delay: var(--d); }
         @keyframes beat { from { transform: scaleY(.35); } to { transform: scaleY(1.15); } }
         @media (prefers-reduced-motion: reduce) { .episode.playing .wave i { animation: none; } }
-        .studio-note { width: 100%; text-align: center; color: #F1E8D9; font-size: .95rem; padding: 14px 0; }
+        .episode video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; margin-top: auto; border-radius: 14px; background: #000; }
+        .upload-box input, .upload-box select { min-width: 0; max-width: 100%; font-size: 16px; }
+        @media (max-width: 479.98px) {
+            .studio { padding: 24px 10px 26px; border-radius: 22px; }
+            .studio h2 { font-size: 1.6rem; }
+            .episode, .upload-box { padding: 14px; }
+        }
+        @media (min-width: 1280px) { .studio { padding: 44px 36px 48px; } }
+        .studio-note { grid-column: 1 / -1; text-align: center; color: #F1E8D9; font-size: .95rem; padding: 14px 0; }
         .upload-box { max-width: 640px; margin: 30px auto 0; background: #FDFBF7; color: #3D0D18; border-radius: 22px; padding: 20px; }
         .upload-box h3 { font-weight: 800; color: #541423; margin-bottom: 12px; }
         .upload-box label { display: block; font-size: .75rem; font-weight: 800; color: #541423; margin-bottom: 10px; }
@@ -156,8 +167,8 @@
                             <option>الثالث متوسط</option>
                         </select>
                     </label>
-                    <label>الملف الصوتي (الملفات الكبيرة تُضغط تلقائياً)
-                        <input type="file" id="pod-file" accept="audio/*,video/mp4,video/quicktime,.m4a,.mp3,.ogg,.opus,.wav,.aac" required>
+                    <label>صوت أو فيديو (الملفات الكبيرة تُصغَّر تلقائياً)
+                        <input type="file" id="pod-file" accept="audio/*,video/*,.m4a,.mp3,.ogg,.opus,.wav,.aac,.mp4,.mov,.webm" required>
                     </label>
                     <label class="consent">
                         <input type="checkbox" id="pod-consent" required>
@@ -232,10 +243,23 @@
 
         function episodeCard(item) {
             const card = node('article', 'episode');
-            const audio = new Audio();
-            audio.preload = 'none';
+            const isClip = String(item.mime).startsWith('video/');
+            const audio = document.createElement(isClip ? 'video' : 'audio');
+            audio.preload = isClip ? 'metadata' : 'none';
             audio.src = item.url;
             audio.className = 'student-audio';
+            if (isClip) {
+                audio.controls = true;
+                audio.playsInline = true;
+                audio.onplay = () => document.querySelectorAll('.student-audio').forEach((other) => { if (other !== audio) other.pause(); });
+                card.append(
+                    node('span', 'episode-grade', item.grade),
+                    node('p', 'episode-title', item.title),
+                    node('p', 'episode-name', `بواسطة: ${item.name}`),
+                    audio
+                );
+                return card;
+            }
 
             const wave = node('div', 'wave');
             wave.setAttribute('aria-hidden', 'true');
@@ -277,6 +301,67 @@
             return card;
         }
 
+        const isVideo = (file) => file.type.startsWith('video/') || (!file.type && /\.(mp4|mov|webm|m4v)$/i.test(file.name));
+
+        // يعيد تسجيل الفيديو بدقة أصغر (يستغرق مدة الفيديو نفسها). يُستدعى من ضغطة الزر مباشرة ليسمح الجوال بالتشغيل
+        function prepareVideo(file) {
+            const video = document.createElement('video');
+            video.playsInline = true;
+            video.preload = 'auto';
+            video.src = URL.createObjectURL(file);
+            video.play().catch(() => {});
+            video.pause();   // فوراً، حتى لا يوقف التشغيل اللاحق
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            const audioCtx = Ctx ? new Ctx() : null;
+            if (audioCtx) audioCtx.resume().catch(() => {});
+            return { video, audioCtx };
+        }
+
+        async function compressVideo({ video, audioCtx }, progress) {
+            const within = (ms, run) => new Promise((ok, fail) => {
+                const t = setTimeout(() => fail(new Error('timeout')), ms);
+                run((v) => { clearTimeout(t); ok(v); }, (e) => { clearTimeout(t); fail(e); });
+            });
+            if (video.readyState < 1) await within(20000, (ok, fail) => { video.onloadedmetadata = ok; video.onerror = fail; });
+            const seconds = video.duration;
+            const canvas = document.createElement('canvas');
+            if (!window.MediaRecorder || !canvas.captureStream || !audioCtx || !Number.isFinite(seconds) || !video.videoWidth) throw new Error('unsupported');
+            const bitrate = Math.min(1200000, Math.floor(22 * 1024 * 1024 * 8 / seconds) - 96000);
+            if (bitrate < 250000) throw new Error('long');
+            const scale = Math.min(1, 854 / Math.max(video.videoWidth, video.videoHeight));
+            canvas.width = Math.round(video.videoWidth * scale / 2) * 2;
+            canvas.height = Math.round(video.videoHeight * scale / 2) * 2;
+            const paint = canvas.getContext('2d');
+            const stream = canvas.captureStream(30);
+            const sound = audioCtx.createMediaStreamDestination();
+            audioCtx.createMediaElementSource(video).connect(sound);
+            sound.stream.getAudioTracks().forEach((track) => stream.addTrack(track));
+            const type = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E,opus', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm']
+                .find((t) => MediaRecorder.isTypeSupported(t));
+            const recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: bitrate, audioBitsPerSecond: 96000 });
+            const parts = [];
+            recorder.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+            const stopped = new Promise((ok) => { recorder.onstop = ok; });
+            const draw = () => {
+                paint.drawImage(video, 0, 0, canvas.width, canvas.height);
+                progress(Math.min(99, Math.round(video.currentTime / seconds * 100)));
+                if (!video.ended && recorder.state === 'recording') requestAnimationFrame(draw);
+            };
+            video.currentTime = 0;
+            await video.play();
+            recorder.start(1000);
+            draw();
+            try {
+                await within((seconds * 2 + 30) * 1000, (ok, fail) => { video.onended = ok; video.onerror = fail; });
+            } finally {
+                if (recorder.state !== 'inactive') recorder.stop();
+                video.pause();
+                stream.getTracks().forEach((track) => track.stop());
+            }
+            await stopped;
+            return new Blob(parts, { type: type.split(';')[0] });
+        }
+
         async function loadStudentEpisodes() {
             const box = document.getElementById('student-list');
             try {
@@ -294,18 +379,37 @@
             const status = document.getElementById('upload-status');
             const say = (text, color) => { status.textContent = text; status.style.color = color || '#047857'; };
             const file = document.getElementById('pod-file').files[0];
-            if (!file) return say('اختاري الملف الصوتي.', '#be123c');
-            if (file.size > MAX_SOURCE) return say('الملف كبير جداً، قسّميه إلى حلقتين.', '#be123c');
+            if (!file) return say('اختاري ملف الصوت أو الفيديو.', '#be123c');
+            const video = isVideo(file);
+            if (file.size > (video ? 3 * MAX_SOURCE : MAX_SOURCE)) return say('الملف كبير جداً، قسّميه إلى حلقتين.', '#be123c');
             const query = new URLSearchParams({
                 title: document.getElementById('pod-title').value.trim(),
                 name: document.getElementById('pod-name').value.trim(),
                 grade: document.getElementById('pod-grade').value,
-                consent: document.getElementById('pod-consent').checked ? '1' : '0'
+                consent: document.getElementById('pod-consent').checked ? '1' : '0',
+                kind: video ? 'video' : 'audio'
             });
+            // الفيديو الكبير أو بصيغة mov يُصغَّر ويُحوَّل ليعمل على كل الأجهزة
+            const prepared = video && (file.size > MAX_BYTES || file.type === 'video/quicktime') ? prepareVideo(file) : null;
             const button = document.getElementById('pod-submit');
             button.disabled = true;
             let body = file;
-            if (file.size > COMPRESS_OVER || file.type.startsWith('video/')) {
+            if (prepared) {
+                try {
+                    say('جاري تصغير الفيديو، أبقي الصفحة مفتوحة...', '#541423');
+                    const small = await compressVideo(prepared, (p) => say(`جاري تصغير الفيديو ${p}% — أبقي الصفحة مفتوحة`, '#541423'));
+                    if (small.size && small.size < file.size) body = small;
+                } catch (error) {
+                    if (error.message === 'long') {
+                        button.disabled = false;
+                        return say('الفيديو طويل. اجعليه أقل من 8 دقائق.', '#be123c');
+                    }
+                    // يُرفع الأصلي إن كان ضمن الحد
+                } finally {
+                    URL.revokeObjectURL(prepared.video.src);
+                    if (prepared.audioCtx) prepared.audioCtx.close().catch(() => {});
+                }
+            } else if (!video && file.size > COMPRESS_OVER) {
                 try {
                     say('جاري ضغط الصوت، لا تغلقي الصفحة...', '#541423');
                     const small = await compressAudio(file, (p) => say(`جاري ضغط الصوت ${p}%`, '#541423'));
@@ -316,7 +420,7 @@
             }
             if (body.size > MAX_BYTES) {
                 button.disabled = false;
-                return say('تعذر تصغير الملف بما يكفي. سجّلي بمسجل الصوت في الجوال أو قسّمي الحلقة.', '#be123c');
+                return say('تعذر تصغير الملف. صوّري بدقة أقل أو قصّري المقطع.', '#be123c');
             }
             say('جاري الرفع، لا تغلقي الصفحة...', '#541423');
             try {
